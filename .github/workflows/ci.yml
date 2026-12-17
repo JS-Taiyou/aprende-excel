@@ -68,7 +68,7 @@ jobs:
         run: |
           {
             echo 'DATABASE_URL=$DATABASE_URL'
-            echo 'ADMIN_SECRET=***
+            echo 'ADMIN_SECRET=$ADMIN_SECRET'
           } > "$RUNNER_TEMP/deploy-secrets.env"
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
