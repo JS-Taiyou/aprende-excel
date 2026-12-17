@@ -5,6 +5,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { sql } from 'drizzle-orm';
 import { inArray, notInArray } from 'drizzle-orm';
 import { allConcepts, conceptById, conceptTerms } from '../api/search/intent/index';
@@ -14,7 +15,8 @@ import { lessonBodyText, lessonSearchText } from '../api/search/text';
 import { CATEGORY_ORDER, lessonSchema, type Lesson } from '../shared/lesson';
 import { requireDatabaseUrl } from './env';
 
-const DIR = 'content/lessons';
+// Ruta relativa al proyecto, no al directorio desde el que se invoca el script (funciona en CI y despliegue).
+const DIR = fileURLToPath(new URL('../content/lessons', import.meta.url));
 
 function loadLessons(): Lesson[] {
   const out: Lesson[] = [];

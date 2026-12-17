@@ -7,12 +7,13 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { lessonSchema, type Lesson } from '../shared/lesson';
 import { conceptById } from '../api/search/intent/index';
 import { ExerciseSession } from '../src/engine/retos/session';
 import { applySolution } from '../src/engine/retos/solutions';
 
-const DIR = join(process.cwd(), 'content', 'lessons');
+const DIR = fileURLToPath(new URL('../content/lessons', import.meta.url));
 const prefixes = process.argv.slice(2);
 
 const files = readdirSync(DIR)

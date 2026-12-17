@@ -4,13 +4,14 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { lessonSchema, type Lesson } from '../shared/lesson';
 import { applySolution } from '../src/engine/retos/solutions';
 import { ExerciseSession } from '../src/engine/retos/session';
 import { validators } from '../src/engine/retos/validators';
 
-const DIR = join(process.cwd(), 'content', 'lessons');
+const DIR = fileURLToPath(new URL('../content/lessons', import.meta.url));
 const files = readdirSync(DIR)
   .filter(f => f.endsWith('.json'))
   .sort();
