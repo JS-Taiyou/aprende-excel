@@ -142,7 +142,9 @@ No está desplegado todavía. Los pasos, cuando quieras publicarlo:
 4. `npm run deploy`. Define `ADMIN_SECRET` con `npx wrangler secret put ADMIN_SECRET` si vas a
    calcular embeddings.
 
-El proyecto tiene `wrangler.jsonc`, así que se maneja con Wrangler (no con la CLI `cf`).
+El proyecto tiene dos configuraciones complementarias: `cloudflare.config.ts` para compilar con el
+plugin de Vite y `wrangler.jsonc` para publicar con Wrangler (`npm run deploy`). La migración se hizo
+con `npx cf migrate wrangler.jsonc`; no se usa la CLI `cf` para el despliegue diario.
 
 ## Limitaciones conocidas
 
