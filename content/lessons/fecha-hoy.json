@@ -1,0 +1,87 @@
+{
+  "id": "fecha-hoy",
+  "title": "HOY y AHORA: fechas que se actualizan solas",
+  "summary": "Pon la fecha del día en una celda con HOY() y calcula vencimientos sumando días. Entiende que las fechas son números, que HOY se recalcula cada día y cuándo no conviene usarla.",
+  "level": "basico",
+  "category": "texto-fechas",
+  "duration": 7,
+  "order": 5,
+  "tags": ["hoy", "today", "ahora", "now", "fecha de hoy", "fecha actual", "fecha automática", "sumar días", "vencimiento"],
+  "concepts": ["funciones-fecha"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema: la fecha que envejece mal",
+      "text": "El aviso de cobranza necesita la fecha del día y una fecha de corte a 30 días. Si la escribes a mano, mañana ya está vieja. Quieres celdas que **solas** muestren siempre la fecha correcta, y un vencimiento que se calcule a partir de ella."
+    },
+    {
+      "title": "HOY y AHORA (y por qué puedes sumar días)",
+      "code": "=HOY()+30",
+      "language": "formula",
+      "text": "`HOY()` (TODAY) devuelve la fecha del día y `AHORA()` (NOW) la fecha con la hora. No llevan argumentos: se escriben con el paréntesis vacío.\n\nY aquí está el truco útil: **las fechas son números**. Excel cuenta días desde el 30/12/1899, así que el 15/03/2025 es el número 45731. Por eso la aritmética funciona: `=HOY()+30` es la fecha que será dentro de 30 días, y `=DIAS(fecha_final; fecha_inicial)` da los días entre dos fechas."
+    },
+    {
+      "title": "Se actualiza sola: cuándo sí y cuándo no",
+      "text": "`HOY` es **volátil**: cada vez que abres el libro (o el libro recalcula) toma la fecha de ese momento. Perfecto para cortes, vencimientos y tableros que deben estar al día.\n\nPero hay datos que **no deben moverse nunca**: la fecha de una factura, la firma de un contrato. Ahí no uses HOY: escribe la fecha como valor fijo (en Excel real, el atajo `Ctrl+;` inserta la fecha del día como valor que ya no cambia).",
+      "tip": "Error común: esperar que HOY «congele» la fecha. Lo que ayer era hoy, hoy es ayer: para fechas fijas, escribe el valor."
+    },
+    {
+      "title": "Si ves un número grande, falta formato",
+      "text": "El resultado de `=HOY()` es un número de serie: si la celda lo muestra como 45731, no está rota; le falta el **formato de fecha**. Selecciona la celda y aplica formato de fecha en la pestaña **Inicio**, grupo Número."
+    }
+  ],
+  "exercise": {
+    "scenario": "Preparas el aviso de cobranza de la semana: la fecha de hoy, la fecha de corte a 30 días y los días que faltan para ese corte.",
+    "instructions": [
+      "En B1 escribe la fórmula que devuelve la fecha de hoy.",
+      "En B2 calcula la fecha de corte: la fecha de hoy más 30 días.",
+      "En B3 calcula con DIAS cuántos días hay entre hoy (B1) y el corte (B2).",
+      "B1 y B2 se ven como números: selecciona B1:B2 y aplica formato de fecha."
+    ],
+    "sheets": [
+      {
+        "name": "Cobranza",
+        "widths": { "A": 20, "B": 14 },
+        "rows": [
+          ["Fecha de hoy", null],
+          ["Corte (en 30 días)", null],
+          ["Días hasta el corte", null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B1 usa HOY para mostrar la fecha del día.",
+        "detail": { "cells": [ { "ref": "B1", "formula": true, "uses": ["HOY"], "template": "=HOY()" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B2 usa HOY y suma 30 días.",
+        "detail": { "cells": [ { "ref": "B2", "formula": true, "uses": ["HOY"], "template": "=HOY()+30" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B3 usa DIAS entre el corte (B2) y hoy (B1).",
+        "detail": { "cells": [ { "ref": "B3", "formula": true, "uses": ["DIAS"], "template": "=DIAS(B2;B1)" } ] }
+      },
+      {
+        "type": "format",
+        "description": "B1:B2 tienen formato de fecha, no número.",
+        "detail": { "range": "B1:B2", "format": "date" }
+      }
+    ],
+    "hints": [
+      "HOY no lleva argumentos: se escribe con el paréntesis vacío.",
+      "En B1 es `=HOY()`; en B2, suma 30 a esa misma función.",
+      "DIAS(fecha_final; fecha_inicial): en B3 es `=DIAS(B2;B1)`. Después, formato de fecha para B1:B2."
+    ],
+    "solution": "En B1 escribe `=HOY()`, en B2 `=HOY()+30` y en B3 `=DIAS(B2;B1)`; luego aplica formato de fecha a B1:B2."
+  },
+  "solution": [
+    { "op": "write", "cell": "B1", "value": "=HOY()" },
+    { "op": "write", "cell": "B2", "value": "=HOY()+30" },
+    { "op": "write", "cell": "B3", "value": "=DIAS(B2;B1)" },
+    { "op": "format", "range": "B1:B2", "format": "date" }
+  ]
+}

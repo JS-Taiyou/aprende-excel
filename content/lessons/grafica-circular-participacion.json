@@ -1,0 +1,83 @@
+{
+  "id": "grafica-circular-participacion",
+  "title": "Gráfica circular (pastel): la participación de cada categoría",
+  "summary": "Crea una gráfica circular para ver qué parte del presupuesto se lleva cada tipo de gasto y detectar de inmediato las categorías que dominan el total.",
+  "level": "basico",
+  "category": "graficas",
+  "duration": 6,
+  "order": 3,
+  "tags": ["grafica", "grafica circular", "circular", "pastel", "pie chart", "pie", "participacion", "porcentaje", "chart", "circular chart"],
+  "concepts": ["grafica", "grafica-circular"],
+  "prerequisites": ["grafica-columnas-dos-series"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "¿Qué parte del presupuesto se lleva la nómina? ¿Y cuánto representan los servicios? Sumar mentalmente montos es lento y propenso a errores. Una **gráfica circular** corta el total en rebanadas; ver una rebanada que ocupa más de la mitad del círculo responde la pregunta antes de leer el número."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Selecciona `A1:B7` con los encabezados.\n2. Ve a **Insertar → Insertar gráfico**.\n3. Elige «Circular» y pulsa **Insertar**.\n\nEn Excel de escritorio el camino es **Insertar → Gráficos → Circular → Circular**."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "La circular usa **una sola serie**: la columna de montos. Cada fila se convierte en una rebanada y el ángulo representa el porcentaje sobre el total (`monto / suma de todos los montos`). El simulador muestra los porcentajes automáticamente. Funciona mejor con pocas categorías: 5 o 6 es lo ideal; si hay muchas rebanadas pequeñas, el ojo no las distingue."
+    },
+    {
+      "title": "Cuándo NO usarla",
+      "text": "Si tienes muchas categorías o valores muy parecidos, el pastel se convierte en un rompecabezas. También evítala cuando necesites comparar varias series al mismo tiempo: la circular solo muestra una serie, la primera columna de valores después de las categorías.",
+      "tip": "Si no cabe claramente, opta por una gráfica de columnas: las barras comparan mejor valores similares."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tienes el desglose mensual de gastos de una pequeña empresa. Quieres una gráfica que muestre la participación de cada categoría sobre el total.",
+    "instructions": [
+      "Selecciona el rango `A1:B7` con los encabezados.",
+      "Ve a Insertar → Insertar gráfico y elige «Circular».",
+      "Pulsa Insertar para crear la gráfica."
+    ],
+    "sheets": [
+      {
+        "name": "Gastos",
+        "widths": { "A": 18, "B": 14 },
+        "columnFormats": { "B": "currency" },
+        "rows": [
+          ["Gasto", "Monto"],
+          ["Renta", 18500],
+          ["Nómina", 64200],
+          ["Insumos", 23400],
+          ["Servicios", 7800],
+          ["Marketing", 5600],
+          ["Mantenimiento", 4300]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "chart",
+        "description": "Hay un gráfico circular con los 6 tipos de gasto y una sola serie.",
+        "detail": { "type": "pie", "rangeCovers": "A1:B7", "series": 1, "categories": 6 }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos de A1:B7 siguen intactos.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:B7",
+              "value": ["Gasto","Monto","Renta",18500,"Nómina",64200,"Insumos",23400,"Servicios",7800,"Marketing",5600,"Mantenimiento",4300]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Solo necesitas dos columnas: la categoría y el monto.",
+      "En el cuadro de Insertar gráfico busca «Circular».",
+      "Selecciona `A1:B7`, elige «Circular» y pulsa Insertar."
+    ],
+    "solution": "Selecciona `A1:B7`, abre Insertar → Insertar gráfico, elige «Circular» y pulsa Insertar. Cada fila se convierte en una rebanada proporcional a su monto."
+  },
+  "solution": [
+    { "op": "chart", "range": "A1:B7", "type": "pie" }
+  ]
+}

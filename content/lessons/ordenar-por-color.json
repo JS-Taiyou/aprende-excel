@@ -1,0 +1,96 @@
+{
+  "id": "ordenar-por-color",
+  "title": "Ordenar por color de celda",
+  "summary": "Agrupa las filas que marcaste con relleno: «Ordenar en: Color de celda» deja las urgentes arriba, las revisadas después y el resto al final, moviendo las filas completas.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 8,
+  "order": 8,
+  "tags": ["ordenar", "color de celda", "relleno", "sort by color", "urgente", "marcar filas", "formato condicional", "semáforo"],
+  "concepts": ["ordenar", "ordenar-por-color"],
+  "prerequisites": ["ordenar-encabezados"],
+  "steps": [
+    {
+      "title": "El problema: colores que ningún orden respeta",
+      "text": "Marcar filas a mano es rápido: amarillo para lo urgente, verde para lo ya revisado, sin color para lo pendiente. El problema llega al ordenar: por Tarea o por Horas, la A a la Z ignora los colores y el semáforo se mezcla.\n\nLo que quieres es que **el color sea el criterio**: primero todas las amarillas, luego las verdes, y al final las que no tienen relleno. Para eso existe **Ordenar en: Color de celda**."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en una celda de la tabla y abre **Datos → Ordenar**.\n2. En el nivel, deja cualquier columna (si el relleno cubre toda la fila, todas sirven) y cambia **Ordenar en** a **Color de celda**.\n3. Aparece la lista de rellenos que Excel encontró en esa columna: con las flechas, deja el amarillo **primero** y el verde después.\n4. Pulsa **Aceptar**: las filas se agrupan por color y las que no tienen relleno se van al final."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "El color vive en el **formato** de la celda y viaja con ella cuando la fila se mueve. Cada color actúa como un grupo: dentro del grupo no hay ningún orden, así que si lo necesitas agrega un segundo nivel por **Valores** (por ejemplo, Tarea de la A a la Z), que solo desempata entre filas del mismo color.\n\nOjo con los hexadecimales: dos rellenos que se ven parecidos pero tienen un código distinto son **colores diferentes** para Excel. Usa siempre la misma paleta.",
+      "tip": "Error común: pintar dos filas «amarillas» con amarillos ligeramente distintos. Excel las trata como dos colores y las separa. Copia el formato de una fila modelo (o usa formato condicional)."
+    },
+    {
+      "title": "Un hábito mejor: formato condicional",
+      "text": "Pintar a mano funciona para una lista corta, pero se olvida y se vuelve inconsistente. A largo plazo conviene que la regla pinte sola: con **formato condicional** (por ejemplo, amarillo si la tarea es urgente) el color se actualiza al cambiar los datos, y ordenar por color deja de depender de la puntería de nadie.\n\nComplementa con el **filtro por color**: muestra solo las filas de un color sin reordenar nada — ideal cuando solo quieres trabajar lo urgente."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tu equipo lleva los pendientes de la semana en una tabla pintada a mano: amarillo lo urgente, verde lo que ya quedó. La revisas cada mañana y quieres ver primero las amarillas, luego las verdes, y el resto al final.",
+    "instructions": [
+      "Haz clic en una celda de la tabla (o selecciona A1:C13) y abre Datos → Ordenar; marca «Mis datos tienen encabezados».",
+      "En el nivel, cambia «Ordenar en» a «Color de celda».",
+      "En la lista de colores que aparece, deja el amarillo (#FFFF00) primero y el verde (#92D050) después, con las flechas.",
+      "Pulsa Aceptar: las amarillas quedan arriba, luego las verdes y al final las filas sin relleno."
+    ],
+    "sheets": [
+      {
+        "name": "Pendientes",
+        "widths": { "A": 34, "B": 14, "C": 10 },
+        "rows": [
+          ["Tarea", "Responsable", "Horas"],
+          ["Actualizar la página de precios", "Luis", 3],
+          [ { "v": "Responder encuestas de clientes", "fill": "#92D050" }, { "v": "Ana", "fill": "#92D050" }, { "v": 2, "fill": "#92D050" } ],
+          [ { "v": "Diseñar la portada de la campaña", "fill": "#FFFF00" }, { "v": "Ana", "fill": "#FFFF00" }, { "v": 6, "fill": "#FFFF00" } ],
+          ["Ordenar el archivo de imágenes", "Luis", 1],
+          ["Redactar el boletín de junio", "Sofía", 4],
+          [ { "v": "Preparar la presentación del viernes", "fill": "#FFFF00" }, { "v": "Sofía", "fill": "#FFFF00" }, { "v": 5, "fill": "#FFFF00" } ],
+          [ { "v": "Corregir erratas del catálogo", "fill": "#92D050" }, { "v": "Ana", "fill": "#92D050" }, { "v": 2, "fill": "#92D050" } ],
+          ["Agendar reuniones de la semana", "Sofía", 1],
+          [ { "v": "Revisar el presupuesto de publicidad", "fill": "#FFFF00" }, { "v": "Luis", "fill": "#FFFF00" }, { "v": 3, "fill": "#FFFF00" } ],
+          ["Actualizar el tablero de métricas", "Luis", 2],
+          ["Proponer ideas para el sorteo", "Ana", 3],
+          ["Limpiar la lista de correos", "Sofía", 2]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "Las filas quedan agrupadas por relleno: primero las amarillas (urgentes), luego las verdes (listas) y al final las que no tienen color.",
+        "detail": {
+          "range": "A1:C13",
+          "headers": true,
+          "levels": [ { "column": "A", "direction": "asc", "by": "cellColor", "order": ["#FFFF00", "#92D050"] } ]
+        }
+      },
+      {
+        "type": "format",
+        "description": "Las tres tareas urgentes quedan en las filas 2 a 4, con su relleno amarillo.",
+        "detail": { "range": "A2:A4", "fill": "#FFFF00" }
+      },
+      {
+        "type": "action",
+        "description": "Usa el cuadro Ordenar con la tabla completa (no los botones rápidos de una sola columna).",
+        "detail": { "action": "sort", "rangeCovers": "A1:C13" }
+      }
+    ],
+    "hints": [
+      "El truco no está en la columna sino en «Ordenar en»: cambia de «Valores» a «Color de celda».",
+      "Aparecen los rellenos encontrados en la tabla; con las flechas deja el amarillo arriba del verde.",
+      "Las filas sin relleno se van al final solas: no hace falta un nivel para ellas."
+    ],
+    "solution": "Datos → Ordenar, con la tabla detectada desde una celda. En el nivel, elige «Color de celda» en «Ordenar en» y deja el amarillo primero y el verde después con las flechas. Las filas sin relleno quedan al final."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:C13",
+      "headers": true,
+      "levels": [ { "column": "A", "by": "cellColor", "direction": "asc", "order": ["#FFFF00", "#92D050"] } ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "fundamentos-formato-celdas",
+  "title": "Formato de celdas: negrita, cursiva, relleno, color y alineación",
+  "summary": "Cambia cómo se ven tus datos sin cambiar los datos: negrita y cursiva, color de relleno y de fuente, y alineación para centrar títulos y hacer que los encabezados se lean de un vistazo.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 7,
+  "order": 5,
+  "tags": ["formato", "formato de celdas", "negrita", "bold", "cursiva", "italic", "relleno", "color de relleno", "color de fuente", "color", "alineación", "centrar", "centrar título", "align", "format cells"],
+  "concepts": ["formato-celdas"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Le vas a enseñar la hoja a otra persona y todo se ve igual: no se distingue el encabezado de los datos, ni el título de la tabla, ni qué fila importa. Ahí es donde entra el **formato de celdas**.\n\nLo primero que hay que entender: el formato cambia la **apariencia**, no los datos. Si pones A1 en negrita y de rojo, la barra de fórmulas sigue mostrando exactamente el mismo contenido de siempre. Ordenar, filtrar y calcular funcionan igual.\n\nY un detalle que separa a quien domina Excel: centrar un título **no se hace con espacios**. Si escribes espacios antes del texto, el título queda descentrado en cuanto cambias el ancho de columna, y esos espacios cuentan como parte del dato. Los espacios son datos; la alineación es formato."
+    },
+    {
+      "title": "Negrita, cursiva y colores",
+      "text": "Selecciona las celdas y usa el grupo **Fuente** de la cinta:\n\n- **Negrita**: el botón de la «B» gruesa, o `Ctrl+B` (este atajo también funciona en el simulador).\n- **Cursiva**: el botón «I» inclinada (en Excel de escritorio, `Ctrl+I`).\n- **Color de relleno**: el bote de pintura; pinta el **fondo** de la celda.\n- **Color de fuente**: la «A» con paleta; cambia el color de las **letras**.\n\nNo son lo mismo: el relleno es «la pared» y el color de fuente es «la tinta». Un encabezado en negrita con relleno amarillo se encuentra de un vistazo en cualquier hoja grande."
+    },
+    {
+      "title": "Alineación: centrar sin combinar celdas",
+      "text": "El grupo **Alineación** tiene tres botones: **Alinear a la izquierda**, **Centrar** y **Alinear a la derecha**.\n\nPara centrar un título que vive en A1 basta con seleccionar A1 y pulsar **Centrar**: el texto se ajusta dentro de su celda y si la hoja cambia, sigue centrada. No necesitas combinar celdas para que un título se vea bien — la alineación resuelve casi todos los casos, y aquí no hay combinación: solo formato."
+    },
+    {
+      "title": "El color no es un dato",
+      "text": "El color ayuda a leer, pero no sustituye a una columna con datos. Si pintas de rojo a los clientes morosos, mañana no podrás filtrar ni contar «los morosos» con confianza: los colores se pierden al copiar la lista a otro reporte y no se ordenan como los textos.\n\nLo robusto es tener una columna **Estado** con textos («Vigente», «Vencido») y usar el color solo como apoyo visual para el que lee la hoja. Primero el dato; el color, encima.",
+      "tip": "Error común: formatear celda por celda. Selecciona primero todo el rango (por ejemplo A3:D3) y aplica el formato una sola vez; queda uniforme y ahorras la mitad de los clics."
+    }
+  ],
+  "exercise": {
+    "scenario": "La dueña de la papelería va a revisar el inventario esta tarde. La tabla está bien escrita pero se ve plana: dale formato para que se lea de un vistazo, sin cambiar ni un dato.",
+    "instructions": [
+      "Selecciona A3:D3 (los encabezados) y ponlos en negrita con relleno amarillo (#FFFF00).",
+      "El producto más vendido del mes es el Lápiz HB: dale relleno verde claro (#92D050) a toda su fila, A6:D6.",
+      "Selecciona A1 (el título) y ponlo en negrita con color de fuente rojo (#FF0000).",
+      "Con A1 todavía seleccionada, pulsa Centrar para alinear el título dentro de su celda (sin espacios, sin combinar celdas)."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 26, "B": 11, "C": 12, "D": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Inventario de papelería Lupita"],
+          [],
+          ["Producto", "Existencias", "Precio", "Vendidos"],
+          ["Cuaderno profesional 100 h", 24, 42.5, 35],
+          ["Lapicero azul", 120, 6.5, 90],
+          ["Lápiz HB", 150, 5, 110],
+          ["Goma blanca", 80, 4.5, 45],
+          ["Marcador rojo", 60, 12, 58],
+          ["Regla de 30 cm", 70, 14, 33],
+          ["Tijeras premium", 40, 38, 22],
+          ["Pegamento en barra", 90, 15.5, 66],
+          ["Sacapuntas metálico", 100, 3.5, 72],
+          ["Colores 24 piezas", 55, 65, 41]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "format",
+        "description": "Los encabezados A3:D3 están en negrita y con relleno amarillo (#FFFF00).",
+        "detail": { "range": "A3:D3", "bold": true, "fill": "#FFFF00" }
+      },
+      {
+        "type": "format",
+        "description": "La fila del Lápiz HB (A6:D6) tiene relleno verde claro (#92D050).",
+        "detail": { "range": "A6:D6", "fill": "#92D050" }
+      },
+      {
+        "type": "format",
+        "description": "El título de A1 está en negrita y con color de fuente rojo (#FF0000).",
+        "detail": { "range": "A1", "bold": true, "color": "#FF0000" }
+      },
+      {
+        "type": "format",
+        "description": "El título de A1 está alineado al centro de su celda.",
+        "detail": { "range": "A1", "align": "center" }
+      }
+    ],
+    "hints": [
+      "Todo se resuelve con el grupo Fuente y el grupo Alineación de la cinta: primero selecciona el rango, después aplica el botón.",
+      "Encabezados: selecciona A3:D3, pulsa Negrita y elige el amarillo en «Color de relleno». Fila destacada: selecciona A6:D6 y aplica el verde claro.",
+      "Título: selecciona solo A1, pulsa Negrita, elige el rojo (#FF0000) en «Color de fuente» y termina con el botón Centrar del grupo Alineación."
+    ],
+    "solution": "Formatea A3:D3 en negrita con relleno #FFFF00; aplica relleno #92D050 a A6:D6; y en A1 usa negrita, color de fuente #FF0000 y la alineación centrada."
+  },
+  "solution": [
+    { "op": "format", "range": "A3:D3", "bold": true, "fill": "#FFFF00" },
+    { "op": "format", "range": "A6:D6", "fill": "#92D050" },
+    { "op": "format", "range": "A1", "bold": true, "color": "#FF0000", "align": "center" }
+  ]
+}

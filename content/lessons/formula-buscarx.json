@@ -1,0 +1,101 @@
+{
+  "id": "formula-buscarx",
+  "title": "BUSCARX: la BUSCARV mejorada",
+  "summary": "La función de búsqueda moderna: en vez de contar columnas, le das la columna donde buscar y la que quieres de respuesta, en cualquier dirección, con un texto propio para cuando no encuentra.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 10,
+  "order": 8,
+  "tags": ["buscarx", "xlookup", "buscar", "busqueda moderna", "buscar a la izquierda", "traer dato de otra tabla", "buscar un valor", "sin registro"],
+  "concepts": ["buscarx", "buscar-datos"],
+  "prerequisites": ["formula-buscarv"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "BUSCARV tiene tres dolores conocidos: hay que contar en qué columna está la respuesta (y corregir el número si la tabla cambia), solo busca hacia la **derecha**, y si no encuentra devuelve `#N/D` sin que puedas decir qué mostrar en su lugar.\n\nEn este reto el nombre del cliente está **a la izquierda** del correo: BUSCARV no puede traerlo. BUSCARX sí."
+    },
+    {
+      "title": "La función",
+      "code": "=BUSCARX(valor_buscado; matriz_buscada; matriz_devuelta; [si_no_se_encuentra]; [coincidencia]; [modo_de_búsqueda])",
+      "language": "formula",
+      "text": "`BUSCARX` (XLOOKUP) es la versión moderna, disponible en Microsoft 365 y en Excel 2021 o posterior. En lugar de una tabla y un número de columna, le das exactamente las dos columnas que importan:\n\n- `matriz_buscada`: dónde buscar la clave (los correos).\n- `matriz_devuelta`: de dónde sale la respuesta (los nombres), a la derecha **o a la izquierda**, da igual.\n- `si_no_se_encuentra`: lo que prefieres mostrar en vez de `#N/D`.\n- `coincidencia`: 0 es exacta y es el valor por defecto; no hace falta escribirla."
+    },
+    {
+      "title": "Paso a paso",
+      "code": "=BUSCARX(E2;$C$2:$C$13;$A$2:$A$13;\"Sin registro\")",
+      "language": "formula",
+      "text": "Escribe esa fórmula en G2 y arrástrala hasta G13. Los `$` fijan las dos columnas de la tabla de clientes; `E2` queda libre para que cada fila busque su propio correo.\n\nLos dos correos que no existen en la tabla de clientes muestran «Sin registro»: ni un `#N/D` a la vista, sin necesidad de envolver nada con SI.ERROR.",
+      "tip": "Error común: invertir las dos matrices (buscar en los nombres y devolver los correos). Piensa siempre: «busco en… y devuelvo de…». Además, BUSCARX exige que ambas columnas tengan el mismo tamaño; si no, devuelve #¡VALOR!."
+    },
+    {
+      "title": "¿Y si mi Excel no tiene BUSCARX?",
+      "text": "BUSCARX llegó en 2020: está en Microsoft 365 y en Excel 2021 o posterior. En versiones anteriores la fórmula devuelve `#¿NOMBRE?`. El reemplazo clásico es `INDICE + COINCIDIR` (la siguiente lección), que también busca en cualquier dirección.\n\nY si solo quieres tapar los `#N/D` de una BUSCARV que ya funciona, `SI.ERROR` o `SI.ND` lo hacen sin cambiar de función (última lección del curso de fórmulas)."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la hoja Pagos registraste 12 cobros identificados por el correo del cliente. La tabla de clientes está en las columnas A a C, pero su columna Cliente está a la IZQUIERDA del correo: perfecto para estrenar BUSCARX. Completa la columna Cliente de cada pago; los correos sin registro deben mostrar «Sin registro».",
+    "instructions": [
+      "En G2 escribe un BUSCARX que busque el correo de E2 dentro de la columna de correos de los clientes ($C$2:$C$13) y devuelva el nombre de la columna Cliente ($A$2:$A$13), que está a la izquierda del correo.",
+      "Agrega como cuarto argumento el texto \"Sin registro\", para los pagos cuyo correo no está en la tabla de clientes.",
+      "Arrastra la fórmula de G2 hasta G13 con el controlador de relleno."
+    ],
+    "sheets": [
+      {
+        "name": "Pagos",
+        "widths": { "A": 16, "B": 14, "C": 26, "D": 3, "E": 26, "F": 11, "G": 16 },
+        "columnFormats": { "F": "currency" },
+        "rows": [
+          ["Cliente", "Ciudad", "Correo", null, "Correo", "Importe", "Cliente"],
+          ["Ana Torres", "Guadalajara", "ana.torres@correo.com", null, "bruno.lopez@correo.com", 890, null],
+          ["Bruno López", "Monterrey", "bruno.lopez@correo.com", null, "sofia.mendez@correo.com", 1240, null],
+          ["Carla Ruiz", "Puebla", "carla.ruiz@correo.com", null, "ana.torres@correo.com", 2350, null],
+          ["Diego Nieto", "León", "diego.nieto@correo.com", null, "hugo.vega@correo.com", 460, null],
+          ["Elena Mora", "Toluca", "elena.mora@correo.com", null, "carla.ruiz@correo.com", 1575, null],
+          ["Fabio Sala", "Cancún", "fabio.sala@correo.com", null, "pablo.reyes@correo.com", 980, null],
+          ["Gema Pons", "Mérida", "gema.pons@correo.com", null, "julia.campos@correo.com", 1120, null],
+          ["Hugo Vega", "Oaxaca", "hugo.vega@correo.com", null, "diego.nieto@correo.com", 3050, null],
+          ["Iker Duarte", "Veracruz", "iker.duarte@correo.com", null, "elena.mora@correo.com", 640, null],
+          ["Julia Campos", "Chihuahua", "julia.campos@correo.com", null, "iker.duarte@correo.com", 1885, null],
+          ["Kevin Ortiz", "Hermosillo", "kevin.ortiz@correo.com", null, "gema.pons@correo.com", 720, null],
+          ["Laura Este", "Durango", "laura.este@correo.com", null, "fabio.sala@correo.com", 1345, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "G2:G13 debe contener fórmulas (nada escrito a mano).",
+        "detail": { "cells": [ { "ref": "G2:G13", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La fórmula debe usar BUSCARX y tener las dos columnas de la tabla de clientes bloqueadas con $ ($C$2:$C$13 y $A$2:$A$13).",
+        "detail": { "cells": [ { "ref": "G2:G13", "uses": ["BUSCARX"], "contains": ["\\$C\\$2:\\$C\\$13", "\\$A\\$2:\\$A\\$13"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La fórmula busca el correo de E2 en la columna C y devuelve el nombre de la columna A, con \"Sin registro\" como cuarto argumento.",
+        "detail": { "cells": [ { "ref": "G2:G13", "template": "=BUSCARX(E2;$C$2:$C$13;$A$2:$A$13;\"Sin registro\")" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada pago muestra el nombre correcto de su cliente y los correos desconocidos muestran \"Sin registro\".",
+        "detail": {
+          "cells": [
+            { "ref": "G2:G13", "value": ["Bruno López", "Sin registro", "Ana Torres", "Hugo Vega", "Carla Ruiz", "Sin registro", "Julia Campos", "Diego Nieto", "Elena Mora", "Iker Duarte", "Gema Pons", "Fabio Sala"] }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "BUSCARX no lleva número de columna: primero la columna donde buscar y después la columna que quieres de respuesta.",
+      "Bloquea las dos columnas de la tabla de clientes con $ para poder arrastrar sin que se deslicen: $C$2:$C$13 y $A$2:$A$13.",
+      "=BUSCARX(E2;$C$2:$C$13;$A$2:$A$13;\"Sin registro\"). Después arrastra desde la esquina inferior derecha de G2."
+    ],
+    "solution": "En G2 escribe `=BUSCARX(E2;$C$2:$C$13;$A$2:$A$13;\"Sin registro\")` y rellena hasta G13. BUSCARX busca el correo en la columna C y devuelve el nombre de la columna A, aunque esté a la izquierda."
+  },
+  "solution": [
+    { "op": "write", "cell": "G2", "value": "=BUSCARX(E2;$C$2:$C$13;$A$2:$A$13;\"Sin registro\")" },
+    { "op": "fill", "from": "G2", "to": "G13" }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "ordenar-fechas",
+  "title": "Ordenar fechas: la más reciente arriba",
+  "summary": "Ordena fechas de la más reciente a la más antigua con «De mayor a menor»: las fechas son números por dentro, así que el orden numérico es el orden cronológico.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 3,
+  "tags": ["ordenar", "ordenar fechas", "fecha más reciente", "más nuevos primero", "de mayor a menor", "fechas como texto", "sort dates", "cronológico", "sort by date"],
+  "concepts": ["ordenar", "ordenar-fechas", "ordenar-desc"],
+  "prerequisites": ["ordenar-basico"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Necesitas saber qué pedidos son los más recientes: los que hay que surtir primero, los pagos que venían atrasados… Revisar fecha por fecha con los ojos falla en tablas largas, y confundir 05/02 con 05/12 es facilísimo.\n\nLa buena noticia: **ordenar fechas es ordenar números**. Excel guarda cada fecha como un número de serie (el 01/01/1900 es el 1 y cada día suma 1), así que una fecha mayor siempre es una fecha más reciente."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en una celda dentro de la tabla.\n2. Ve a **Datos** → **Ordenar** y marca **Mis datos tienen encabezados**.\n3. En **Ordenar por** elige la columna de fechas (aquí, **Fecha**).\n4. Elige el orden y pulsa **Aceptar**:\n\n- **De mayor a menor**: la fecha más reciente queda arriba (primero lo más nuevo).\n- **De menor a mayor**: la más antigua queda arriba (primero lo más viejo)."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Como las fechas son números de serie, el orden numérico **es** el orden cronológico: no hay ninguna opción especial de «ordenar por fecha», el mismo «De mayor a menor» de los números hace el trabajo.\n\nEl formato con que se muestra la fecha (15/03/2025, 15-mar-2025…) no cambia el valor: Excel ordena lo que hay dentro de la celda, no lo que se ve. Por eso una columna con fechas reales mezcladas con fechas escritas como texto se ordena a medias: en el orden de Excel los números van antes que el texto, así que primero quedan todas las fechas reales y al final el grupo de textos.",
+      "tip": "Piensa en las fechas como una línea del tiempo convertida en números: mayor número = más reciente."
+    },
+    {
+      "title": "Error común: fechas que son texto",
+      "text": "Una fecha escrita como texto —«12-mar», «15/03/2025 » con un espacio de más— se delata porque queda **alineada a la izquierda** en la celda; las fechas reales se alinean a la derecha. Al ordenar, ese texto se compara letra por letra y su orden no tiene nada que ver con el calendario: «12-mar» puede quedar antes que «01-ene».\n\nPor eso, al armar el nivel del cuadro Ordenar, apunta siempre a la columna con fechas de verdad (aquí, **Fecha**), nunca a una columna de textos tipo «12-mar». Si al ordenar el resultado se ve raro, revisa la alineación de la columna: izquierda = texto disfrazado de fecha.",
+      "tip": "Para rescatar fechas como texto, vuelve a escribirlas con formato dd/mm/aaaa o usa «Convertir en número» en el aviso de la celda."
+    }
+  ],
+  "exercise": {
+    "scenario": "Trabajas en el almacén de una tienda en línea. El equipo de paquetería necesita atender primero los envíos más recientes: deja la lista de pedidos ordenada con los más nuevos arriba.",
+    "instructions": [
+      "Haz clic en una celda dentro de la tabla (por ejemplo, B5).",
+      "Ve a Datos → Ordenar y marca «Mis datos tienen encabezados».",
+      "Nivel único: Ordenar por Fecha, orden De mayor a menor (la más reciente arriba).",
+      "Pulsa Aceptar: los pedidos de finales de junio deben quedar arriba y cada pedido debe conservar su cliente y su importe."
+    ],
+    "sheets": [
+      {
+        "name": "Pedidos",
+        "widths": { "A": 10, "B": 18, "C": 13, "D": 12 },
+        "columnFormats": { "D": "currency" },
+        "rows": [
+          ["Pedido", "Cliente", "Fecha", "Importe"],
+          ["P-1201", "Laura Méndez", { "v": "05/02/2025", "format": "date" }, 1580],
+          ["P-1202", "Jorge Ramos", { "v": "18/06/2025", "format": "date" }, 920],
+          ["P-1203", "Ana Toruño", { "v": "27/03/2025", "format": "date" }, 2410],
+          ["P-1204", "Luis Canseco", { "v": "09/01/2025", "format": "date" }, 675],
+          ["P-1205", "Diana Robles", { "v": "14/05/2025", "format": "date" }, 1895],
+          ["P-1206", "Marco Peña", { "v": "02/04/2025", "format": "date" }, 1130],
+          ["P-1207", "Sara Estrada", { "v": "21/02/2025", "format": "date" }, 3040],
+          ["P-1208", "Héctor Guzmán", { "v": "30/06/2025", "format": "date" }, 860],
+          ["P-1209", "Paola Leal", { "v": "11/03/2025", "format": "date" }, 1275],
+          ["P-1210", "Raúl Solís", { "v": "25/05/2025", "format": "date" }, 2190],
+          ["P-1211", "Irene Cordero", { "v": "07/04/2025", "format": "date" }, 540],
+          ["P-1212", "Bruno Salinas", { "v": "19/01/2025", "format": "date" }, 1755],
+          ["P-1213", "Carla Bonilla", { "v": "08/06/2025", "format": "date" }, 1360],
+          ["P-1214", "Emilio Navas", { "v": "16/03/2025", "format": "date" }, 2875],
+          ["P-1215", "Gabriela Ibarra", { "v": "03/05/2025", "format": "date" }, 990],
+          ["P-1216", "Óscar Duarte", { "v": "24/02/2025", "format": "date" }, 1620]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "Las filas están ordenadas por Fecha, de la más reciente a la más antigua, y cada pedido conserva su cliente y su importe.",
+        "detail": {
+          "range": "A1:D17",
+          "headers": true,
+          "levels": [ { "column": "C", "direction": "desc" } ],
+          "integrity": true
+        }
+      },
+      {
+        "type": "action",
+        "description": "Ordenaste con las herramientas de la pestaña Datos abarcando la tabla completa.",
+        "detail": { "action": "sort", "rangeCovers": "A1:D17" }
+      }
+    ],
+    "hints": [
+      "Las fechas se ordenan como números: «De mayor a menor» es lo mismo que «primero la más reciente».",
+      "En el cuadro Ordenar, el nivel debe apuntar a la columna Fecha, no a Pedido ni a Cliente.",
+      "Datos → Ordenar; marca «Mis datos tienen encabezados»; nivel: Fecha → De mayor a menor; Aceptar."
+    ],
+    "solution": "Datos → Ordenar. Marca «Mis datos tienen encabezados». Nivel: Fecha, De mayor a menor. Aceptar: los pedidos más recientes quedan arriba porque las fechas se ordenan como números."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:D17",
+      "headers": true,
+      "levels": [ { "column": "C", "direction": "desc" } ]
+    }
+  ]
+}

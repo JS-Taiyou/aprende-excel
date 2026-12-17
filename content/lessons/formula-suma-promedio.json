@@ -1,0 +1,104 @@
+{
+  "id": "formula-suma-promedio",
+  "title": "SUMA, PROMEDIO, MAX y MIN",
+  "summary": "Deja de sumar con =B2+B3+B4: usa funciones. Aprende la anatomía de una función (nombre, argumentos y rangos con dos puntos) y las cuatro de siempre: SUMA, PROMEDIO, MAX y MIN.",
+  "level": "basico",
+  "category": "formulas",
+  "duration": 8,
+  "order": 3,
+  "tags": ["suma", "sumar columna", "promedio", "media", "max", "min", "maximo", "minimo", "rango", "funciones basicas", "sum", "average"],
+  "concepts": ["formula", "suma", "promedio", "max-min"],
+  "prerequisites": ["formula-operadores"],
+  "steps": [
+    {
+      "title": "El problema: la suma interminable",
+      "text": "Con lo que ya sabes, el total del año sería `=B2+B3+B4+B5+B6+B7+B8+B9+B10+B11+B12+B13`. Funciona, pero es largo, es fácil equivocarte… y si mañana agregas un mes, la fórmula se queda corta.\n\nPara operaciones sobre **muchas celdas** existen las **funciones**: piezas ya armadas de Excel. La de arriba, con una función, es `=SUMA(B2:B13)`."
+    },
+    {
+      "title": "Anatomía de una función",
+      "code": "=PROMEDIO(B2:B13)",
+      "language": "formula",
+      "text": "Toda función tiene **nombre** y **argumentos** entre paréntesis, separados por `;`:\n\n- `SUMA(número1; número2; …)` suma todos sus argumentos.\n- `B2:B13` es un **rango**: «desde B2 hasta B13», las 12 celdas de un tirón. Los dos puntos significan «hasta».\n\nAyuda en pantalla: cuando tecleas `=SUMA(` Excel muestra la firma de la función con sus argumentos, y si escribes las primeras letras (`=SU…`) sugiere los nombres que coinciden; también puedes elegir la función desde el botón **Insertar función**."
+    },
+    {
+      "title": "Las cuatro de siempre",
+      "code": "=MAX(B2:B13)",
+      "language": "formula",
+      "text": "- `SUMA(rango)`: suma el rango. **Ignora el texto y las celdas vacías**, así que no importa si una celda tiene una nota o está en blanco.\n- `PROMEDIO(rango)`: la media aritmética. Es la suma dividida entre cuántos números hay, pero calculado solo: sin contar a mano ni equivocarte con el divisor. También ignora texto y vacías.\n- `MAX(rango)`: el número más grande.\n- `MIN(rango)`: el número más pequeño.\n\nLas cuatro reciben el mismo tipo de argumento, así que aprendiendo una, aprendes las demás."
+    },
+    {
+      "title": "Un detalle que arruina todo",
+      "text": "Si calculas el total en B15, el rango debe terminar en B13: `=SUMA(B2:B13)`. Si por descuido escribes `=SUMA(B2:B15)`, la celda B15 se incluiría a sí misma: una **referencia circular** y Excel se niega a resolverla.\n\nOtro descuido típico: arrastrar el rango y tomar de más, como `B2:B18`, que metería las etiquetas del resumen en el cálculo.",
+      "tip": "Antes de dar Enter, mira que el rango resaltado en color cubra exactamente los datos: ni una celda de más, ni una de menos."
+    }
+  ],
+  "exercise": {
+    "scenario": "Llevas un año registrando las ventas mensuales de tu papelería. Los jefes piden el total, el promedio, el mejor mes y el peor; las etiquetas ya están escritas en la columna A.",
+    "instructions": [
+      "En B15 escribe =SUMA(B2:B13) para el total del año.",
+      "En B16 escribe =PROMEDIO(B2:B13) para el promedio mensual.",
+      "En B17 escribe =MAX(B2:B13) y en B18 escribe =MIN(B2:B13)."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 17, "B": 12 },
+        "columnFormats": { "B": "currency" },
+        "rows": [
+          ["Mes", "Ventas"],
+          ["Enero", 18450],
+          ["Febrero", 15200],
+          ["Marzo", 19800],
+          ["Abril", 17300],
+          ["Mayo", 21000],
+          ["Junio", 16500],
+          ["Julio", 14900],
+          ["Agosto", 18100],
+          ["Septiembre", 22300],
+          ["Octubre", 20400],
+          ["Noviembre", 24800],
+          ["Diciembre", 27600],
+          [null, null],
+          ["Total del año", null],
+          ["Promedio mensual", null],
+          ["Mejor mes", null],
+          ["Peor mes", null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B15 usa SUMA y muestra el total del año.",
+        "detail": { "cells": [ { "ref": "B15", "uses": ["SUMA"], "value": 236350, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B16 usa PROMEDIO y muestra el promedio mensual.",
+        "detail": { "cells": [ { "ref": "B16", "uses": ["PROMEDIO"], "value": 19695.8333333333, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B17 usa MAX y muestra el mejor mes.",
+        "detail": { "cells": [ { "ref": "B17", "uses": ["MAX"], "value": 27600, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B18 usa MIN y muestra el peor mes.",
+        "detail": { "cells": [ { "ref": "B18", "uses": ["MIN"], "value": 14900, "tolerance": 0.01 } ] }
+      }
+    ],
+    "hints": [
+      "Una función es nombre + paréntesis: =SUMA(rango). Los 12 meses van de B2 a B13.",
+      "Los dos puntos significan «hasta»: B2:B13 cubre las 12 celdas de los datos. Si hay varios argumentos, sepáralos con ;.",
+      "B15: =SUMA(B2:B13). B16: =PROMEDIO(B2:B13). B17: =MAX(B2:B13). B18: =MIN(B2:B13)."
+    ],
+    "solution": "En B15 escribe `=SUMA(B2:B13)`; en B16, `=PROMEDIO(B2:B13)`; en B17, `=MAX(B2:B13)`; y en B18, `=MIN(B2:B13)`."
+  },
+  "solution": [
+    { "op": "write", "cell": "B15", "value": "=SUMA(B2:B13)" },
+    { "op": "write", "cell": "B16", "value": "=PROMEDIO(B2:B13)" },
+    { "op": "write", "cell": "B17", "value": "=MAX(B2:B13)" },
+    { "op": "write", "cell": "B18", "value": "=MIN(B2:B13)" }
+  ]
+}

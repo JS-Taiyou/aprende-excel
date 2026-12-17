@@ -1,0 +1,108 @@
+{
+  "id": "texto-extraer",
+  "title": "IZQUIERDA, DERECHA y EXTRAE: cortar texto",
+  "summary": "Toma la parte del texto que te sirve: los primeros caracteres con IZQUIERDA, los últimos con DERECHA y lo del medio con EXTRAE, localizando el separador con ENCONTRAR.",
+  "level": "intermedio",
+  "category": "texto-fechas",
+  "duration": 10,
+  "order": 3,
+  "tags": ["izquierda", "derecha", "extrae", "encontrar", "hallar", "left", "right", "mid", "find", "extraer texto", "separar apellido y nombre", "cortar texto", "dividir texto"],
+  "concepts": ["funciones-texto", "extraer-texto"],
+  "prerequisites": ["texto-espacios"],
+  "steps": [
+    {
+      "title": "El problema: dos datos en una misma celda",
+      "text": "La guía de cada envío junta dos datos en una sola celda: `MMMX-0421` es el código del aeropuerto (4 letras), un guion y el número de manifiesto (4 dígitos). Y los destinatarios llegan como «Hernández, Laura». Para filtrar por aeropuerto u ordenar por apellido, primero hay que **partir el texto** en columnas."
+    },
+    {
+      "title": "Tres formas de cortar",
+      "code": "=IZQUIERDA(A2;4)",
+      "language": "formula",
+      "text": "- `IZQUIERDA(texto; n)`: los **primeros** n caracteres. `=IZQUIERDA(\"MMMX-0421\";4)` → «MMMX».\n- `DERECHA(texto; n)`: los **últimos** n caracteres. `=DERECHA(\"MMMX-0421\";4)` → «0421».\n- `EXTRAE(texto; desde; cuántos)`: lo que esté **en medio**, contando la posición inicial desde 1.\n\nSi la posición es fija (aquí siempre son 4 letras), IZQUIERDA y DERECHA son perfectas. Si el tamaño varía, necesitas localizar primero el separador."
+    },
+    {
+      "title": "ENCONTRAR: dónde está el separador",
+      "code": "=ENCONTRAR(\",\";D2)",
+      "language": "formula",
+      "text": "`ENCONTRAR(texto_buscado; dentro_del_texto)` devuelve la **posición** donde empieza lo que buscas: en «Hernández, Laura», la coma está en la posición 10. Con ese número ya sabes cuántas letras tiene el apellido: `ENCONTRAR(\",\";D2)-1` → 9.\n\n`ENCONTRAR` distingue mayúsculas de minúsculas; si no quieres distinguirlas — o necesitas los comodines `*` y `?` — usa su hermana `HALLAR`, que devuelve lo mismo."
+    },
+    {
+      "title": "Combinar: el apellido y el nombre",
+      "code": "=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)",
+      "language": "formula",
+      "text": "El apellido son las letras **antes** de la coma: `=IZQUIERDA(D2;ENCONTRAR(\",\";D2)-1)`.\n\nEl nombre empieza **dos posiciones después** de la coma (la coma y el espacio): `=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)`. Pedir 100 no es problema: EXTRAE trae lo que haya hasta el final, sin rellenar con nada.\n\nEn Excel moderno también existe **Datos → Texto en columnas**, que parte sin fórmulas; la ventaja de las fórmulas es que se actualizan solas cuando llegan filas nuevas."
+    },
+    {
+      "title": "Error común: contar letras a mano",
+      "text": "Fijar la cantidad a ojo — `=IZQUIERDA(D2;9)` — funciona hasta que llega «De la Cruz, Ana», que tiene más de 9 letras y queda cortada.",
+      "tip": "Deja que la fórmula localice el separador con ENCONTRAR en lugar de usar una posición fija: así funciona con cualquier nombre."
+    }
+  ],
+  "exercise": {
+    "scenario": "En Envíos, cada guía junta el código del aeropuerto (4 letras), un guion y el manifiesto (4 dígitos); los destinatarios llegan como «Apellido, Nombre». Separa todo en columnas.",
+    "instructions": [
+      "En B2 extrae el aeropuerto con IZQUIERDA: los primeros 4 caracteres de la guía (A2). Rellena hasta B11.",
+      "En C2 extrae el manifiesto con DERECHA: los últimos 4 caracteres de la guía. Rellena hasta C11.",
+      "En E2 extrae el apellido de D2: localiza la coma con ENCONTRAR y toma las letras previas con IZQUIERDA. Rellena hasta E11.",
+      "En F2 extrae el nombre de D2 con EXTRAE: empieza dos posiciones después de la coma. Rellena hasta F11."
+    ],
+    "sheets": [
+      {
+        "name": "Envíos",
+        "widths": { "A": 13, "B": 13, "C": 13, "D": 22, "E": 14, "F": 12 },
+        "rows": [
+          ["Guía", "Aeropuerto", "Manifiesto", "Destinatario", "Apellido", "Nombre"],
+          ["MMMX-0421", null, null, "Hernández, Laura", null, null],
+          ["MMMY-1042", null, null, "García, Marcos", null, null],
+          ["MMGL-2087", null, null, "Ramírez, Sofía", null, null],
+          ["MMPB-3311", null, null, "Flores, Diego", null, null],
+          ["MMQT-4023", null, null, "Morales, Carmen", null, null],
+          ["MMTN-5110", null, null, "Vázquez, Andrés", null, null],
+          ["MMCU-6055", null, null, "Cruz, Paola", null, null],
+          ["MMHO-7148", null, null, "Mendoza, Iván", null, null],
+          ["MMDO-8036", null, null, "Pérez, Lucía", null, null],
+          ["MMTG-9024", null, null, "Castro, Bruno", null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2:B11 usa IZQUIERDA para tomar los primeros 4 caracteres de la guía.",
+        "detail": { "cells": [ { "ref": "B2:B11", "formula": true, "uses": ["IZQUIERDA"], "template": "=IZQUIERDA(A2;4)", "value": ["MMMX", "MMMY", "MMGL", "MMPB", "MMQT", "MMTN", "MMCU", "MMHO", "MMDO", "MMTG"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C2:C11 usa DERECHA para tomar los últimos 4 caracteres de la guía.",
+        "detail": { "cells": [ { "ref": "C2:C11", "formula": true, "uses": ["DERECHA"], "template": "=DERECHA(A2;4)", "value": ["0421", "1042", "2087", "3311", "4023", "5110", "6055", "7148", "8036", "9024"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E11 localiza la coma con ENCONTRAR y corta el apellido con IZQUIERDA.",
+        "detail": { "cells": [ { "ref": "E2:E11", "formula": true, "uses": ["IZQUIERDA", "ENCONTRAR"], "template": "=IZQUIERDA(D2;ENCONTRAR(\",\";D2)-1)", "value": ["Hernández", "García", "Ramírez", "Flores", "Morales", "Vázquez", "Cruz", "Mendoza", "Pérez", "Castro"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F2:F11 localiza la coma con ENCONTRAR y toma el nombre con EXTRAE.",
+        "detail": { "cells": [ { "ref": "F2:F11", "formula": true, "uses": ["EXTRAE", "ENCONTRAR"], "template": "=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)", "value": ["Laura", "Marcos", "Sofía", "Diego", "Carmen", "Andrés", "Paola", "Iván", "Lucía", "Bruno"] } ] }
+      }
+    ],
+    "hints": [
+      "IZQUIERDA recibe el texto y cuántos caracteres tomar: aquí son los 4 primeros de la columna A.",
+      "En B2 es `=IZQUIERDA(A2;4)` y en C2 `=DERECHA(A2;4)`.",
+      "La coma está en `ENCONTRAR(\",\";D2)`; el apellido ocupa las posiciones anteriores: `=IZQUIERDA(D2;ENCONTRAR(\",\";D2)-1)`.",
+      "El nombre empieza después de la coma y de su espacio: `=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)`."
+    ],
+    "solution": "En B2 `=IZQUIERDA(A2;4)`, en C2 `=DERECHA(A2;4)`, en E2 `=IZQUIERDA(D2;ENCONTRAR(\",\";D2)-1)` y en F2 `=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)`; rellena cada columna hasta la fila 11."
+  },
+  "solution": [
+    { "op": "write", "cell": "B2", "value": "=IZQUIERDA(A2;4)" },
+    { "op": "fill", "from": "B2", "to": "B11" },
+    { "op": "write", "cell": "C2", "value": "=DERECHA(A2;4)" },
+    { "op": "fill", "from": "C2", "to": "C11" },
+    { "op": "write", "cell": "E2", "value": "=IZQUIERDA(D2;ENCONTRAR(\",\";D2)-1)" },
+    { "op": "fill", "from": "E2", "to": "E11" },
+    { "op": "write", "cell": "F2", "value": "=EXTRAE(D2;ENCONTRAR(\",\";D2)+2;100)" },
+    { "op": "fill", "from": "F2", "to": "F11" }
+  ]
+}

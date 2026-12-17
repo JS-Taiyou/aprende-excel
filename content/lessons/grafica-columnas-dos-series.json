@@ -1,0 +1,89 @@
+{
+  "id": "grafica-columnas-dos-series",
+  "title": "Gráfica de columnas agrupadas: comparar dos años mes a mes",
+  "summary": "Crea una gráfica de columnas agrupadas para comparar las ventas de 2024 y 2025 mes a mes y ver de un vistazo cuándo se separan ambos años.",
+  "level": "basico",
+  "category": "graficas",
+  "duration": 8,
+  "order": 1,
+  "tags": ["grafica", "grafica de columnas", "columnas agrupadas", "column chart", "clustered column", "chart", "series", "categorias", "comparar", "column"],
+  "concepts": ["grafica", "grafica-columnas", "grafica-series"],
+  "prerequisites": ["fundamentos-interfaz"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Una tabla con 24 números no se lee de corrido. Necesitas responder en segundos: ¿qué año vendió más? ¿En qué meses se separan las barras? Una **gráfica de columnas agrupadas** pone los dos años lado a lado bajo cada mes, así el ojo compara antes de leer el dato."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Selecciona el rango `A1:C13` con los encabezados incluidos.\n2. Ve a la pestaña **Insertar** y pulsa **Insertar gráfico**.\n3. En el cuadro elige «Columna agrupada» y deja marcada la opción «Series por columnas».\n4. Pulsa **Insertar**.\n\nEn Excel de escritorio el camino es **Insertar → Gráficos → Columna 2D → Agrupada**."
+    },
+    {
+      "title": "Cómo lee Excel el rango",
+      "text": "Excel interpreta el rango así:\n- La **primera columna** (`Mes`) son las **categorías**: los 12 puntos del eje horizontal.\n- Cada **columna de números** que le sigue es una **serie** con su propio color; el encabezado (`2024`, `2025`) se convierte en su nombre en la leyenda.\n- «Series por columnas» es el modo normal; usa «Series por filas» solo cuando cada fila represente una serie distinta."
+    },
+    {
+      "title": "Error común",
+      "text": "Si seleccionas el rango sin los encabezados, las series aparecen como «Serie 1» y «Serie 2» y pierdes el sentido de la comparación. Si incluyes filas de totales o celdas vacías dentro del rango, aparecen categorías de más o huecos en las barras.",
+      "tip": "Incluye siempre la fila de encabezados en el rango de datos: Excel las usa para nombrar las series en la leyenda."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tienes las ventas mensuales de una tienda en miles de pesos para 2024 y 2025. Tu jefe quiere ver la comparación mes a mes en una sola imagen.",
+    "instructions": [
+      "Selecciona el rango `A1:C13` incluyendo los encabezados.",
+      "Ve a Insertar → Insertar gráfico y elige «Columna agrupada».",
+      "Deja «Series por columnas» y pulsa Insertar."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 14, "B": 12, "C": 12 },
+        "columnFormats": { "B": "currency", "C": "currency" },
+        "rows": [
+          ["Mes", "'2024", "'2025"],
+          ["Enero", 182, 196],
+          ["Febrero", 176, 188],
+          ["Marzo", 205, 214],
+          ["Abril", 198, 207],
+          ["Mayo", 224, 236],
+          ["Junio", 231, 248],
+          ["Julio", 219, 230],
+          ["Agosto", 240, 255],
+          ["Septiembre", 228, 241],
+          ["Octubre", 252, 268],
+          ["Noviembre", 275, 296],
+          ["Diciembre", 310, 338]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "chart",
+        "description": "Hay un gráfico de columnas agrupadas con los 12 meses y dos series (2024 y 2025).",
+        "detail": { "type": "column", "rangeCovers": "A1:C13", "series": 2, "categories": 12 }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos de A1:C13 siguen intactos: la gráfica los lee, no los cambia.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:C13",
+              "value": ["Mes","2024","2025","Enero",182,196,"Febrero",176,188,"Marzo",205,214,"Abril",198,207,"Mayo",224,236,"Junio",231,248,"Julio",219,230,"Agosto",240,255,"Septiembre",228,241,"Octubre",252,268,"Noviembre",275,296,"Diciembre",310,338]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "El rango debe incluir los tres encabezados para que la leyenda diga 2024 y 2025.",
+      "Insertar → Insertar gráfico abre el cuadro; dentro busca «Columna agrupada».",
+      "Selecciona `A1:C13`, elige «Columna agrupada» y pulsa Insertar; no muevas ni borres los datos."
+    ],
+    "solution": "Selecciona `A1:C13`, ve a Insertar → Insertar gráfico, elige «Columna agrupada» y pulsa Insertar. La gráfica lee los encabezados como nombres de serie y el primer mes como categorías."
+  },
+  "solution": [
+    { "op": "chart", "range": "A1:C13", "type": "column" }
+  ]
+}

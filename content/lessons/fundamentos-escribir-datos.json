@@ -1,0 +1,94 @@
+{
+  "id": "fundamentos-escribir-datos",
+  "title": "Escribir y corregir datos: texto, números y fechas",
+  "summary": "Escribe texto, números y fechas (dd/mm/aaaa) y corrige sin miedo: Enter, Tab y Escape para confirmar o cancelar, F2 o doble clic para editar y escribir encima para reemplazar.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 8,
+  "order": 3,
+  "tags": ["escribir", "introducir datos", "fechas", "texto y números", "editar celda", "f2", "escape", "corregir", "escribir fechas"],
+  "concepts": ["introducir-datos"],
+  "prerequisites": ["fundamentos-interfaz"],
+  "steps": [
+    {
+      "title": "Texto a la izquierda, números a la derecha",
+      "text": "Al confirmar lo que escribiste, Excel revisa si puede interpretarlo: los números (`250`, `12.5`) se guardan como **valores numéricos** y se alinean a la derecha; lo demás se guarda como **texto** y se alinea a la izquierda. Las fechas escritas como fechas también son valores y quedan a la derecha.\n\nEsa alineación es tu detector de errores: si un número quedó alineado a la izquierda, Excel lo guardó como texto y más adelante las fórmulas no lo van a sumar.",
+      "tip": "Mira la alineación justo después de confirmar: te avisa al instante cuando Excel entendió algo distinto de lo que creías."
+    },
+    {
+      "title": "Las fechas van como dd/mm/aaaa",
+      "text": "Para escribir una fecha usa el formato `dd/mm/aaaa`: `15/03/2025` es el 15 de marzo de 2025. Excel la guarda internamente como un **número de días**, aunque la muestre como fecha; gracias a eso después podrás ordenar por fecha o calcular cuántos días faltan para una entrega.\n\nSi la escribes en una forma que Excel no reconozca, la guardará como texto: se quedará alineada a la izquierda y no servirá para ordenar ni calcular.",
+      "tip": "Usa siempre dos dígitos para el día y el mes (`05/04/2025`) y separa con `/` o con `-`."
+    },
+    {
+      "title": "Enter, Tab y Escape",
+      "text": "Mientras escribes, el contenido aparece a la vez en la celda y en la barra de fórmulas. **Enter** confirma y baja a la celda siguiente; **Tab** confirma y pasa a la columna de la derecha, perfecto para llenar una fila de corrido.\n\n¿Te arrepentiste a la mitad? **Escape** cancela la edición y la celda vuelve a lo que tenía antes de empezar.",
+      "tip": "Con Enter llenas columnas hacia abajo y con Tab llenas filas hacia la derecha: combinados, te mueves por la tabla casi sin tocar el ratón."
+    },
+    {
+      "title": "Corregir sin borrar todo",
+      "text": "Para corregir una celda tienes dos caminos:\n\n1. **Editar en su lugar**: pulsa **F2** (o haz doble clic en la celda) y el cursor entra en el contenido; muévete con las flechas y cambia solo lo que está mal.\n2. **Escribir encima**: haz clic en la celda y teclea el contenido nuevo; al confirmar, reemplaza todo lo anterior.\n\nCon textos cortos, escribir encima suele ser lo más rápido.",
+      "tip": "Si solo quieres vaciar una celda, selecciónala y pulsa Supr: borra el contenido pero deja la celda y su formato en su lugar."
+    }
+  ],
+  "exercise": {
+    "scenario": "La panadería «La Espiga» cerró el registro de entregas del fin de semana a medias: falta una fecha, un cliente y una cantidad, y un pedido quedó mal escrito. Completa la tabla y corrige la errata.",
+    "instructions": [
+      "Corrige el pedido de la fila 3: entra en C3 con F2 o doble clic y cambia «choclate» por «chocolate»; confirma con Enter.",
+      "Escribe la fecha que falta: en A4 escribe 15/03/2025 y confirma con Enter.",
+      "Completa el cliente que falta: en B5 escribe Mercado Central.",
+      "Falta la cantidad del pedido de la fila 7: en D7 escribe 12."
+    ],
+    "sheets": [
+      {
+        "name": "Entregas",
+        "widths": { "A": 12, "B": 22, "C": 26, "D": 10 },
+        "columnFormats": { "A": "date" },
+        "rows": [
+          [ { "v": "Fecha", "bold": true }, { "v": "Cliente", "bold": true }, { "v": "Pedido", "bold": true }, { "v": "Cajas", "bold": true } ],
+          [ { "v": "14/03/2025", "format": "date" }, "Café La Parroquia", "Pan dulce surtido", 6 ],
+          [ { "v": "14/03/2025", "format": "date" }, "Taller Ortiz", "Conchas de choclate", 10 ],
+          [ null, "Escuela Benito Juarez", "Galletas surtidas", 8 ],
+          [ { "v": "15/03/2025", "format": "date" }, null, "Empanadas de piña", 3 ],
+          [ { "v": "15/03/2025", "format": "date" }, "Farmacia del Sol", "Medias lunas", 5 ],
+          [ { "v": "16/03/2025", "format": "date" }, "Mercado Central", "Rol de canela", null ],
+          [ { "v": "16/03/2025", "format": "date" }, "Taller Ortiz", "Pan de muerto", 4 ]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "C3 dice «Conchas de chocolate», sin erratas.",
+        "detail": { "cells": [ { "ref": "C3", "value": ["Conchas de chocolate"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "A4 tiene la fecha 15/03/2025 guardada como fecha (alineada a la derecha, no como texto).",
+        "detail": { "cells": [ { "ref": "A4", "value": [45731] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B5 tiene el cliente Mercado Central.",
+        "detail": { "cells": [ { "ref": "B5", "value": ["Mercado Central"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "D7 tiene la cantidad 12.",
+        "detail": { "cells": [ { "ref": "D7", "value": [12] } ] }
+      }
+    ],
+    "hints": [
+      "Corregir C3 tiene dos caminos: editarla con F2 o doble clic y cambiar solo la palabra, o escribir encima el nombre completo correcto.",
+      "La fecha es la entrega de la Escuela Benito Juarez: 15/03/2025 en A4, con barras y en ese orden día/mes/año.",
+      "Los datos van así: C3 «Conchas de chocolate», A4 15/03/2025, B5 Mercado Central y D7 el número 12."
+    ],
+    "solution": "Corrige C3 para que diga Conchas de chocolate. Escribe 15/03/2025 en A4, Mercado Central en B5 y 12 en D7, confirmando cada uno con Enter."
+  },
+  "solution": [
+    { "op": "write", "cell": "C3", "value": "Conchas de chocolate" },
+    { "op": "write", "cell": "A4", "value": "15/03/2025" },
+    { "op": "write", "cell": "B5", "value": "Mercado Central" },
+    { "op": "write", "cell": "D7", "value": 12 }
+  ]
+}

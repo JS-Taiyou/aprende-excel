@@ -1,0 +1,114 @@
+{
+  "id": "formula-si-anidado",
+  "title": "SI anidado y las funciones Y y O",
+  "summary": "Asigna resultados por rangos poniendo un SI dentro de otro (la primera condición VERDADERO gana) y combina dos condiciones a la vez con Y y O. Conoce también la alternativa SI.CONJUNTO.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 10,
+  "order": 5,
+  "tags": ["si anidado", "nested if", "funcion y", "funcion o", "and", "or", "si.conjunto", "ifs", "varias condiciones", "rangos de calificacion", "beca"],
+  "concepts": ["si", "si-anidado", "y-o"],
+  "prerequisites": ["formula-si"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Con `SI` eliges entre dos caminos, pero la vida real tiene más: asignar una letra según el puntaje (A, B, C o D) son cuatro caminos. Hacer cuatro columnas con un SI cada una es un enredo; la solución es **anidar** un SI dentro de otro, para que cada caso revise la siguiente condición."
+    },
+    {
+      "title": "SI anidado: la primera condición que se cumple gana",
+      "code": "=SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\")))",
+      "language": "formula",
+      "text": "Excel evalúa las condiciones **en orden**: si `B2>=90` es VERDADERO devuelve \"A\" y ya no mira el resto; si es FALSO, pasa al SI siguiente. El último SI ya no lleva condición pendiente: su valor_si_falso (\"D\") cubre «todo lo demás».\n\nPor eso el orden importa: escribe las condiciones de la más exigente a la más laxa (90, luego 80, luego 70). Si empezaras por `>=70`, un 95 recibiría \"C\" y jamás llegaría a \"A\"."
+    },
+    {
+      "title": "Combinar condiciones con Y y O",
+      "code": "=SI(Y(B2>=70;C2=\"Sí\");\"Becado\";\"Sin beca\")",
+      "language": "formula",
+      "text": "A veces la decisión no depende de un solo dato: la beca requiere puntaje de 70 o más **y** asistencia «Sí». La función `Y` devuelve VERDADERO solo si **todas** sus condiciones se cumplen; con `O` basta con que se cumpla **una**. El resultado de Y u O va como prueba_lógica del SI."
+    },
+    {
+      "title": "La alternativa: SI.CONJUNTO",
+      "code": "=SI.CONJUNTO(B2>=90;\"A\";B2>=80;\"B\";B2>=70;\"C\";VERDADERO;\"D\")",
+      "language": "formula",
+      "text": "`SI.CONJUNTO` hace lo mismo que el SI anidado con menos paréntesis: recibe pares de condición y valor, y devuelve el de la **primera** condición VERDADERO. Necesita Excel 2019 o posterior. Para el «todo lo demás», la última condición suele ser `VERDADERO`.",
+      "tip": "Error común: escribir las condiciones de menor a mayor. Tanto en el SI anidado como en SI.CONJUNTO, la primera condición VERDADERO gana: ordena de la más exigente a la más laxa."
+    }
+  ],
+  "exercise": {
+    "scenario": "Eres auxiliar en una escuela. La lista de Calificaciones trae el puntaje de 12 estudiantes (columna B) y su asistencia (columna C). Completa la letra que le corresponde a cada uno y quién obtiene beca.",
+    "instructions": [
+      "En D2 escribe un SI anidado que asigne la letra: \"A\" si el puntaje es 90 o más; si no, \"B\" si es 80 o más; si no, \"C\" si es 70 o más; y \"D\" en cualquier otro caso.",
+      "Arrastra la fórmula de D2 hasta D13 con el controlador de relleno.",
+      "En E2 escribe un SI con Y que muestre \"Becado\" solo si el puntaje es 70 o más y la asistencia es \"Sí\" (ojo con el acento); y \"Sin beca\" en el caso contrario.",
+      "Arrastra la fórmula de E2 hasta E13."
+    ],
+    "sheets": [
+      {
+        "name": "Calificaciones",
+        "widths": { "A": 16, "B": 10, "C": 12, "D": 9, "E": 12 },
+        "rows": [
+          ["Estudiante", "Puntaje", "Asistencia", "Letra", "Beca"],
+          ["Ana Torres", 92, "Sí", null, null],
+          ["Bruno López", 78, "No", null, null],
+          ["Carla Ruiz", 85, "Sí", null, null],
+          ["Diego Nieto", 67, "Sí", null, null],
+          ["Elena Mora", 90, "No", null, null],
+          ["Fabio Sala", 71, "Sí", null, null],
+          ["Gema Pons", 88, "Sí", null, null],
+          ["Hugo Vega", 59, "Sí", null, null],
+          ["Iker Duarte", 95, "No", null, null],
+          ["Julia Campos", 80, "Sí", null, null],
+          ["Kevin Ortiz", 74, "No", null, null],
+          ["Laura Este", 66, "No", null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 debe contener fórmulas (nada escrito a mano).",
+        "detail": { "cells": [ { "ref": "D2:D13", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "D2:D13 debe usar la función SI anidada: 90 o más es \"A\", 80 o más es \"B\", 70 o más es \"C\" y el resto \"D\".",
+        "detail": { "cells": [ { "ref": "D2:D13", "uses": ["SI"], "template": "=SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\")))" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada estudiante muestra la letra correcta según su puntaje.",
+        "detail": {
+          "cells": [
+            { "ref": "D2:D13", "value": ["A", "C", "B", "D", "A", "C", "B", "D", "A", "B", "C", "D"] }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E13 debe usar SI junto con Y: beca solo con puntaje de 70 o más y asistencia \"Sí\".",
+        "detail": { "cells": [ { "ref": "E2:E13", "uses": ["SI", "Y"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada fila muestra \"Becado\" solo si cumple las dos condiciones, y \"Sin beca\" en el resto.",
+        "detail": {
+          "cells": [
+            { "ref": "E2:E13", "value": ["Becado", "Sin beca", "Becado", "Sin beca", "Sin beca", "Becado", "Becado", "Sin beca", "Sin beca", "Becado", "Sin beca", "Sin beca"] }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "En el SI anidado, cada valor_si_falso es otro SI. Dentro del Y separa las dos condiciones con ;.",
+      "Fíjate en las filas límite: Elena tiene 90 (le toca \"A\") y Julia tiene 80 (le toca \"B\"). Para la beca, Elena no la recibe aunque su puntaje sea alto: falta la asistencia.",
+      "D2: =SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\"))) · E2: =SI(Y(B2>=70;C2=\"Sí\");\"Becado\";\"Sin beca\"). Después arrastra cada una hasta la fila 13."
+    ],
+    "solution": "En D2 escribe `=SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\")))` y rellena hasta D13. En E2 escribe `=SI(Y(B2>=70;C2=\"Sí\");\"Becado\";\"Sin beca\")` y rellena hasta E13."
+  },
+  "solution": [
+    { "op": "write", "cell": "D2", "value": "=SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\")))" },
+    { "op": "fill", "from": "D2", "to": "D13" },
+    { "op": "write", "cell": "E2", "value": "=SI(Y(B2>=70;C2=\"Sí\");\"Becado\";\"Sin beca\")" },
+    { "op": "fill", "from": "E2", "to": "E13" }
+  ]
+}

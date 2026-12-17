@@ -1,0 +1,88 @@
+{
+  "id": "grafica-linea-tendencia",
+  "title": "Gráfica de línea: ver la tendencia a lo largo del tiempo",
+  "summary": "Usa una gráfica de línea para mostrar la tendencia de tickets cerrados a lo largo del año y compararlos contra una meta constante.",
+  "level": "basico",
+  "category": "graficas",
+  "duration": 7,
+  "order": 2,
+  "tags": ["grafica", "grafica de linea", "linea", "line chart", "tendencia", "trend", "tiempo", "meta", "chart", "line"],
+  "concepts": ["grafica", "grafica-linea"],
+  "prerequisites": ["grafica-columnas-dos-series"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Una columna de números mensuales te dice cuántos tickets se cerraron, pero no te dice si la tendencia sube, se estanca o rompe la meta. Una **gráfica de línea** conecta los puntos y muestra la dirección: una recta plana de meta y una curva de cerrados que cruza o no esa línea."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Selecciona `A1:C13` con los encabezados.\n2. Ve a **Insertar → Insertar gráfico**.\n3. Elige «Línea» y pulsa **Insertar**.\n\nEn Excel de escritorio usa **Insertar → Gráficos → Línea → Línea con marcadores**."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Cada serie es una línea. Los puntos están sobre los meses, que actúan como categorías. La serie **Meta** se dibuja como una línea horizontal de referencia; la serie **Cerrados** muestra la tendencia real. Las líneas funcionan mejor cuando las categorías tienen un orden natural (tiempo); si las categorías no tienen orden, las columnas suelen ser más claras."
+    },
+    {
+      "title": "Cuándo NO usar línea",
+      "text": "Si las categorías no tienen orden natural —sucursales, productos, regiones— una línea puede inventar una tendencia que no existe. Ahí preferimos columnas o barras.",
+      "tip": "Usa líneas para evoluciones temporales y columnas para comparar categorías independientes."
+    }
+  ],
+  "exercise": {
+    "scenario": "El equipo de soporte registró los tickets cerrados mes a mes y la meta trimestral. Quieren una gráfica que muestre cuándo la curva de cerrados supera la meta.",
+    "instructions": [
+      "Selecciona el rango `A1:C13` con los encabezados.",
+      "Ve a Insertar → Insertar gráfico y elige «Línea».",
+      "Pulsa Insertar para crear la gráfica."
+    ],
+    "sheets": [
+      {
+        "name": "Tickets",
+        "widths": { "A": 14, "B": 12, "C": 10 },
+        "rows": [
+          ["Mes", "Cerrados", "Meta"],
+          ["Enero", 118, 120],
+          ["Febrero", 132, 120],
+          ["Marzo", 127, 120],
+          ["Abril", 141, 130],
+          ["Mayo", 139, 130],
+          ["Junio", 156, 130],
+          ["Julio", 149, 140],
+          ["Agosto", 160, 140],
+          ["Septiembre", 171, 140],
+          ["Octubre", 165, 150],
+          ["Noviembre", 178, 150],
+          ["Diciembre", 190, 150]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "chart",
+        "description": "Hay un gráfico de línea con los 12 meses y dos series (Cerrados y Meta).",
+        "detail": { "type": "line", "rangeCovers": "A1:C13", "series": 2, "categories": 12 }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos de A1:C13 siguen intactos.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:C13",
+              "value": ["Mes","Cerrados","Meta","Enero",118,120,"Febrero",132,120,"Marzo",127,120,"Abril",141,130,"Mayo",139,130,"Junio",156,130,"Julio",149,140,"Agosto",160,140,"Septiembre",171,140,"Octubre",165,150,"Noviembre",178,150,"Diciembre",190,150]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Este reto es casi igual al de columnas, pero cambia el tipo de gráfico.",
+      "En el cuadro de Insertar gráfico busca «Línea», no «Columna agrupada».",
+      "Selecciona `A1:C13`, elige «Línea» y pulsa Insertar."
+    ],
+    "solution": "Selecciona `A1:C13`, abre Insertar → Insertar gráfico, elige «Línea» y pulsa Insertar. Cada serie se dibuja como una línea y los meses son las categorías del eje horizontal."
+  },
+  "solution": [
+    { "op": "chart", "range": "A1:C13", "type": "line" }
+  ]
+}

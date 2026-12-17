@@ -1,0 +1,121 @@
+{
+  "id": "formula-indice-coincidir",
+  "title": "INDICE + COINCIDIR: una búsqueda que no se rompe",
+  "summary": "COINCIDIR encuentra la posición de un valor e INDICE devuelve el dato de esa posición: juntas buscan en cualquier dirección y siguen funcionando aunque inserten columnas en la tabla. Incluye la búsqueda en dos dimensiones con dos COINCIDIR.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 10,
+  "order": 9,
+  "tags": ["indice", "coincidir", "index", "match", "index match", "buscar a la izquierda", "busqueda bidimensional", "dos dimensiones", "tarifas", "matriz"],
+  "concepts": ["indice-coincidir", "buscar-datos"],
+  "prerequisites": ["formula-buscarv"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "BUSCARV funciona, pero es frágil: si alguien inserta una columna en la tabla, el número de columna queda desfasado y la fórmula empieza a traer el dato equivocado **sin avisar**. Y sigue sin poder buscar hacia la izquierda.\n\nINDICE + COINCIDIR no depende de ningún número de columna. Por eso a esta combinación la llaman la búsqueda que no se rompe."
+    },
+    {
+      "title": "Las dos piezas",
+      "code": "=COINCIDIR(E2;$A$2:$A$21;0)",
+      "language": "formula",
+      "text": "`COINCIDIR` (MATCH) no devuelve un valor: devuelve la **posición**. `=COINCIDIR(E2;$A$2:$A$21;0)` te dice en qué lugar del rango está el código de E2 (el 0 pide coincidencia exacta; sin él la búsqueda es aproximada).\n\n`INDICE` (INDEX) hace lo contrario: le das una posición y devuelve el valor. `=INDICE($C$2:$C$21;4)` devuelve el dato que está en la fila 4 del rango. Encajan a la perfección: COINCIDIR encuentra la fila e INDICE la usa."
+    },
+    {
+      "title": "Paso a paso",
+      "code": "=INDICE($C$2:$C$21;COINCIDIR(E2;$A$2:$A$21;0))",
+      "language": "formula",
+      "text": "Escribe esa fórmula en G2 y arrástrala hasta G21. Por dentro: COINCIDIR localiza el código de E2 en la columna de códigos e INDICE trae el precio de esa posición en la de precios. Las dos columnas de la tabla van con `$`; solo `E2` se desplaza al arrastrar.\n\nFíjate en lo que **no** hay: ningún número de columna. Si mañana insertan una columna entre el código y el precio, la fórmula sigue funcionando igual."
+    },
+    {
+      "title": "La búsqueda en dos dimensiones",
+      "code": "=INDICE(J2:L4;COINCIDIR(I6;$I$2:$I$4;0);COINCIDIR(J6;$J$1:$L$1;0))",
+      "language": "formula",
+      "text": "En un cuadro de tarifas (zonas en filas, pesos en columnas) la respuesta se cruza: un COINCIDIR encuentra la **fila** y otro la **columna**, e INDICE recibe las dos posiciones y devuelve el cruce. Es el patrón estándar para tablas dobles, sin importar si los encabezados están arriba o a la izquierda.",
+      "tip": "Error común: olvidar el 0 en COINCIDIR. Sin ese argumento la búsqueda es aproximada y puede devolver la posición de otro valor. Con códigos y nombres, casi siempre quieres la exacta: 0."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la hoja Pedidos anotas ventas por código de artículo; la lista de precios está en las columnas A a C. Completa la columna Precio unitario de cada pedido con INDICE + COINCIDIR. Abajo a la derecha hay un cuadro de tarifas de envío: calcula en K6 la tarifa de la zona y el peso anotados.",
+    "instructions": [
+      "En G2 escribe una sola fórmula con INDICE y COINCIDIR: COINCIDIR encuentra la fila del código de E2 dentro de $A$2:$A$21 (coincidencia exacta, 0) e INDICE devuelve el precio de esa fila desde $C$2:$C$21. Bloquea las dos columnas con $.",
+      "Arrastra la fórmula de G2 hasta G21 con el controlador de relleno.",
+      "En K6 calcula la tarifa de envío cruzando el cuadro J2:L4: un COINCIDIR para la fila de la zona (I6) dentro de $I$2:$I$4 y otro para la columna del peso (J6) dentro de $J$1:$L$1. Bloquea esos rangos con $."
+    ],
+    "sheets": [
+      {
+        "name": "Pedidos",
+        "widths": { "A": 10, "B": 20, "C": 10, "D": 3, "E": 10, "F": 10, "G": 14, "H": 3, "I": 13, "J": 12, "K": 12, "L": 14 },
+        "columnFormats": { "C": "currency", "G": "currency", "J": "currency", "K": "currency", "L": "currency" },
+        "rows": [
+          ["Código", "Producto", "Precio", null, "Código", "Cantidad", "Precio unitario", null, "Zona", "Hasta 5 kg", "5 a 20 kg", "Más de 20 kg"],
+          ["ART-01", "Aceite 1 L", 58, null, "ART-07", 2, null, null, "Zona Norte", 60, 110, 160],
+          ["ART-02", "Arroz 1 kg", 33.5, null, "ART-01", 1, null, null, "Zona Centro", 40, 80, 120],
+          ["ART-03", "Azúcar 1 kg", 29.8, null, "ART-16", 3, null, null, "Zona Sur", 50, 95, 145],
+          ["ART-04", "Café molido", 89, null, "ART-10", 5, null, null, null, null, null, null],
+          ["ART-05", "Fideos 500 g", 21.9, null, "ART-13", 4, null, null, "Zona Sur", "5 a 20 kg", null, null],
+          ["ART-06", "Harina 1 kg", 27.4, null, "ART-04", 1, null, null, null, null, null, null],
+          ["ART-07", "Leche evaporada", 26.5, null, "ART-19", 6, null, null, null, null, null, null],
+          ["ART-08", "Atún en agua", 19.9, null, "ART-02", 2, null, null, null, null, null, null],
+          ["ART-09", "Frijol 1 kg", 42.6, null, "ART-11", 3, null, null, null, null, null, null],
+          ["ART-10", "Sal 1 kg", 12.3, null, "ART-20", 1, null, null, null, null, null, null],
+          ["ART-11", "Salsa de tomate", 18.7, null, "ART-05", 4, null, null, null, null, null, null],
+          ["ART-12", "Detergente 1 kg", 45.2, null, "ART-14", 2, null, null, null, null, null, null],
+          ["ART-13", "Jabón de barra", 15, null, "ART-08", 5, null, null, null, null, null, null],
+          ["ART-14", "Cloro 1 L", 28.3, null, "ART-17", 3, null, null, null, null, null, null],
+          ["ART-15", "Esponjas paquete", 39.8, null, "ART-03", 1, null, null, null, null, null, null],
+          ["ART-16", "Refresco 2 L", 32.5, null, "ART-12", 2, null, null, null, null, null, null],
+          ["ART-17", "Agua mineral 1 L", 12, null, "ART-06", 4, null, null, null, null, null, null],
+          ["ART-18", "Jugo de naranja 1 L", 24, null, "ART-18", 1, null, null, null, null, null, null],
+          ["ART-19", "Galletas saladas", 16.9, null, "ART-09", 3, null, null, null, null, null, null],
+          ["ART-20", "Chocolate en polvo", 52.6, null, "ART-15", 2, null, null, null, null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "G2:G21 debe contener fórmulas (nada escrito a mano).",
+        "detail": { "cells": [ { "ref": "G2:G21", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada precio debe salir de una fórmula que use INDICE y COINCIDIR.",
+        "detail": { "cells": [ { "ref": "G2:G21", "uses": ["INDICE", "COINCIDIR"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La fórmula debe buscar el código de E2 en $A$2:$A$21 con coincidencia exacta y traer el precio de $C$2:$C$21 (todo bloqueado con $, salvo E2).",
+        "detail": { "cells": [ { "ref": "G2:G21", "template": "=INDICE($C$2:$C$21;COINCIDIR(E2;$A$2:$A$21;0))" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada pedido muestra el precio unitario correcto de su artículo.",
+        "detail": {
+          "cells": [
+            { "ref": "G2:G21", "value": [26.5, 58, 32.5, 12.3, 15, 89, 16.9, 33.5, 18.7, 52.6, 21.9, 28.3, 19.9, 12, 29.8, 45.2, 27.4, 24, 42.6, 39.8] }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "K6 cruza el cuadro de tarifas con dos COINCIDIR (zona y peso) e INDICE, con los rangos bloqueados con $, y muestra la tarifa de envío.",
+        "detail": {
+          "cells": [
+            { "ref": "K6", "uses": ["INDICE", "COINCIDIR"], "contains": ["\\$I\\$2:\\$I\\$4", "\\$J\\$1:\\$L\\$1"], "value": 95 }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Primero piensa en la posición: =COINCIDIR(E2;$A$2:$A$21;0) te dice en qué fila de la lista de precios está el código. INDICE necesita esa posición.",
+      "G2: =INDICE($C$2:$C$21;COINCIDIR(E2;$A$2:$A$21;0)). Los $ fijan la lista de precios; el código de E2 cambia con cada fila.",
+      "K6: =INDICE(J2:L4;COINCIDIR(I6;$I$2:$I$4;0);COINCIDIR(J6;$J$1:$L$1;0)). El primer COINCIDIR da la fila (la zona) y el segundo la columna (el peso)."
+    ],
+    "solution": "En G2 escribe `=INDICE($C$2:$C$21;COINCIDIR(E2;$A$2:$A$21;0))` y rellena hasta G21. En K6 escribe `=INDICE(J2:L4;COINCIDIR(I6;$I$2:$I$4;0);COINCIDIR(J6;$J$1:$L$1;0))` para cruzar zona y peso en el cuadro de tarifas."
+  },
+  "solution": [
+    { "op": "write", "cell": "G2", "value": "=INDICE($C$2:$C$21;COINCIDIR(E2;$A$2:$A$21;0))" },
+    { "op": "fill", "from": "G2", "to": "G21" },
+    { "op": "write", "cell": "K6", "value": "=INDICE(J2:L4;COINCIDIR(I6;$I$2:$I$4;0);COINCIDIR(J6;$J$1:$L$1;0))" }
+  ]
+}

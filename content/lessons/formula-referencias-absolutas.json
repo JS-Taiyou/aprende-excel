@@ -1,0 +1,110 @@
+{
+  "id": "formula-referencias-absolutas",
+  "title": "Referencias absolutas y mixtas: fijar con $",
+  "summary": "Al copiar una fórmula, sus referencias se mueven. Aprende a fijar una celda con $ ($F$1), a alternar con la tecla F4 y a combinar columna fija con fila fija ($B18 y C$17) en tablas de doble entrada.",
+  "level": "basico",
+  "category": "formulas",
+  "duration": 9,
+  "order": 2,
+  "tags": ["referencias absolutas", "referencia mixta", "fijar celda", "signo pesos", "$", "f4", "absolute reference", "mixed reference", "rellenar formulas", "arrastrar formulas"],
+  "concepts": ["referencias-absolutas", "referencias-mixtas", "rellenar-formulas"],
+  "prerequisites": ["fundamentos-referencias"],
+  "steps": [
+    {
+      "title": "El problema: la tasa se desliza",
+      "text": "En la lección anterior cada fórmula usaba celdas de **su propia fila**, y al arrastrar todo funcionaba. Pero ¿qué pasa si el dato que necesitas está en **una sola celda**, como la tasa de IVA en F1?\n\nSi en E2 escribes `=D2*F1` y arrastras hasta E13, en E3 la fórmula dice `=D3*F2`: la referencia **relativa** siguió el movimiento y ahora multiplica por una celda vacía. El resultado es 0 (o un dato equivocado)."
+    },
+    {
+      "title": "El signo $ congela una referencia",
+      "code": "=D2*$F$1",
+      "language": "formula",
+      "text": "Pon un **$** delante de la letra de la columna y otro delante del número de fila: `$F$1` es una referencia **absoluta**. Al copiar o arrastrar la fórmula, `$F$1` **no se mueve**: siempre apunta a la tasa.\n\nTruco: con la referencia seleccionada (en la barra de fórmulas o mientras la tecleas), pulsa **F4** para alternar entre los cuatro modos: `B2` → `$B$2` → `B$2` → `$B2`."
+    },
+    {
+      "title": "Referencias mixtas: fijar solo la mitad",
+      "code": "=$B18*C$17",
+      "language": "formula",
+      "text": "A veces no quieres congelar todo, solo la mitad:\n\n- `$B18`: columna fija (siempre B), fila libre (18, 19, 20…).\n- `C$17`: columna libre (C, D, E…), fila fija (siempre 17).\n\nCombinando las dos se llenan las **tablas de doble entrada**, como un cotizador: los precios van en una columna y las cantidades en una fila, y una sola fórmula rellenada en las dos direcciones calcula toda la tabla."
+    },
+    {
+      "title": "¿Cuándo usar cada una?",
+      "text": "Una regla sencilla para decidir:\n\n1. **Dato único para todas las filas** (una tasa, un IVA): absoluta, `$F$1`.\n2. **El dato está en una columna a la izquierda** (precios) y arrastras a la derecha: `$B18`, con columna fija.\n3. **El dato está en una fila de arriba** (cantidades) y arrastras hacia abajo: `C$17`, con fila fija.\n\nLas referencias relativas (`D2`) siguen siendo las que más usarás: son las que hacen que una fórmula «se adapte» a cada fila.",
+      "tip": "Error común: si al rellenar aparecen ceros, vacíos o #¡REF! donde deberían haber números, casi siempre falta un $ en la celda que no debía moverse."
+    }
+  ],
+  "exercise": {
+    "scenario": "Vendes equipo de cómputo. La tasa de IVA está en la celda F1 y debes calcular el IVA de cada venta sin que la referencia se deslice al rellenar. Más abajo preparaste un cotizador de precios según unidades.",
+    "instructions": [
+      "En E2 escribe =D2*$F$1 (importa la tasa de F1 fija con $) y arrastra hasta E13.",
+      "En el cotizador de abajo, escribe en C18 =$B18*C$17 y rellena hasta G20 (arrastra a la derecha y hacia abajo)."
+    ],
+    "sheets": [
+      {
+        "name": "Cotizador",
+        "widths": { "A": 24, "B": 10, "C": 10, "D": 12, "E": 11, "F": 9, "G": 13 },
+        "columnFormats": { "B": "currency", "D": "currency" },
+        "rows": [
+          ["Producto", "Precio", "Cantidad", "Importe", "IVA", { "v": 0.16, "format": "percent", "bold": true }, { "v": "Tasa de IVA", "bold": true }],
+          ["Teclado inalámbrico", 450, 3, 1350, null, null, null],
+          ["Mouse óptico", 220, 5, 1100, null, null, null],
+          ["Monitor 24 pulgadas", 3299, 2, 6598, null, null, null],
+          ["Laptop de oficina", 14500, 1, 14500, null, null, null],
+          ["Impresora multifuncional", 2790, 2, 5580, null, null, null],
+          ["Webcam HD", 620, 4, 2480, null, null, null],
+          ["Audífonos con micrófono", 899, 6, 5394, null, null, null],
+          ["Bocina Bluetooth", 749, 3, 2247, null, null, null],
+          ["Memoria USB de 64 GB", 160, 10, 1600, null, null, null],
+          ["Disco duro externo", 1850, 2, 3700, null, null, null],
+          ["Router de doble banda", 980, 3, 2940, null, null, null],
+          ["Cable HDMI de 2 m", 120, 8, 960, null, null, null],
+          [null, null, null, null, null, null, null],
+          [null, null, null, null, null, null, null],
+          [{ "v": "Cotizador: total según unidades", "bold": true }, null, null, null, null, null, null],
+          ["Producto", "Precio", 1, { "v": 2, "format": "general" }, 3, 4, 5],
+          ["Teclado inalámbrico", 450, null, null, null, null, null],
+          ["Mouse óptico", 220, null, null, null, null, null],
+          ["Webcam HD", 620, null, null, null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "E2:E13 contiene fórmulas que fijan la tasa con $ ($F$1).",
+        "detail": { "cells": [ { "ref": "E2:E13", "formula": true, "contains": ["\\$F\\$1"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada IVA multiplica el importe de su fila por la tasa fija de F1.",
+        "detail": { "cells": [ { "ref": "E2:E13", "template": "=D2*$F$1" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "El IVA de cada venta es el 16% de su importe.",
+        "detail": { "cells": [ { "ref": "E2:E13", "value": [216, 176, 1055.68, 2320, 892.8, 396.8, 863.04, 359.52, 256, 592, 470.4, 153.6], "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "El cotizador usa referencias mixtas: precio con columna fija ($B18) y unidades con fila fija (C$17).",
+        "detail": { "cells": [ { "ref": "C18:G20", "formula": true, "template": "=$B18*C$17" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada total del cotizador es precio × unidades.",
+        "detail": { "cells": [ { "ref": "C18:G20", "value": [450, 900, 1350, 1800, 2250, 220, 440, 660, 880, 1100, 620, 1240, 1860, 2480, 3100], "tolerance": 0.01 } ] }
+      }
+    ],
+    "hints": [
+      "Si arrastras =D2*F1 hacia abajo, la tasa se convierte en F2, F3… porque una referencia relativa sigue el movimiento. El signo $ la congela.",
+      "Pulsa F4 con la referencia seleccionada para alternar entre B2, $B$2, B$2 y $B2.",
+      "E2: =D2*$F$1. En el cotizador: =$B18*C$17 en C18, rellenada hasta G20."
+    ],
+    "solution": "En E2 escribe `=D2*$F$1` y rellena hasta E13. Después escribe `=$B18*C$17` en C18 y rellena hasta G20."
+  },
+  "solution": [
+    { "op": "write", "cell": "E2", "value": "=D2*$F$1" },
+    { "op": "fill", "from": "E2", "to": "E13" },
+    { "op": "write", "cell": "C18", "value": "=$B18*C$17" },
+    { "op": "fill", "from": "C18", "to": "G20" }
+  ]
+}

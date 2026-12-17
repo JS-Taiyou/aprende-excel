@@ -1,0 +1,103 @@
+{
+  "id": "fecha-dias",
+  "title": "DIAS y SIFECHA: tiempo entre fechas",
+  "summary": "Calcula cuántos días hay entre dos fechas restando o con DIAS, los meses completos y años con SIFECHA, y los vencimientos a n meses con FECHA.MES.",
+  "level": "intermedio",
+  "category": "texto-fechas",
+  "duration": 9,
+  "order": 7,
+  "tags": ["dias", "sifecha", "datedif", "fecha.mes", "edate", "días entre fechas", "diferencia entre fechas", "calcular edad", "antigüedad", "días de retraso"],
+  "concepts": ["funciones-fecha"],
+  "prerequisites": ["fecha-partes"],
+  "steps": [
+    {
+      "title": "El problema: tres preguntas de fechas",
+      "text": "El control de entregas pregunta tres cosas: ¿cuántos días se atrasó cada pedido?, ¿hace cuántos meses se hizo el pedido?, y ¿cuándo vence un plazo de 6 meses? Las tres se responden con aritmética de fechas… y con dos funciones hechas justo para eso."
+    },
+    {
+      "title": "Restar fechas, o DIAS",
+      "code": "=DIAS(D3;C3)",
+      "language": "formula",
+      "text": "Como las fechas son números, la resta da la diferencia en días: `=D3-C3`. La función `DIAS(fecha_final; fecha_inicial)` (DAYS) hace lo mismo dejando claro cuál va primero: `=DIAS(D3;C3)` son los días entre el compromiso (C3) y la entrega (D3).\n\nSi el resultado es **negativo**, no es un error: la entrega llegó antes del compromiso."
+    },
+    {
+      "title": "Meses completos: SIFECHA",
+      "code": "=SIFECHA(B3;$B$1;\"M\")",
+      "language": "formula",
+      "text": "«¿Cuántos meses han pasado?» no es lo mismo que dividir los días entre 30. `SIFECHA(fecha_inicial; fecha_final; unidad)` (DATEDIF) cuenta meses **completos**: con `\"M\"` da meses, `\"Y\"` años, `\"D\"` días y `\"YM\"` los meses que sobran después de los años cumplidos. Es la función clásica para edades y antigüedades; Excel ya no la documenta, pero sigue funcionando en todas las versiones.\n\nLa fecha inicial debe ser la menor: al revés, devuelve `#¡NUM!`."
+    },
+    {
+      "title": "Vencimientos: FECHA.MES",
+      "code": "=FECHA.MES(B3;6)",
+      "language": "formula",
+      "text": "`FECHA.MES(fecha; meses)` (EDATE) devuelve la misma fecha, n meses después (o antes, con el número negativo). Es la forma correcta de calcular un plazo de «6 meses»: `=FECHA.MES(B3;6)`. Y corrige sola los meses cortos: 31/01 más un mes es 28/02, no el 03/03.",
+      "tip": "El resultado de SIFECHA es un número de meses, y el de FECHA.MES un número de serie: aplica formato de fecha donde corresponda."
+    }
+  ],
+  "exercise": {
+    "scenario": "El reporte de entregas compara cada pedido con su fecha comprometida. La fecha de corte del reporte está en B1. Calcula los días de retraso, los meses completos desde el pedido y el vencimiento a 6 meses.",
+    "instructions": [
+      "En E3 calcula los días de retraso con DIAS: la entrega (D3) frente al compromiso (C3). Rellena hasta E12.",
+      "En F3 calcula con SIFECHA los meses completos entre el pedido (B3) y la fecha de corte B1, que debes fijar como $B$1. La unidad es «M». Rellena hasta F12.",
+      "En G3 calcula el vencimiento con FECHA.MES: la fecha del pedido más 6 meses. Rellena hasta G12.",
+      "G muestra números: selecciona G3:G12 y aplica formato de fecha."
+    ],
+    "sheets": [
+      {
+        "name": "Entregas",
+        "widths": { "A": 10, "B": 13, "C": 13, "D": 13, "E": 15, "F": 20, "G": 15 },
+        "rows": [
+          ["Fecha de corte:", { "v": "30/06/2025", "format": "date", "bold": true }],
+          ["Pedido", "Fecha pedido", "Compromiso", "Entrega", "Días de retraso", "Meses desde el pedido", "Vence (6 meses)"],
+          ["P-1001", { "v": "05/01/2025", "format": "date" }, { "v": "20/01/2025", "format": "date" }, { "v": "24/01/2025", "format": "date" }, null, null, null],
+          ["P-1002", { "v": "18/01/2025", "format": "date" }, { "v": "05/02/2025", "format": "date" }, { "v": "02/02/2025", "format": "date" }, null, null, null],
+          ["P-1003", { "v": "03/02/2025", "format": "date" }, { "v": "21/02/2025", "format": "date" }, { "v": "28/02/2025", "format": "date" }, null, null, null],
+          ["P-1004", { "v": "22/02/2025", "format": "date" }, { "v": "15/03/2025", "format": "date" }, { "v": "15/03/2025", "format": "date" }, null, null, null],
+          ["P-1005", { "v": "10/03/2025", "format": "date" }, { "v": "01/04/2025", "format": "date" }, { "v": "09/04/2025", "format": "date" }, null, null, null],
+          ["P-1006", { "v": "28/03/2025", "format": "date" }, { "v": "18/04/2025", "format": "date" }, { "v": "25/04/2025", "format": "date" }, null, null, null],
+          ["P-1007", { "v": "15/04/2025", "format": "date" }, { "v": "10/05/2025", "format": "date" }, { "v": "16/05/2025", "format": "date" }, null, null, null],
+          ["P-1008", { "v": "02/05/2025", "format": "date" }, { "v": "27/05/2025", "format": "date" }, { "v": "03/06/2025", "format": "date" }, null, null, null],
+          ["P-1009", { "v": "20/05/2025", "format": "date" }, { "v": "12/06/2025", "format": "date" }, { "v": "12/06/2025", "format": "date" }, null, null, null],
+          ["P-1010", { "v": "08/06/2025", "format": "date" }, { "v": "30/06/2025", "format": "date" }, { "v": "08/07/2025", "format": "date" }, null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "E3:E12 usa DIAS entre la entrega y el compromiso.",
+        "detail": { "cells": [ { "ref": "E3:E12", "formula": true, "uses": ["DIAS"], "template": "=DIAS(D3;C3)", "value": [4, -3, 7, 0, 8, 7, 6, 7, 0, 8] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F3:F12 usa SIFECHA con el corte fijado en $B$1 y la unidad «M».",
+        "detail": { "cells": [ { "ref": "F3:F12", "formula": true, "uses": ["SIFECHA"], "template": "=SIFECHA(B3;$B$1;\"M\")", "value": [5, 5, 4, 4, 3, 3, 2, 1, 1, 0] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "G3:G12 usa FECHA.MES para el vencimiento a 6 meses.",
+        "detail": { "cells": [ { "ref": "G3:G12", "formula": true, "uses": ["FECHA.MES"], "template": "=FECHA.MES(B3;6)", "value": [45843, 45856, 45872, 45891, 45910, 45928, 45945, 45963, 45981, 45999] } ] }
+      },
+      {
+        "type": "format",
+        "description": "G3:G12 tiene formato de fecha, no número.",
+        "detail": { "range": "G3:G12", "format": "date" }
+      }
+    ],
+    "hints": [
+      "DIAS(fecha_final; fecha_inicial): el retraso es la entrega menos el compromiso.",
+      "En E3 es `=DIAS(D3;C3)`. En F3, SIFECHA recibe primero la fecha menor (el pedido) y después el corte fijo.",
+      "En F3 es `=SIFECHA(B3;$B$1;\"M\")` y en G3 `=FECHA.MES(B3;6)`; después, formato de fecha en G3:G12."
+    ],
+    "solution": "En E3 escribe `=DIAS(D3;C3)`, en F3 `=SIFECHA(B3;$B$1;\"M\")` y en G3 `=FECHA.MES(B3;6)`, rellenando hasta la fila 12; después aplica formato de fecha a G3:G12."
+  },
+  "solution": [
+    { "op": "write", "cell": "E3", "value": "=DIAS(D3;C3)" },
+    { "op": "fill", "from": "E3", "to": "E12" },
+    { "op": "write", "cell": "F3", "value": "=SIFECHA(B3;$B$1;\"M\")" },
+    { "op": "fill", "from": "F3", "to": "F12" },
+    { "op": "write", "cell": "G3", "value": "=FECHA.MES(B3;6)" },
+    { "op": "fill", "from": "G3", "to": "G12" },
+    { "op": "format", "range": "G3:G12", "format": "date" }
+  ]
+}

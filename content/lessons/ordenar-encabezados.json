@@ -1,0 +1,100 @@
+{
+  "id": "ordenar-encabezados",
+  "title": "Mis datos tienen encabezados: no muevas la primera fila",
+  "summary": "Ordena una tabla con títulos usando la casilla «Mis datos tienen encabezados», para que la primera fila no se mezcle con los datos ni termine al fondo de la lista.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 5,
+  "tags": ["ordenar", "encabezados", "mis datos tienen encabezados", "my data has headers", "fila de títulos", "títulos", "primera fila", "sort headers"],
+  "concepts": ["ordenar", "ordenar-encabezados"],
+  "prerequisites": ["ordenar-basico"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Este es de los accidentes más comunes con Ordenar: ordenas la tabla, todo se ve bien… y en el fondo de la lista aparece «Artículo» o «Importe» mezclado con los datos. La fila de títulos **viajó**: Excel la ordenó como si fuera una fila de datos más.\n\nQuien decide eso es la casilla del cuadro Ordenar: **Mis datos tienen encabezados**. Le dice a Excel si la primera fila son títulos (que deben quedarse quietos en la fila 1) o datos (que participan en el orden)."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en una celda dentro de la tabla.\n2. Ve a **Datos** → **Ordenar**.\n3. Marca **Mis datos tienen encabezados**.\n4. Mira el menú **Ordenar por**: con la casilla marcada muestra los nombres reales (**Artículo**, **Existencias**…); si ves «Columna A», «Columna B», la casilla está apagada y tus títulos entrarán al orden.\n5. Elige el nivel y el orden, y pulsa **Aceptar**: los títulos siguen en la fila 1 y solo las filas de datos se reacomodan."
+    },
+    {
+      "title": "Cómo adivina Excel (y cómo verificarlo)",
+      "text": "Excel intenta adivinar solo: si la primera fila tiene texto y las de abajo números, o los títulos están en negrita, asume que hay encabezados. Casi siempre acierta, pero conviene **verificarlo en el cuadro**: es la diferencia entre ver «Existencias» o ver «Columna C» en el menú **Ordenar por**.\n\nCon la casilla encendida, la fila de títulos queda fuera de la ordenación: se queda en la fila 1 pase lo que pase, y los niveles se refieren a los nombres de las columnas. Con la casilla apagada, los títulos son una fila más: pueden terminar al inicio o al fondo de la tabla según el orden que elijas.",
+      "tip": "Antes de pulsar Aceptar, mira el menú «Ordenar por»: nombres de columnas = títulos a salvo; «Columna A» = tus títulos van a entrar al orden."
+    },
+    {
+      "title": "Error común (y el rescate)",
+      "text": "El accidente típico: ordenas **De menor a mayor** sin marcar la casilla y la fila de títulos se va al fondo de la tabla, porque el texto ordena después de los números. La tabla queda sin títulos arriba y con una fila de «datos» falsa abajo.\n\nEl rescate es corto: **Ctrl+Z**, abre de nuevo el cuadro Ordenar, marca **Mis datos tienen encabezados** y repite. Y al revés: si tu tabla **no** tiene títulos (la fila 1 ya son datos), deja la casilla apagada, porque entonces sí quieres que toda la fila participe en el orden."
+    }
+  ],
+  "exercise": {
+    "scenario": "Administras el inventario de una ferretería y toca decidir qué comprar: quieres ver arriba los artículos con menos existencias. La fila de títulos debe quedarse donde está, sin mezclarse con los datos.",
+    "instructions": [
+      "Haz clic en una celda dentro de la tabla (por ejemplo, B8).",
+      "Abre Datos → Ordenar, marca «Mis datos tienen encabezados» y comprueba que el menú «Ordenar por» muestra nombres (Artículo, Existencias…), no «Columna A».",
+      "Nivel único: Ordenar por Existencias, orden De menor a mayor.",
+      "Pulsa Aceptar: los artículos con menos existencias quedan arriba y la fila de títulos sigue intacta en la fila 1."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 30, "B": 14, "C": 12, "D": 10 },
+        "rows": [
+          ["Artículo", "Categoría", "Existencias", "Mínimo"],
+          ["Clavos de 2 pulgadas (kg)", "Ferretería", 24, 10],
+          ["Taladro eléctrico", "Herramientas", 6, 3],
+          ["Pintura vinílica 4 L", "Pinturas", 15, 5],
+          ["Cinta métrica 5 m", "Herramientas", 11, 4],
+          ["Brocha de 2 pulgadas", "Pinturas", 38, 12],
+          ["Martillo de uña", "Herramientas", 9, 3],
+          ["Tornillos autorroscantes (caja)", "Ferretería", 52, 20],
+          ["Llave inglesa 10 pulgadas", "Herramientas", 7, 3],
+          ["Rodillo para pintura", "Pinturas", 21, 8],
+          ["Sierra circular", "Herramientas", 4, 2],
+          ["Silicona transparente", "Ferretería", 30, 10],
+          ["Escalera de aluminio 6 p", "Herramientas", 5, 2],
+          ["Lija de agua (paquete)", "Pinturas", 44, 15],
+          ["Pinzas de electricista", "Herramientas", 13, 5],
+          ["Soldadura para tubería", "Ferretería", 18, 6],
+          ["Caja de herramientas", "Herramientas", 27, 8]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "La fila de títulos sigue en A1:D1 con sus textos originales (no se ordenó como una fila de datos).",
+        "detail": {
+          "cells": [
+            { "ref": "A1:D1", "value": ["Artículo", "Categoría", "Existencias", "Mínimo"] }
+          ]
+        }
+      },
+      {
+        "type": "sorted",
+        "description": "Las filas están ordenadas por Existencias, de menor a mayor, y cada artículo conserva su categoría y su mínimo.",
+        "detail": {
+          "range": "A1:D17",
+          "headers": true,
+          "levels": [ { "column": "C", "direction": "asc" } ],
+          "integrity": true
+        }
+      }
+    ],
+    "hints": [
+      "El cuadro Ordenar tiene la casilla «Mis datos tienen encabezados»: márcala antes de ordenar.",
+      "Comprueba el menú «Ordenar por»: si ves «Columna A», la casilla está apagada y los títulos entrarán al orden.",
+      "Datos → Ordenar; marca «Mis datos tienen encabezados»; nivel: Existencias → De menor a mayor; Aceptar."
+    ],
+    "solution": "Datos → Ordenar. Marca «Mis datos tienen encabezados» (el menú «Ordenar por» mostrará los nombres de las columnas). Nivel: Existencias, De menor a mayor. Aceptar: los títulos se quedan en la fila 1 y solo los datos se reacomodan."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:D17",
+      "headers": true,
+      "levels": [ { "column": "C", "direction": "asc" } ]
+    }
+  ]
+}

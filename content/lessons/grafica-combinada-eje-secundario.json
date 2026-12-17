@@ -1,0 +1,83 @@
+{
+  "id": "grafica-combinada-eje-secundario",
+  "title": "Columnas y línea con eje secundario: dos escalas en una gráfica",
+  "summary": "Combina columnas y una línea con eje secundario para mostrar unidades vendidas y porcentaje de cumplimiento en la misma gráfica sin aplastar la línea.",
+  "level": "intermedio",
+  "category": "graficas",
+  "duration": 9,
+  "order": 4,
+  "tags": ["grafica", "grafica combinada", "combinada", "combo chart", "combo", "eje secundario", "secondary axis", "secundario", "columnas y linea", "column and line", "chart", "doble escala"],
+  "concepts": ["grafica", "grafica-eje-secundario", "grafica-columnas"],
+  "prerequisites": ["grafica-columnas-dos-series", "grafica-linea-tendencia"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Unidades vendidas van de 1200 a 1740, pero el cumplimiento es un porcentaje entre 0.82 y 1.04. Si graficas ambas series en la misma escala, la línea de cumplimiento queda pegada al piso y parece que no cambia. Necesitas dos escalas: una a la izquierda para las unidades y otra a la derecha para el porcentaje."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Selecciona `A1:C7` con los encabezados.\n2. Ve a **Insertar → Insertar gráfico**.\n3. Elige «Columna y línea».\n4. El simulador convierte la **última serie** (`Cumplimiento`) en línea sobre el eje derecho.\n5. Pulsa **Insertar**.\n\nEn Excel de escritorio puedes usar **Insertar → Gráficos → Combinado → Columna agrupada y línea**, o crear una columna y luego cambiar el tipo de serie a línea marcando «Eje secundario»."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Una gráfica combinada tiene dos ejes verticales. El eje izquierdo usa la escala de las **columnas** (unidades, del orden de miles); el eje derecho usa la escala de la **línea** (porcentaje, cercano a 1). Al leerla no compares la altura de las columnas contra la línea: compara la forma de cada una contra su propio eje."
+    },
+    {
+      "title": "Error común",
+      "text": "Si pones el porcentaje en la primera columna de valores, quedará como columna y las unidades, al ser la última serie, irían al eje secundario —lo contrario de lo que queremos. Otro error frecuente es usar dos ejes solo para «embellecer»: si las dos métricas ya comparten una escala razonable, el segundo eje confunde más de lo que ayuda.",
+      "tip": "Mantén las unidades como columnas y el porcentaje como la última columna, que es la que el simulador convierte automáticamente en línea sobre el eje secundario."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tienes seis meses de unidades vendidas y el porcentaje de cumplimiento de meta. Necesitas una gráfica que muestre ambas métricas sin que el porcentaje desaparezca en la escala.",
+    "instructions": [
+      "Selecciona el rango `A1:C7` con los encabezados.",
+      "Ve a Insertar → Insertar gráfico y elige «Columna y línea».",
+      "Pulsa Insertar para crear la gráfica."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 14, "B": 12, "C": 16 },
+        "columnFormats": { "C": "percent" },
+        "rows": [
+          ["Mes", "Unidades", "Cumplimiento"],
+          ["Enero", 1200, 0.82],
+          ["Febrero", 1350, 0.9],
+          ["Marzo", 1280, 0.86],
+          ["Abril", 1500, 0.95],
+          ["Mayo", 1620, 0.99],
+          ["Junio", 1740, 1.04]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "chart",
+        "description": "Hay un gráfico combinado (columnas y línea con eje secundario) con los 6 meses y dos series.",
+        "detail": { "type": "combo", "rangeCovers": "A1:C7", "series": 2, "categories": 6 }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos de A1:C7 siguen intactos.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:C7",
+              "value": ["Mes","Unidades","Cumplimiento","Enero",1200,0.82,"Febrero",1350,0.9,"Marzo",1280,0.86,"Abril",1500,0.95,"Mayo",1620,0.99,"Junio",1740,1.04]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Asegúrate de que el porcentaje esté en la última columna del rango.",
+      "En el cuadro de Insertar gráfico busca «Columna y línea», no el tipo de columna simple.",
+      "Selecciona `A1:C7`, elige «Columna y línea» y pulsa Insertar; las unidades quedan como columnas y Cumplimiento como línea."
+    ],
+    "solution": "Selecciona `A1:C7`, abre Insertar → Insertar gráfico, elige «Columna y línea» y pulsa Insertar. La última serie, Cumplimiento, se dibuja como línea sobre el eje secundario."
+  },
+  "solution": [
+    { "op": "chart", "range": "A1:C7", "type": "combo" }
+  ]
+}

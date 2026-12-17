@@ -1,0 +1,94 @@
+{
+  "id": "macro-variables",
+  "title": "Variables, InputBox y MsgBox: macros que preguntan",
+  "summary": "Guarda valores con Dim nombre As Tipo, arma mensajes con & y haz que la macro pregunte datos con InputBox y avise con MsgBox. Convierte el texto de la respuesta con CDbl.",
+  "level": "basico",
+  "category": "macros",
+  "duration": 12,
+  "order": 3,
+  "tags": ["macro", "vba", "variables", "dim", "inputbox", "msgbox", "tipo de dato", "long", "double", "string", "concatenar", "cdbl", "option explicit"],
+  "concepts": ["macro", "vba-variables", "vba-inputbox-msgbox"],
+  "prerequisites": ["macro-celdas"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Una macro que solo escribe textos fijos no llega lejos: necesita **recordar** valores mientras trabaja — el precio que leyó, el total que calcula, la respuesta del usuario. Para eso son las **variables**: cajitas con nombre dentro de la memoria de VBA.\n\nCon un nombre claro (`total`, `cantidad`) el código se entiende como una frase: lees la celda, guardas, calculas y escribes el resultado."
+    },
+    {
+      "title": "Dim nombre As Tipo",
+      "text": "Antes de usar una variable se declara: `Dim nombre As Tipo`. El tipo dice qué cabe en la cajita:\n\n- `Long` — enteros grandes: contar filas, unidades.\n- `Double` — números con decimales: precios, promedios.\n- `String` — texto: nombres, mensajes.\n- `Boolean` — VERDADERO o FALSO.\n- `Date` — fechas y horas.\n\nLa asignación usa `=`: lo de la derecha se calcula y se guarda en lo de la izquierda — `total = precio * cantidad`. Si pones `Option Explicit` en la primera línea del módulo, VBA te obliga a declarar todas las variables: si te equivocas de nombre, avisa en vez de crear silenciosamente una variable vacía.",
+      "tip": "Usa nombres descriptivos (`total`, `precioUnitario`) en lugar de `x` o `a`: dentro de un mes, tú mismo agradecerás saber qué guardaba cada variable."
+    },
+    {
+      "title": "Armar mensajes con & y convertir con CDbl",
+      "text": "El símbolo `&` **concatena**: une textos y valores en uno solo. `\"Total: \" & total` produce «Total: 502». Es la forma natural de construir los mensajes de la macro con los valores que calculó.\n\nCuando un dato llega como texto pero necesitas operarlo, conviértelo: `CDbl(\"25.5\")` devuelve el número 25.5 y `CInt(\"4\")` el entero 4. Lo necesitarás justo ahora: `InputBox` siempre devuelve **texto**, aunque el usuario teclee números."
+    },
+    {
+      "title": "InputBox y MsgBox: la macro conversa",
+      "text": "Dos funciones convierten la macro en un diálogo:\n\n- `MsgBox mensaje, botones, título` — muestra un aviso y espera a que lo cierres. Con solo el mensaje basta: `MsgBox \"Listo\"`.\n- `respuesta = InputBox(mensaje, título, valorPredeterminado)` — pregunta algo y devuelve lo que el usuario tecleó. El tercer argumento es la respuesta sugerida, que ya viene escrita en el cuadro; si el usuario pulsa Cancelar, devuelve «» (texto vacío).\n\nComo InputBox devuelve String, la costumbre es guardarlo en una variable de texto y convertirlo con `CDbl` o `CInt` si vas a operarlo.",
+      "code": "Sub Cotizar()\n    Dim precio As Double\n    Dim cantidad As Long\n    Dim total As Double\n    precio = Range(\"B1\").Value\n    cantidad = Range(\"B2\").Value\n    total = precio * cantidad\n    Range(\"B4\").Value = total\n    MsgBox \"Total: \" & total\nEnd Sub",
+      "language": "vba",
+      "tip": "Error común: sumar la respuesta de InputBox sin convertirla. `respuesta * 2` con respuesta = \"10\" puede fallar o comportarse raro; antes haz `unidades = CDbl(respuesta)`."
+    }
+  ],
+  "exercise": {
+    "scenario": "Armas cotizaciones rápidas para clientes: hay un precio unitario y una cantidad en la hoja. La macro debe calcular el total, avisarlo y además preguntar cuántos decimales quieres mostrar.",
+    "instructions": [
+      "En Cotizar(), declara variables con Dim (Double para el precio y el total, Long para la cantidad) y lee en ellas B1 y B2.",
+      "Calcula el total (precio × cantidad) y escríbelo en B4. En C4 escribe «Cotización generada».",
+      "Pregunta con InputBox cuántos decimales mostrar: `decimales = InputBox(\"...\", \"...\", \"10\")`. Escribe la respuesta tal cual en B6 (ese valor no lo revisa la lección: es para practicar la pregunta).",
+      "Cierra con un MsgBox, por ejemplo `MsgBox \"Cotización lista: \" & total`.",
+      "Pulsa Ejecutar: acepta el cuadro de decimales (viene el 10) y cierra el aviso final."
+    ],
+    "sheets": [
+      {
+        "name": "Cotizador",
+        "widths": { "A": 18, "B": 12, "C": 22 },
+        "rows": [
+          [ { "v": "Precio unitario", "bold": true }, { "v": 125.5, "format": "currency" } ],
+          [ { "v": "Cantidad", "bold": true }, 4 ],
+          [null, null],
+          [ { "v": "Total", "bold": true }, null ],
+          [null, null],
+          [ { "v": "Decimales", "bold": true }, null ]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Cotizar()\n\nEnd Sub", "entryPoint": "Cotizar" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B4 tiene el total: precio × cantidad (125.5 × 4 = 502).",
+        "detail": { "cells": [ { "ref": "B4", "value": 502, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C4 dice «Cotización generada».",
+        "detail": { "cells": [ { "ref": "C4", "value": "Cotización generada" } ] }
+      },
+      {
+        "type": "code",
+        "description": "La macro declara sus variables con Dim y pregunta datos con InputBox.",
+        "detail": { "contains": ["Dim", "InputBox"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores (acepta sus cuadros de diálogo).",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Cada variable se declara en su propia línea: `Dim precio As Double`, luego `Dim cantidad As Long`…",
+      "El total es precio × cantidad. Escríbelo con `Range(\"B4\").Value = total`.",
+      "Guarda la pregunta en una variable de texto: `decimales = InputBox(\"¿Cuántos decimales?\", \"Formato\", \"10\")` y después `Range(\"B6\").Value = decimales`."
+    ],
+    "solution": "Declara Dim precio As Double, Dim cantidad As Long y Dim total As Double; lee B1 y B2, calcula total = precio * cantidad y escríbelo en B4. En C4 escribe «Cotización generada». Pregunta los decimales con InputBox(..., \"10\"), escribe la respuesta en B6 y termina con un MsgBox."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Cotizar()\n    Dim precio As Double\n    Dim cantidad As Long\n    Dim total As Double\n    Dim decimales As String\n    precio = Range(\"B1\").Value\n    cantidad = Range(\"B2\").Value\n    total = precio * cantidad\n    Range(\"B4\").Value = total\n    Range(\"C4\").Value = \"Cotización generada\"\n    decimales = InputBox(\"¿Cuántos decimales quieres mostrar en el total?\", \"Formato\", \"10\")\n    Range(\"B6\").Value = decimales\n    MsgBox \"Cotización lista. Total: \" & total\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Cotizar" }
+  ]
+}

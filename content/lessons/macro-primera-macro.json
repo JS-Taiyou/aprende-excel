@@ -1,0 +1,85 @@
+{
+  "id": "macro-primera-macro",
+  "title": "Tu primera macro: qué es VBA y cómo se ejecuta",
+  "summary": "Escribe tu primera macro en VBA: un Sub que escribe en una celda y avisa con MsgBox. Conoce el editor, ejecútala de corrido o paso a paso y aprende por qué el código siempre va en inglés.",
+  "level": "basico",
+  "category": "macros",
+  "duration": 10,
+  "order": 1,
+  "tags": ["macro", "vba", "primera macro", "sub", "end sub", "editor de vba", "msgbox", "ejecutar macro", "paso a paso", "macro basica", "automatizar"],
+  "concepts": ["macro", "vba-editor"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Cada lunes haces lo mismo: pegas los datos, escribes el mismo encabezado, aplicas el mismo formato y avisas por correo. Son cinco minutos que se repiten todas las semanas.\n\nUna **macro** es la solución: un programita que guarda esos pasos y los repite por ti con un clic. Se escribe en **VBA** (Visual Basic for Applications), el lenguaje que Excel entiende, y vive dentro del mismo libro."
+    },
+    {
+      "title": "Dónde vive una macro y cómo se ve",
+      "text": "En Excel real, una macro se guarda en un **módulo** dentro del libro, y para que el archivo conserve el código hay que guardarlo como **.xlsm** (libro habilitado para macros). Aquí el simulador ya trae el editor de VBA integrado: no hay que instalar nada.\n\nToda macro empieza con `Sub` y el nombre que le quieras dar, y cierra con `End Sub`. Entre esas dos líneas van las instrucciones, una por línea:\n\n- `Sub Saludo()` — declara la macro (se llama Saludo).\n- Las líneas del centro son lo que hace, de arriba hacia abajo.\n- `End Sub` — aquí termina.\n\nLas líneas que empiezan con `'` son **comentarios**: el editor los ignora y sirven para que un humano entienda el código."
+    },
+    {
+      "title": "Ejecutar: de corrido o paso a paso",
+      "text": "El editor tiene dos formas de ejecutar una macro:\n\n1. **Ejecutar**: corre todas las líneas de un tirón y la hoja queda con el resultado final.\n2. **Paso a paso**: ejecuta una línea cada vez que pulsas el botón. La línea actual queda **resaltada**, la hoja se actualiza al instante y el panel **Variables** te muestra el valor de cada variable. Es la mejor forma de entender qué hace cada línea.\n\nSi algo sale a media marcha, **Detener** cancela la ejecución y **Reiniciar** deja todo listo para empezar de nuevo. Cuando la macro usa `MsgBox`, el mensaje aparece como un cuadro de diálogo que debes cerrar para continuar."
+    },
+    {
+      "title": "El código siempre va en inglés",
+      "text": "Ya viste que en la hoja de cálculo las funciones cambian de idioma: `SUMA` se convierte en `SUM` al activar **Excel en inglés**. Con VBA no: es el único lugar donde el interruptor de idioma no afecta. Las palabras del código — `Sub`, `Range`, `Value`, `MsgBox`… — **siempre se escriben en inglés**, uses Excel en México, España o Japón.\n\nLo único que puede ir en español son los **comentarios** y los textos que escribes entre comillas, como el mensaje de un MsgBox.",
+      "tip": "Error común: escribir `Rango(\"A1\")` o `Celda` porque «suena a español». VBA dará error de compilación: esas palabras clave no existen. Con `'` puedes comentar en español sin problema."
+    }
+  ],
+  "exercise": {
+    "scenario": "Cada mañana preparas el mismo reporte de ventas. Quieres una macro que escriba el aviso «Reporte listo» en la parte de arriba de la tabla y te confirme con un mensaje que terminó.",
+    "instructions": [
+      "Dentro de Saludo(), escribe en A1 el texto «Reporte listo» con `Range(\"A1\").Value = ...` (recuerda: el texto va entre comillas).",
+      "Agrega debajo la línea `MsgBox \"Listo\"` para que la macro avise que terminó.",
+      "Pulsa Ejecutar y revisa la hoja. Después prueba Paso a paso: verás la línea resaltada, la hoja actualizándose y el aviso en pantalla."
+    ],
+    "sheets": [
+      {
+        "name": "Reporte",
+        "widths": { "A": 24, "B": 12 },
+        "rows": [
+          [null, null],
+          [null, null],
+          [ { "v": "Ventas del día", "bold": true }, null ],
+          [ { "v": "Producto", "bold": true }, { "v": "Unidades", "bold": true } ],
+          ["Café de olla", 12],
+          ["Pan de muerto", 20],
+          ["Chocolate caliente", 15],
+          ["Concha de vainilla", 18]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Saludo()\n\nEnd Sub", "entryPoint": "Saludo" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "A1 tiene el texto «Reporte listo».",
+        "detail": { "cells": [ { "ref": "A1", "value": "Reporte listo" } ] }
+      },
+      {
+        "type": "code",
+        "description": "La macro declara un Sub y usa MsgBox para avisar que terminó.",
+        "detail": { "contains": ["Sub", "MsgBox"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Las instrucciones van entre la línea `Sub Saludo()` y la línea `End Sub`, una por línea.",
+      "Para escribir en una celda se usa `Range(...).Value`: por ejemplo `Range(\"A1\").Value = \"Hola\"`. El texto va entre comillas.",
+      "El cuerpo completo queda así: `Range(\"A1\").Value = \"Reporte listo\"` y, en la línea siguiente, `MsgBox \"Listo\"`."
+    ],
+    "solution": "Dentro de Saludo() escribe Range(\"A1\").Value = \"Reporte listo\" y, en la línea siguiente, MsgBox \"Listo\". Pulsa Ejecutar: A1 queda escrito y aparece el aviso que cierras con Aceptar."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Saludo()\n    Range(\"A1\").Value = \"Reporte listo\"\n    MsgBox \"Listo\"\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Saludo" }
+  ]
+}

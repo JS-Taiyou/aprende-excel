@@ -1,0 +1,113 @@
+{
+  "id": "filtrar-autofiltro",
+  "title": "Filtrar una tabla con el autofiltro",
+  "summary": "Muestra solo las filas que cumplen una condición usando el autofiltro: flechas en los encabezados, filtro personalizado y contador de registros encontrados.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 11,
+  "tags": ["filtrar", "autofiltro", "filtro", "filter", "autofilter", "custom filter", "filtro personalizado", "condiciones", "mayor que", "datos"],
+  "concepts": ["filtrar", "filtrar-autofiltro", "filtrar-condiciones"],
+  "prerequisites": ["ordenar-basico"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Revisar una lista de 15 empleados fila por fila para encontrar a los que asistieron más de 10 días es lento y propenso a errores. Con el **autofiltro** puedes pedirle a Excel que muestre solo las filas que cumplen una regla, sin borrar ni mover nada."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en cualquier celda dentro de la tabla.\n2. Ve a la pestaña **Datos** y pulsa **Filtro** (en Excel también puedes usar `Ctrl+Shift+L`).\n3. Aparecerá una flecha en cada encabezado. Abre la flecha de **Asistencias**.\n4. Elige **Filtro personalizado** → **Mayor que** y escribe `10`.\n5. Pulsa **Aplicar filtro**."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Las filas que no cumplen la condición se **ocultan**, no se borran. Verás los números de fila en verde y, en la barra de estado, el mensaje «N de M registros encontrados». Si borras el filtro, todas las filas vuelven a aparecer en su lugar original."
+    },
+    {
+      "title": "Error común",
+      "text": "El error más frecuente es borrar a mano las filas que no interesan en lugar de filtrar. Si luego necesitas los datos completos, ya no estarán. Cuando la lista de valores es larga, tampoco conviene marcar casillas una por una: usa el **Filtro personalizado**.",
+      "tip": "Si quieres ver de nuevo toda la tabla, abre la flecha de la columna filtrada y elige «Borrar filtro de ...»."
+    }
+  ],
+  "exercise": {
+    "scenario": "La jefatura te pide ver solo a los empleados que asistieron más de 10 días en el mes. La hoja Personal tiene 15 registros con ID, nombre, departamento y asistencias.",
+    "instructions": [
+      "Selecciona una celda dentro del rango A1:D16 y activa **Datos → Filtro**.",
+      "Abre la flecha de la columna **Asistencias**, elige **Filtro personalizado** → **Mayor que** y escribe `10`.",
+      "Aplica el filtro y comprueba que solo se ven los 8 empleados que cumplen la condición.",
+      "Recuerda que los datos originales siguen en la hoja: filtrar solo oculta filas, no las borra."
+    ],
+    "sheets": [
+      {
+        "name": "Personal",
+        "widths": { "A": 6, "B": 18, "C": 18, "D": 13 },
+        "rows": [
+          ["ID", "Nombre", "Departamento", "Asistencias"],
+          [1, "Rosa Aguilar", "Ventas", 12],
+          [2, "Andrés Bermúdez", "Sistemas", 8],
+          [3, "Lucía Cárdenas", "Contabilidad", 11],
+          [4, "Alicia Duarte", "Recursos Humanos", 14],
+          [5, "Mario Escobar", "Ventas", 9],
+          [6, "Ana Fuentes", "Sistemas", 10],
+          [7, "Jorge Vega", "Contabilidad", 13],
+          [8, "Elena Acosta", "Ventas", 7],
+          [9, "Pablo Gutiérrez", "Sistemas", 12],
+          [10, "Mariana Arana", "Recursos Humanos", 15],
+          [11, "Tomás Herrera", "Ventas", 9],
+          [12, "Sofía Ibarra", "Contabilidad", 6],
+          [13, "Raúl Alcántara", "Sistemas", 12],
+          [14, "Carla Jiménez", "Ventas", 8],
+          [15, "Diego Aldana", "Recursos Humanos", 11]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "filtered",
+        "description": "Con el filtro de Asistencias (mayor que 10) solo se ven los 8 empleados que cumplen.",
+        "detail": {
+          "rangeCovers": "A1:D16",
+          "filters": [{ "column": "D", "op": "gt", "value": 10 }],
+          "visible": [1, 3, 4, 7, 9, 10, 13, 15]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos siguen completos: filtrar oculta filas, no las borra.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:D16",
+              "value": [
+                "ID", "Nombre", "Departamento", "Asistencias",
+                1, "Rosa Aguilar", "Ventas", 12,
+                2, "Andrés Bermúdez", "Sistemas", 8,
+                3, "Lucía Cárdenas", "Contabilidad", 11,
+                4, "Alicia Duarte", "Recursos Humanos", 14,
+                5, "Mario Escobar", "Ventas", 9,
+                6, "Ana Fuentes", "Sistemas", 10,
+                7, "Jorge Vega", "Contabilidad", 13,
+                8, "Elena Acosta", "Ventas", 7,
+                9, "Pablo Gutiérrez", "Sistemas", 12,
+                10, "Mariana Arana", "Recursos Humanos", 15,
+                11, "Tomás Herrera", "Ventas", 9,
+                12, "Sofía Ibarra", "Contabilidad", 6,
+                13, "Raúl Alcántara", "Sistemas", 12,
+                14, "Carla Jiménez", "Ventas", 8,
+                15, "Diego Aldana", "Recursos Humanos", 11
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "La herramienta está en la pestaña **Datos**, botón **Filtro**.",
+      "No marques casillas: abre la flecha de Asistencias y elige **Filtro personalizado** → **Mayor que** → `10`.",
+      "El filtro oculta las filas con 10 o menos asistencias; deben quedar visibles los ID 1, 3, 4, 7, 9, 10, 13 y 15."
+    ],
+    "solution": "Activa **Datos → Filtro**, abre la flecha de **Asistencias**, elige **Filtro personalizado** → **Mayor que** y escribe `10`. Se verán solo los 8 empleados con más de 10 asistencias; el resto de las filas permanece oculto."
+  },
+  "solution": [
+    { "op": "filter", "range": "A1:D16", "column": "D", "conditions": [{ "op": "gt", "value": 10 }] }
+  ]
+}

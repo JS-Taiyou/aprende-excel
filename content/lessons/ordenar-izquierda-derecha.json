@@ -1,0 +1,92 @@
+{
+  "id": "ordenar-izquierda-derecha",
+  "title": "Ordenar de izquierda a derecha (por filas)",
+  "summary": "Cuando los meses o los periodos van en columnas, el orden normal mueve filas y no sirve: cambia la orientación a «De izquierda a derecha» y ordena por Fila 1 para mover columnas enteras.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 9,
+  "tags": ["ordenar", "izquierda a derecha", "por filas", "orientación", "sort left to right", "meses", "horizontal", "columnas"],
+  "concepts": ["ordenar", "ordenar-izquierda-derecha"],
+  "prerequisites": ["ordenar-encabezados"],
+  "steps": [
+    {
+      "title": "El problema: una tabla acostada",
+      "text": "Excel ordena «de arriba a abajo» por defecto: reordena **filas**. Pero muchas tablas están acostadas: los meses van en columnas y cada fila es un concepto. Si la ordenas normalmente, tus conceptos se mezclan y los meses siguen revueltos.\n\nPara reordenar **columnas** enteras según una fila clave, el cuadro Ordenar tiene una **orientación** alternativa: **De izquierda a derecha**."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en una celda de la tabla (o selecciona `A1:E2`) y abre **Datos → Ordenar**.\n2. En **Orientación** elige **De izquierda a derecha** (en Excel real está dentro del botón **Opciones…** del cuadro).\n3. Los niveles dejan de ser columnas y se vuelven filas: en **Ordenar por** elige **Fila 1**, donde están los meses.\n4. «De A a Z» dejaría Abril primero: elige **Lista personalizada** y escribe `Enero,Febrero,Marzo,Abril`.\n5. Pulsa **Aceptar**: cada columna se mueve completa, con su mes y su valor."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Con la orientación horizontal, **Mis datos tienen encabezados** cambia de significado: protege la **columna de la izquierda** (los rótulos de cada fila, como «Mes» y «Ventas»), que debe quedarse quieta mientras las columnas se reordenan.\n\nLa fila que eliges como nivel es solo la **llave**; lo que se mueven son columnas completas. Puedes usar cualquier fila: por ejemplo, ordenar por Fila 2 con **De mayor a menor** pondría el mes más vendido primero.",
+      "tip": "El accidente de ordenar una sola columna también existe acostado: si ordenas solo la fila de los meses, la fila de valores se queda atrás y cada mes pierde su venta. Haz clic en una celda y deja que Excel detecte la tabla completa."
+    },
+    {
+      "title": "Listas integradas de meses y días",
+      "text": "En Excel real, los meses y los días ya traen **listas integradas**: aparecen solas al elegir **Lista personalizada**, sin crearlas ni escribirlas. En el simulador se escriben a mano en el cuadro de texto, separadas por comas.\n\nCuidado con las abreviaturas: «ene, feb, mar» es una lista distinta de «enero, febrero, marzo». Escribe los valores tal como aparecen en tus celdas (mayúsculas y acentos no importan)."
+    }
+  ],
+  "exercise": {
+    "scenario": "El reporte mensual de la cafetería llegó con las columnas revueltas: alguien arrastró los meses y quedaron Marzo, Enero, Abril, Febrero. Ponlos en orden natural, de Enero a Abril, sin romper la pareja mes–venta.",
+    "instructions": [
+      "Haz clic en una celda de la tabla (o selecciona A1:E2) y abre Datos → Ordenar.",
+      "Cambia «Orientación» a «De izquierda a derecha» y deja marcado «Mis datos tienen encabezados».",
+      "Nivel: «Ordenar por: Fila 1», «Ordenar en: Lista personalizada»; escribe la lista: Enero,Febrero,Marzo,Abril",
+      "Pulsa Aceptar y revisa que cada venta siga junto a su mes."
+    ],
+    "sheets": [
+      {
+        "name": "Reporte",
+        "widths": { "A": 12, "B": 12, "C": 12, "D": 12, "E": 12 },
+        "columnFormats": { "B": "currency", "C": "currency", "D": "currency", "E": "currency" },
+        "rows": [
+          ["Mes", "Marzo", "Enero", "Abril", "Febrero"],
+          ["Ventas", 18250, 15400, 20890, 16320]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "Con la orientación «De izquierda a derecha», las columnas quedan ordenadas por Fila 1 en el orden natural de los meses.",
+        "detail": {
+          "range": "A1:E2",
+          "headers": true,
+          "orientation": "leftToRight",
+          "levels": [ { "row": 1, "direction": "asc", "by": "list", "order": ["Enero", "Febrero", "Marzo", "Abril"] } ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "Los meses de la fila 1 quedan de Enero a Abril y cada venta sigue acompañando a su mes.",
+        "detail": {
+          "cells": [
+            { "ref": "B1:E2", "value": ["Enero", "Febrero", "Marzo", "Abril", 15400, 16320, 18250, 20890] }
+          ]
+        }
+      },
+      {
+        "type": "action",
+        "description": "Usa el cuadro Ordenar con la tabla completa.",
+        "detail": { "action": "sort", "rangeCovers": "A1:E2" }
+      }
+    ],
+    "hints": [
+      "«De A a Z» pondría Abril primero: los meses necesitan «Lista personalizada».",
+      "Escribe la lista así: Enero,Febrero,Marzo,Abril",
+      "No olvides la «Orientación»: «De izquierda a derecha». Y que «Mis datos tienen encabezados» quede marcado para que la columna A no se mueva."
+    ],
+    "solution": "Datos → Ordenar: orientación «De izquierda a derecha», nivel por Fila 1 con «Lista personalizada» y la lista Enero,Febrero,Marzo,Abril. Cada columna se mueve completa y los meses quedan en orden natural."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:E2",
+      "headers": true,
+      "orientation": "leftToRight",
+      "levels": [ { "row": 1, "by": "list", "direction": "asc", "order": ["Enero", "Febrero", "Marzo", "Abril"] } ]
+    }
+  ]
+}

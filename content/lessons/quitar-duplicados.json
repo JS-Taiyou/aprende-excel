@@ -1,0 +1,114 @@
+{
+  "id": "quitar-duplicados",
+  "title": "Quitar duplicados de una lista de clientes",
+  "summary": "Elimina registros repetidos de una tabla conservando solo la primera aparición de cada valor clave, usando Datos → Quitar duplicados.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 6,
+  "order": 12,
+  "tags": ["quitar duplicados", "eliminar duplicados", "duplicados", "remove duplicates", "datos", "limpiar datos", "clientes", "correo"],
+  "concepts": ["quitar-duplicados", "filtrar"],
+  "prerequisites": ["filtrar-autofiltro"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Un mismo cliente puede quedar capturado varias veces en la lista: con el correo en mayúsculas, con el nombre abreviado o con un apellido extra. Eso infla los conteos y provoca que se envíen correos repetidos. Necesitas dejar una sola fila por persona."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic dentro de la tabla.\n2. Ve a **Datos** → **Quitar duplicados**.\n3. Marca «Mis datos tienen encabezados» para que Excel reconozca la primera fila.\n4. En el listado de columnas, deja marcada solo la que identifica al duplicado: en este caso, **Correo**.\n5. Pulsa **Quitar duplicados**. El cuadro te dirá cuántas filas repetidas quitó y cuántas quedaron."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Excel decide que dos filas son duplicadas si coinciden en **todas las columnas marcadas**. Aquí marcamos solo Correo, así que dos filas con el mismo correo son la misma persona aunque el nombre varíe. La comparación no distingue mayúsculas ni acentos, y se conserva la primera aparición en su lugar; las demás desaparecen y las filas de abajo suben."
+    },
+    {
+      "title": "Error común",
+      "text": "Si dejas marcadas todas las columnas, Excel no encontrará duplicados porque los nombres difieren entre sí. Recuerda también marcar «Mis datos tienen encabezados»; si no, Excel tratará la primera fila como un dato más.",
+      "tip": "La columna clave debe ser algo único para cada registro: un correo, un número de cliente o un CURP. El nombre no sirve porque dos personas pueden llamarse igual."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tienes una lista de 18 clientes en la que varios correos aparecen más de una vez, a veces con distinto nombre o en mayúsculas. Quieres dejar una sola fila por correo.",
+    "instructions": [
+      "Deja una sola fila por correo: las 12 primeras apariciones, en su orden original.",
+      "Asegúrate de que no quede nada debajo de la lista limpia (las filas 14 a 19 deben quedar vacías).",
+      "Usa **Datos → Quitar duplicados** con toda la tabla seleccionada; no borres filas a mano."
+    ],
+    "sheets": [
+      {
+        "name": "Clientes",
+        "widths": { "A": 28, "B": 20, "C": 14 },
+        "rows": [
+          ["Correo", "Nombre", "Ciudad"],
+          ["ana.torres@correo.mx", "Ana Torres", "Mérida"],
+          ["luis.perez@correo.mx", "Luis Pérez", "Cancún"],
+          ["ana.torres@correo.mx", "A. Torres", "Mérida"],
+          ["mario.lozano@correo.mx", "Mario Lozano", "Puebla"],
+          ["carla.rdz@correo.mx", "Carla Rodríguez", "Guadalajara"],
+          ["LUIS.PEREZ@CORREO.MX", "Luis Pérez", "Cancún"],
+          ["sofia.ibarra@correo.mx", "Sofía Ibarra", "Monterrey"],
+          ["ana.torres@correo.mx", "Ana Torres G.", "Mérida"],
+          ["diego.aldana@correo.mx", "Diego Aldana", "Oaxaca"],
+          ["mario.lozano@correo.mx", "Mario Lozano R.", "Puebla"],
+          ["elena.acosta@correo.mx", "Elena Acosta", "Querétaro"],
+          ["carla.rdz@correo.mx", "Carla Rodríguez", "Guadalajara"],
+          ["tomas.herrera@correo.mx", "Tomás Herrera", "Toluca"],
+          ["lucia.cardenas@correo.mx", "Lucía Cárdenas", "León"],
+          ["pablo.gutierrez@correo.mx", "Pablo Gutiérrez", "Veracruz"],
+          ["diego.aldana@correo.mx", "Diego Aldana M.", "Oaxaca"],
+          ["mariana.arana@correo.mx", "Mariana Arana", "Campeche"],
+          ["jorge.vega@correo.mx", "Jorge Vega", "Cuernavaca"]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "Queda una fila por correo: las 12 primeras apariciones, en su orden original.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A2:C13",
+              "value": [
+                "ana.torres@correo.mx", "Ana Torres", "Mérida",
+                "luis.perez@correo.mx", "Luis Pérez", "Cancún",
+                "mario.lozano@correo.mx", "Mario Lozano", "Puebla",
+                "carla.rdz@correo.mx", "Carla Rodríguez", "Guadalajara",
+                "sofia.ibarra@correo.mx", "Sofía Ibarra", "Monterrey",
+                "diego.aldana@correo.mx", "Diego Aldana", "Oaxaca",
+                "elena.acosta@correo.mx", "Elena Acosta", "Querétaro",
+                "tomas.herrera@correo.mx", "Tomás Herrera", "Toluca",
+                "lucia.cardenas@correo.mx", "Lucía Cárdenas", "León",
+                "pablo.gutierrez@correo.mx", "Pablo Gutiérrez", "Veracruz",
+                "mariana.arana@correo.mx", "Mariana Arana", "Campeche",
+                "jorge.vega@correo.mx", "Jorge Vega", "Cuernavaca"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "No queda nada debajo de la lista limpia.",
+        "detail": {
+          "cells": [{ "ref": "A14:C19", "value": null }]
+        }
+      },
+      {
+        "type": "action",
+        "description": "Usaste Datos → Quitar duplicados con toda la tabla seleccionada (no borraste filas a mano).",
+        "detail": { "action": "removeDuplicates", "rangeCovers": "A1:C19" }
+      }
+    ],
+    "hints": [
+      "Ve a **Datos → Quitar duplicados** y marca «Mis datos tienen encabezados».",
+      "En el cuadro de diálogo desmarca todas las columnas excepto **Correo**: es la clave que identifica a cada cliente.",
+      "La primera aparición de cada correo se queda en su lugar; las filas 14 a 19 deben quedar vacías."
+    ],
+    "solution": "Selecciona la tabla, ve a **Datos → Quitar duplicados**, marca «Mis datos tienen encabezados» y deja marcada solo la columna **Correo**. Al aceptar, quedarán 12 filas únicas y las demás desaparecerán."
+  },
+  "solution": [
+    { "op": "removeDuplicates", "range": "A1:C19", "headers": true, "columns": ["A"] }
+  ]
+}

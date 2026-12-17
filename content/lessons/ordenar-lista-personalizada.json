@@ -1,0 +1,113 @@
+{
+  "id": "ordenar-lista-personalizada",
+  "title": "Ordenar con una lista personalizada",
+  "summary": "El orden alfabético no sirve para Chico, Mediano, Grande ni para días y meses: crea o escribe una lista personalizada y úsala como primer nivel, con un segundo nivel para desempatar.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 8,
+  "order": 7,
+  "tags": ["ordenar", "lista personalizada", "custom list", "tallas", "tamaños", "chico mediano grande", "días de la semana", "meses", "categorías ordenadas", "sort"],
+  "concepts": ["ordenar", "ordenar-lista-personalizada"],
+  "prerequisites": ["ordenar-encabezados"],
+  "steps": [
+    {
+      "title": "El problema: no todo es alfabético",
+      "text": "Hay categorías que ya traen un orden natural: tamaños (Chico, Mediano, Grande), intensidades (Bajo, Medio, Alto), los días de la semana y los meses. Ordenadas de la A a la Z quedan «Chico, Grande, Mediano»: alfabéticamente correcto y prácticamente inútil.\n\nPara estos casos existe la **lista personalizada**: le dices a Excel en qué orden van los valores, y lo respeta aunque no sea el del diccionario.",
+      "tip": "Regla rápida: si a una persona le haría sentido un orden que no es el alfabético, necesita una lista personalizada."
+    },
+    {
+      "title": "Cómo se hace en Excel",
+      "text": "1. Crea la lista una sola vez: ve a **Archivo → Opciones → Opciones avanzadas** y pulsa el botón **Editar listas personalizadas**.\n2. Escribe los valores en su orden (separados por comas o uno por línea) y pulsa **Agregar**.\n3. Abre **Datos → Ordenar** y, en el nivel, cambia **Ordenar en** a **Lista personalizada**.\n4. Elige tu lista entre las disponibles y pulsa **Aceptar**.\n\nLa lista queda guardada para siempre, junto a las que Excel trae de fábrica: los días de la semana y los meses ya existen, no hace falta crearlas.",
+      "code": "Chico,Mediano,Grande",
+      "language": "text"
+    },
+    {
+      "title": "En el simulador",
+      "text": "Aquí no hace falta crear la lista por adelantado: en el cuadro **Ordenar**, elige **Lista personalizada** en «Ordenar en» y escribe los valores en su orden, **separados por comas** (`Chico,Mediano,Grande`). El orden en que los escribes es el orden en que quedan las filas.\n\nCuando dos filas empatan en tamaño, entra el segundo nivel: pulsa **Agregar nivel** y ordena por **Producto** de la A a la Z.",
+      "tip": "Si un valor de la columna no está en tu lista (una errata, un espacio de más), esas filas se van al final del resultado. Mayúsculas y acentos no importan, pero la lista debe contener todos los valores."
+    },
+    {
+      "title": "Variantes y error común",
+      "text": "- ¿Orden al revés? Agrega la lista invertida (`Grande,Mediano,Chico`) y úsala como criterio.\n- Combina criterios: primero Tamaño con lista, luego otro nivel por valores o color; cada nivel solo desempata cuando el anterior queda igualado.\n- **Error común**: escribir la lista en un orden que no es el que quieres y no revisar el resultado. La lista es literal: las filas quedan tal cual la escribiste.",
+      "tip": "Antes de aceptar, mira el orden de tu lista en el cuadro: es exactamente el orden en que quedarán los grupos."
+    }
+  ],
+  "exercise": {
+    "scenario": "Compraste el inventario de una tienda de ropa y lo pegaste tal cual llegó: los tamaños quedaron revueltos. Para revisar existencias de un vistazo, quieres los tamaños agrupados del Chico al Grande y, dentro de cada tamaño, los productos por orden alfabético.",
+    "instructions": [
+      "Haz clic en una celda de la tabla (o selecciona A1:D16) y abre Datos → Ordenar; marca «Mis datos tienen encabezados».",
+      "Nivel 1: columna Tamaño; en «Ordenar en» elige «Lista personalizada» y escribe la lista: Chico,Mediano,Grande",
+      "Pulsa «Agregar nivel». Nivel 2: columna Producto, De A a Z.",
+      "Pulsa Aceptar y revisa que la columna Tamaño quede agrupada: Chico, luego Mediano, luego Grande."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 24, "B": 14, "C": 12, "D": 13 },
+        "rows": [
+          ["Producto", "Categoría", "Tamaño", "Existencias"],
+          ["Playera básica blanca", "Playeras", "Mediano", 24],
+          ["Sudadera con capucha", "Sudaderas", "Grande", 9],
+          ["Camisa de cuadros", "Camisas", "Chico", 12],
+          ["Pantalón de vestir", "Pantalones", "Grande", 6],
+          ["Playera estampada", "Playeras", "Chico", 30],
+          ["Short deportivo", "Shorts", "Mediano", 21],
+          ["Chamarra impermeable", "Chamarras", "Grande", 4],
+          ["Camiseta sin mangas", "Playeras", "Grande", 15],
+          ["Pantalón de mezclilla", "Pantalones", "Chico", 27],
+          ["Sudadera ligera", "Sudaderas", "Chico", 11],
+          ["Camisa oxford", "Camisas", "Mediano", 14],
+          ["Short de mezclilla", "Shorts", "Chico", 19],
+          ["Chamarra de mezclilla", "Chamarras", "Mediano", 7],
+          ["Playera cuello V", "Playeras", "Grande", 16],
+          ["Sudadera con cierre", "Sudaderas", "Mediano", 10]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "order",
+        "description": "Los tamaños quedan agrupados en la columna C: primero los Chico, luego los Mediano y al final los Grande.",
+        "detail": {
+          "range": "C2:C16",
+          "column": "C",
+          "sequence": ["Chico", "Chico", "Chico", "Chico", "Chico", "Mediano", "Mediano", "Mediano", "Mediano", "Mediano", "Grande", "Grande", "Grande", "Grande", "Grande"]
+        }
+      },
+      {
+        "type": "sorted",
+        "description": "Las filas están ordenadas por Tamaño (Chico, Mediano, Grande) y, dentro de cada tamaño, por Producto de la A a la Z.",
+        "detail": {
+          "range": "A1:D16",
+          "headers": true,
+          "levels": [
+            { "column": "C", "direction": "asc", "by": "list", "order": ["Chico", "Mediano", "Grande"] },
+            { "column": "A", "direction": "asc" }
+          ]
+        }
+      },
+      {
+        "type": "action",
+        "description": "Usa el cuadro Ordenar con la tabla completa (no los botones rápidos de una sola columna).",
+        "detail": { "action": "sort", "rangeCovers": "A1:D16" }
+      }
+    ],
+    "hints": [
+      "«De A a Z» pondría Grande antes de Mediano: cambia «Ordenar en» a «Lista personalizada».",
+      "En la lista escribe Chico,Mediano,Grande — el orden en que los escribes es el orden del resultado.",
+      "El nivel de Tamaño agrupa, pero deja los productos revueltos dentro de cada grupo: agrega el nivel Producto, de A a Z."
+    ],
+    "solution": "Datos → Ordenar. Nivel 1: Tamaño, «Ordenar en: Lista personalizada», lista Chico,Mediano,Grande. Pulsa «Agregar nivel»: nivel 2 Producto, de A a Z. Aceptar."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:D16",
+      "headers": true,
+      "levels": [
+        { "column": "C", "by": "list", "direction": "asc", "order": ["Chico", "Mediano", "Grande"] },
+        { "column": "A", "direction": "asc" }
+      ]
+    }
+  ]
+}

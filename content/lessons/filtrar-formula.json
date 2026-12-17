@@ -1,0 +1,273 @@
+{
+  "id": "filtrar-formula",
+  "title": "FILTRAR: extraer a otro lado los que cumplen varias condiciones",
+  "summary": "Usa la función FILTRAR para crear una tabla viva con las filas que cumplen varias condiciones a la vez, multiplicando comparaciones para obtener Y.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 10,
+  "order": 14,
+  "tags": [
+    "filtrar",
+    "función filtrar",
+    "filter function",
+    "filtrar formula",
+    "varios criterios",
+    "multiple criteria",
+    "espacios",
+    "izquierda",
+    "derrame",
+    "spill"
+  ],
+  "concepts": [
+    "filtrar",
+    "filtrar-formula",
+    "filtrar-varios-criterios"
+  ],
+  "prerequisites": [
+    "filtrar-varios-criterios",
+    "texto-espacios",
+    "formula-si"
+  ],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "El autofiltro oculta filas, pero a veces necesitas la lista filtrada **escrita en otro lugar**, viva y lista para copiar, dar formato o vincular. Además, con el autofiltro no puedes exigir que un correo no sea solo espacios: una celda con `\"   \"` no está vacía para el filtro. La función `FILTRAR` resuelve ambos casos."
+    },
+    {
+      "title": "Cómo se hace",
+      "code": "=FILTRAR(A2:E16;(D2:D16>10)*(IZQUIERDA(C2:C16;1)=\"A\")*(ESPACIOS(E2:E16)<>\"\"))",
+      "language": "formula",
+      "text": "`FILTRAR` recibe dos argumentos: la matriz que quieres reducir y una columna de VERDADERO/FALSO. Cuando multiplicas comparaciones, Excel las une con **Y**; si sumaras, sería **O**.\n\n- `(D2:D16>10)` mira quiénes tienen más de 10 asistencias.\n- `IZQUIERDA(C2:C16;1)` saca la primera letra de cada apellido.\n- `ESPACIOS(E2:E16)<>\"\"` descarta correos vacíos o hechos solo de espacios."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Cada comparación sobre un rango devuelve una columna de VERDADERO/FALSO. Al multiplicarlas, VERDADERO se comporta como 1 y FALSO como 0, así que el producto solo es 1 cuando **todas** son verdaderas. `FILTRAR` devuelve solo esas filas y el resultado se **derrama** hacia las celdas de alrededor."
+    },
+    {
+      "title": "Error común",
+      "text": "Si usas `E2:E16<>\"\"` en lugar de `ESPACIOS(E2:E16)<>\"\"`, dejarás pasar los correos que solo tienen espacios, como el de Alcántara. También cuidado con escribir algo en `G3` o debajo: bloquearías el derrame y Excel mostrará el error `#¡DESBCM!`.",
+      "tip": "`ESPACIOS` quita los espacios de los extremos; después de aplicarlo, `\"   \"` se convierte en `\"\"` y la condición `<>` lo descarta correctamente."
+    }
+  ],
+  "exercise": {
+    "scenario": "Necesitas una segunda tabla a la derecha con los empleados que cumplen tres condiciones a la vez: más de 10 asistencias, apellido que empiece con A y un correo real (que no esté vacío ni sea solo espacios). Los encabezados del resultado ya están escritos en G1:K1.",
+    "instructions": [
+      "En `G2` escribe una sola fórmula con `FILTRAR` cuyo primer argumento sea `A2:E16` y cuya condición multiplique tres comparaciones: `D2:D16>10`, `IZQUIERDA(C2:C16;1)=\"A\"` y `ESPACIOS(E2:E16)<>\"\"`.",
+      "Comprueba que el resultado muestra exactamente a los 3 empleados que cumplen las tres condiciones: Aguilar, Arana y Aldana.",
+      "Asegúrate de que no haya nada en `G5`: Alcántara no entra porque su correo son solo espacios."
+    ],
+    "sheets": [
+      {
+        "name": "Empleados",
+        "widths": {
+          "A": 6,
+          "B": 12,
+          "C": 14,
+          "D": 13,
+          "E": 28,
+          "F": 3,
+          "G": 6,
+          "H": 12,
+          "I": 14,
+          "J": 13,
+          "K": 28
+        },
+        "rows": [
+          [
+            "ID",
+            "Nombre",
+            "Apellido",
+            "Asistencias",
+            "Correo",
+            null,
+            "ID",
+            "Nombre",
+            "Apellido",
+            "Asistencias",
+            "Correo"
+          ],
+          [
+            1,
+            "Rosa",
+            "Aguilar",
+            12,
+            "rosa.aguilar@correo.mx"
+          ],
+          [
+            2,
+            "Andrés",
+            "Bermúdez",
+            8,
+            "andres.bermudez@correo.mx"
+          ],
+          [
+            3,
+            "Lucía",
+            "Cárdenas",
+            11,
+            "   "
+          ],
+          [
+            4,
+            "Alicia",
+            "Duarte",
+            14,
+            "alicia.duarte@correo.mx"
+          ],
+          [
+            5,
+            "Mario",
+            "Escobar",
+            9,
+            ""
+          ],
+          [
+            6,
+            "Ana",
+            "Fuentes",
+            10,
+            "ana.fuentes@correo.mx"
+          ],
+          [
+            7,
+            "Jorge",
+            "Vega",
+            13,
+            "jorge.vega@correo.mx"
+          ],
+          [
+            8,
+            "Elena",
+            "Acosta",
+            7,
+            "elena.acosta@correo.mx"
+          ],
+          [
+            9,
+            "Pablo",
+            "Gutiérrez",
+            12,
+            "pablo.gutierrez@correo.mx"
+          ],
+          [
+            10,
+            "Mariana",
+            "Arana",
+            15,
+            "mariana.arana@correo.mx"
+          ],
+          [
+            11,
+            "Tomás",
+            "Herrera",
+            9,
+            "tomas.herrera@correo.mx"
+          ],
+          [
+            12,
+            "Sofía",
+            "Ibarra",
+            11,
+            "sofia.ibarra@correo.mx"
+          ],
+          [
+            13,
+            "Raúl",
+            "Alcántara",
+            12,
+            "  "
+          ],
+          [
+            14,
+            "Carla",
+            "Jiménez",
+            8,
+            "carla.jimenez@correo.mx"
+          ],
+          [
+            15,
+            "Diego",
+            "Aldana",
+            11,
+            "diego.aldana@correo.mx"
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "G2 usa FILTRAR con las tres condiciones: Asistencias > 10, apellido que empieza con A y correo con contenido real (ESPACIOS...≠\"\").",
+        "detail": {
+          "cells": [
+            {
+              "ref": "G2",
+              "formula": true,
+              "uses": [
+                "FILTRAR"
+              ],
+              "contains": [
+                "ESPACIOS\\s*\\(",
+                "IZQUIERDA\\s*\\(",
+                ">\\s*10"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "El resultado muestra exactamente los 3 empleados que cumplen las tres condiciones (Aguilar, Arana y Aldana).",
+        "detail": {
+          "cells": [
+            {
+              "ref": "G2:K4",
+              "value": [
+                1,
+                "Rosa",
+                "Aguilar",
+                12,
+                "rosa.aguilar@correo.mx",
+                10,
+                "Mariana",
+                "Arana",
+                15,
+                "mariana.arana@correo.mx",
+                15,
+                "Diego",
+                "Aldana",
+                11,
+                "diego.aldana@correo.mx"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "No hay nadie más debajo: Alcántara no entra porque su correo son solo espacios.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "G5",
+              "value": null
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "La función es `FILTRAR(matriz; condición)`. La condición debe ser una sola columna de VERDADERO/FALSO.",
+      "Multiplica las tres comparaciones para que se cumplan a la vez: `(D2:D16>10)*(IZQUIERDA(C2:C16;1)=\"A\")*(ESPACIOS(E2:E16)<>\"\")`.",
+      "Fórmula completa: `=FILTRAR(A2:E16;(D2:D16>10)*(IZQUIERDA(C2:C16;1)=\"A\")*(ESPACIOS(E2:E16)<>\"\"))`. El resultado se derrama hasta la fila 4."
+    ],
+    "solution": "En G2: `=FILTRAR(A2:E16;(D2:D16>10)*(IZQUIERDA(C2:C16;1)=\"A\")*(ESPACIOS(E2:E16)<>\"\"))`. Las tres condiciones se multiplican (Y) y solo Aguilar, Arana y Aldana las cumplen; el resultado se derrama hasta la fila 4."
+  },
+  "solution": [
+    {
+      "op": "write",
+      "cell": "G2",
+      "value": "=FILTRAR(A2:E16;(D2:D16>10)*(IZQUIERDA(C2:C16;1)=\"A\")*(ESPACIOS(E2:E16)<>\"\"))"
+    }
+  ]
+}

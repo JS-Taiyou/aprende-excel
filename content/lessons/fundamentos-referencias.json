@@ -1,0 +1,96 @@
+{
+  "id": "fundamentos-referencias",
+  "title": "Referencias relativas: copiar una fórmula a toda una columna",
+  "summary": "Escribe una fórmula una sola vez (=B2*C2) y rellénala hasta el final de la tabla con el controlador: las referencias relativas se ajustan solas fila por fila.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 8,
+  "order": 8,
+  "tags": ["referencias", "referencias relativas", "copiar fórmula", "rellenar", "controlador de relleno", "fill", "arrastrar fórmula", "fórmula en columna", "multiplicar columnas", "calcular columna", "relative references"],
+  "concepts": ["referencias-relativas", "rellenar-formulas"],
+  "prerequisites": ["fundamentos-series"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Cada venta necesita su importe: cantidad por precio. Con 12 filas se podría calcular a mano, pero en una lista real son cientos, y calcular a mano no se actualiza nunca.\n\nLa solución es una **fórmula**: siempre empieza con `=` y en vez de números usa las **direcciones** de las celdas. Escribe en D2 `=B2*C2` y pulsa Enter: Excel toma lo que hay en B2 y lo multiplica por lo que hay en C2. Si mañana corriges el precio, el importe se recalcula solo."
+    },
+    {
+      "title": "Rellenar la fórmula hacia abajo",
+      "text": "No hace falta reescribir la fórmula en cada fila. Selecciona D2, agarra el **controlador de relleno** — el cuadrito de la esquina inferior derecha de la celda — y arrástralo hasta D13: toda la columna queda calculada.\n\nEn Excel de escritorio también funciona hacer **doble clic** sobre ese cuadrito: Excel rellena hasta donde encuentre datos en la columna de al lado. En el simulador, arrastra."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Las referencias que usaste son **relativas**: al copiar la fórmula una fila abajo, se desplazan con ella. En D3 la fórmula es `=B3*C3`; en D4, `=B4*C4`… y así hasta el final.\n\nPiénsalo como una receta: «multiplica la cantidad de tu fila por el precio de tu fila». Cada celda aplica la misma receta a sus propios datos. Por eso se escribe la fórmula una sola vez y se rellena: las direcciones cambian solas."
+    },
+    {
+      "title": "Error común: escribir números en vez de direcciones",
+      "text": "Si en D2 escribes `=4*89.5`, esa fila queda bien, pero al arrastrar cada celda repite `=4*89.5`: toda la columna muestra el mismo importe. Una fórmula con números fijos no se adapta a cada fila.\n\nLa regla para fórmulas que vas a copiar: que casi todo sean direcciones de celda (`B2`, `C2`), no valores escritos. Un truco cómodo: mientras escribes la fórmula, haz clic en cada celda y Excel anota su dirección por ti.",
+      "tip": "Si al rellenar ves el mismo número en toda la columna (o ceros), revisa la primera fórmula: seguramente escribiste valores en lugar de referencias como B2 y C2."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la ferretería registras cada venta con su cantidad y su precio unitario. Calcula el importe de las 12 ventas con una sola fórmula rellenada hacia abajo y, después, el IVA de cada importe.",
+    "instructions": [
+      "En D2 escribe =B2*C2 y pulsa Enter: verás el importe de la primera venta.",
+      "Arrastra el controlador de relleno de D2 hasta D13 para copiar la fórmula a toda la columna.",
+      "En E2 escribe =D2*0.16 (el IVA del importe) y pulsa Enter.",
+      "Arrastra el controlador de relleno de E2 hasta E13."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 26, "B": 11, "C": 14, "D": 12, "E": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Producto", "Cantidad", "Precio unitario", "Importe", "IVA (16 %)"],
+          ["Martillo de uña", 4, 89.5, null, null],
+          ["Destornillador de estrella", 10, 45, null, null],
+          ["Cinta métrica de 5 m", 6, 65.5, null, null],
+          ["Taladro percutor", 2, 1299, null, null],
+          ["Clavos (kilogramo)", 15, 28, null, null],
+          ["Pintura vinílica 4 L", 5, 325.5, null, null],
+          ["Brocha de 3 pulgadas", 8, 42, null, null],
+          ["Llave ajustable", 3, 145, null, null],
+          ["Silicona fría 250 g", 12, 55.5, null, null],
+          ["Tornillos (caja 100 pzas)", 7, 38.5, null, null],
+          ["Rodillo para pintura", 9, 49, null, null],
+          ["Cinta aislante", 20, 18.5, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 contiene la fórmula copiada con referencias relativas (D2 = =B2*C2, D3 = =B3*C3…).",
+        "detail": { "cells": [ { "ref": "D2:D13", "formula": true, "template": "=B2*C2" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E13 contiene la fórmula copiada con referencias relativas (E2 = =D2*0.16, E3 = =D3*0.16…).",
+        "detail": { "cells": [ { "ref": "E2:E13", "formula": true, "template": "=D2*0.16" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada fila de D muestra el importe correcto (cantidad × precio).",
+        "detail": { "cells": [ { "ref": "D2:D13", "value": [358, 450, 393, 2598, 420, 1627.5, 336, 435, 666, 269.5, 441, 370], "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada fila de E muestra el IVA correcto (16 % del importe).",
+        "detail": { "cells": [ { "ref": "E2:E13", "value": [57.28, 72, 62.88, 415.68, 67.2, 260.4, 53.76, 69.6, 106.56, 43.12, 70.56, 59.2], "tolerance": 0.01 } ] }
+      }
+    ],
+    "hints": [
+      "La primera fórmula vive en D2 y combina las direcciones de esa misma fila: la cantidad (columna B) y el precio (columna C).",
+      "Arrastra desde el cuadrito de la esquina inferior derecha de D2; no reescribas la fórmula en cada fila.",
+      "En E2 la fórmula es =D2*0.16: toma el importe de tu propia fila y lo multiplica por 0.16. Después rellénala hasta E13."
+    ],
+    "solution": "Escribe =B2*C2 en D2 y rellénala hasta D13; después escribe =D2*0.16 en E2 y rellénala hasta E13. Las referencias relativas se ajustan solas en cada fila."
+  },
+  "solution": [
+    { "op": "write", "cell": "D2", "value": "=B2*C2" },
+    { "op": "fill", "from": "D2", "to": "D13" },
+    { "op": "write", "cell": "E2", "value": "=D2*0.16" },
+    { "op": "fill", "from": "E2", "to": "E13" }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "texto-espacios",
+  "title": "Quitar espacios de más con ESPACIOS",
+  "summary": "Limpia el texto importado que trae espacios al inicio, al final o doble espacios entre palabras. ESPACIOS devuelve el texto limpio y LARGO te deja comprobar cuántos caracteres se fueron.",
+  "level": "basico",
+  "category": "texto-fechas",
+  "duration": 7,
+  "order": 1,
+  "tags": ["espacios", "trim", "quitar espacios de más", "espacios en blanco", "doble espacio", "limpiar texto", "texto importado"],
+  "concepts": ["funciones-texto", "formula"],
+  "prerequisites": ["fundamentos-referencias"],
+  "steps": [
+    {
+      "title": "El problema: texto que se ve igual pero no lo es",
+      "text": "Importaste una lista y a simple vista está perfecta… pero trae **espacios de más**: unos al inicio, otros al final y hasta doble espacio entre palabras. Para ti, «Ana Ruiz» y «Ana Ruiz » son el mismo nombre; para Excel son dos textos distintos, porque compara letra por letra y el espacio también cuenta.\n\nEso rompe cosas que deberían funcionar: `BUSCARV` devuelve `#N/D` aunque el nombre esté en la tabla, `CONTAR.SI` no encuentra al cliente y el mismo cliente aparece dos veces en un resumen."
+    },
+    {
+      "title": "La función ESPACIOS",
+      "code": "=ESPACIOS(B2)",
+      "language": "formula",
+      "text": "`ESPACIOS` (TRIM en inglés) recibe un texto y devuelve el mismo texto, pero limpio:\n\n- quita los espacios del **inicio** y del **final**,\n- convierte los espacios doblados (o triplicados) entre palabras en **un solo espacio**.\n\nNo repara la celda sucia: devuelve una copia limpia. Por eso se usa en una **columna nueva** junto a los datos: escribe la fórmula en la primera fila y arrástrala hasta la última con el controlador de relleno."
+    },
+    {
+      "title": "Comprueba el cambio con LARGO",
+      "code": "=LARGO(B2)",
+      "language": "formula",
+      "text": "Los espacios invisibles hacen dudar de que la fórmula hiciera algo. `LARGO` (LEN) cuenta cuántos caracteres tiene un texto: si `=LARGO(B2)` da 22 y `=LARGO(C2)` da 18, acabas de ver, en números, los 4 espacios que se fueron."
+    },
+    {
+      "title": "Si quieres conservar solo el texto limpio",
+      "text": "La columna limpia depende de la original: si algún día borras la columna sucia, las fórmulas se rompen. Para dejar solo el resultado, copia la columna limpia y pégala **como valores** sobre sí misma (en Excel real: **Pegado especial → Valores**). Así cada celda guarda el texto y ya no depende de ninguna otra."
+    },
+    {
+      "title": "Error común: querer limpiar la celda desde dentro",
+      "text": "Escribir `=ESPACIOS(B2)` **en la propia B2** no funciona: la celda no puede contener el dato original y, a la vez, la fórmula que lo lee. Excel lo marca como referencia circular y no calcula nada.",
+      "tip": "Regla práctica: el dato sucio nunca se toca; la limpieza va en una columna auxiliar y, si hace falta, se pega como valores."
+    }
+  ],
+  "exercise": {
+    "scenario": "Esta lista de clientes llegó de un formulario web con los nombres sucios: espacios al inicio, al final y doble espacio entre palabras. Déjala limpia en una columna nueva y demuestra el cambio contando caracteres.",
+    "instructions": [
+      "En C2 escribe una fórmula con ESPACIOS que devuelva el nombre de B2 sin espacios de más, y rellénala hasta C13.",
+      "En D2 cuenta con LARGO cuántos caracteres tiene el nombre importado (B2) y rellena hasta D13.",
+      "En E2 cuenta con LARGO cuántos caracteres tiene el nombre limpio (C2) y rellena hasta E13."
+    ],
+    "sheets": [
+      {
+        "name": "Clientes",
+        "widths": { "A": 10, "B": 26, "C": 24, "D": 16, "E": 16 },
+        "rows": [
+          ["ID", "Nombre (importado)", "Nombre limpio", "Caracteres antes", "Caracteres ahora"],
+          ["CLI-001", "  Ana Gabriela Ruiz", null, null, null],
+          ["CLI-002", "Luis Fernando Cortés   ", null, null, null],
+          ["CLI-003", "  María   Fernanda   López", null, null, null],
+          ["CLI-004", "Carlos Eduardo Peña ", null, null, null],
+          ["CLI-005", "   Sofía Valentina Márquez", null, null, null],
+          ["CLI-006", "Diego Armando   Salas", null, null, null],
+          ["CLI-007", "Valeria Duarte  ", null, null, null],
+          ["CLI-008", "  Jorge   Isaac Herrera", null, null, null],
+          ["CLI-009", "Renata Cuéllar ", null, null, null],
+          ["CLI-010", "  Andrés Manuel Lozano  ", null, null, null],
+          ["CLI-011", "Camila   Rosa Ibarra", null, null, null],
+          ["CLI-012", " Emilio Navarro", null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "C2:C13 tiene fórmulas que usan ESPACIOS sobre la columna B.",
+        "detail": { "cells": [ { "ref": "C2:C13", "formula": true, "uses": ["ESPACIOS"], "template": "=ESPACIOS(B2)" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C2:C13 muestra los 12 nombres sin espacios de más.",
+        "detail": { "cells": [ { "ref": "C2:C13", "value": ["Ana Gabriela Ruiz", "Luis Fernando Cortés", "María Fernanda López", "Carlos Eduardo Peña", "Sofía Valentina Márquez", "Diego Armando Salas", "Valeria Duarte", "Jorge Isaac Herrera", "Renata Cuéllar", "Andrés Manuel Lozano", "Camila Rosa Ibarra", "Emilio Navarro"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "D2:D13 usa LARGO para contar los caracteres del nombre importado.",
+        "detail": { "cells": [ { "ref": "D2:D13", "formula": true, "uses": ["LARGO"], "template": "=LARGO(B2)", "value": [19, 23, 26, 20, 26, 21, 16, 23, 15, 24, 20, 15] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E13 usa LARGO para contar los caracteres del nombre limpio.",
+        "detail": { "cells": [ { "ref": "E2:E13", "formula": true, "uses": ["LARGO"], "template": "=LARGO(C2)", "value": [17, 20, 20, 19, 23, 19, 14, 19, 14, 20, 18, 14] } ] }
+      }
+    ],
+    "hints": [
+      "ESPACIOS recibe un solo argumento: el texto sucio, que está en la columna B.",
+      "En C2 es `=ESPACIOS(B2)`; después arrastra el controlador de relleno hasta C13.",
+      "En D2 es `=LARGO(B2)` y en E2 `=LARGO(C2)`; rellena ambas hasta la fila 13."
+    ],
+    "solution": "En C2 escribe `=ESPACIOS(B2)` y rellena hasta C13. Después, en D2 `=LARGO(B2)` y en E2 `=LARGO(C2)`, rellenando ambas hasta la fila 13."
+  },
+  "solution": [
+    { "op": "write", "cell": "C2", "value": "=ESPACIOS(B2)" },
+    { "op": "fill", "from": "C2", "to": "C13" },
+    { "op": "write", "cell": "D2", "value": "=LARGO(B2)" },
+    { "op": "fill", "from": "D2", "to": "D13" },
+    { "op": "write", "cell": "E2", "value": "=LARGO(C2)" },
+    { "op": "fill", "from": "E2", "to": "E13" }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "formula-operadores",
+  "title": "Tu primera fórmula: operadores y jerarquía",
+  "summary": "Escribe tu primera fórmula con = y los operadores + - * /. Entiende el orden en que Excel resuelve las operaciones, para qué sirven los paréntesis y por qué nunca debes teclear un resultado a mano.",
+  "level": "basico",
+  "category": "formulas",
+  "duration": 8,
+  "order": 1,
+  "tags": ["formula", "operadores", "primera formula", "multiplicar", "jerarquia de operaciones", "parentesis", "descuento", "iva", "formula basica"],
+  "concepts": ["formula", "operadores"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema: resultados escritos a mano",
+      "text": "Imagina que registras las ventas de tu papelería: precio, cantidad y una columna de importe. Puedes multiplicar 45 × 12 en la calculadora y escribir **540** en la celda… hasta que cambia un precio. Entonces tienes que repasar cada fila, borrar y volver a teclear.\n\nExcel puede hacer esa multiplicación por ti y, lo mejor: **si un dato cambia, el resultado se actualiza solo**. Para eso sirven las fórmulas."
+    },
+    {
+      "title": "Toda fórmula empieza con =",
+      "code": "=B2*C2",
+      "language": "formula",
+      "text": "El signo **=** le dice a Excel «esto no es un texto, es un cálculo». Después escribes la operación combinando:\n\n- **Referencias** a celdas: `B2` toma el valor que haya ahí.\n- **Números**: `0.16`, `2`, `100`.\n- **Operadores**: `+` suma, `-` resta, `*` multiplica, `/` divide y `^` eleva a una potencia.\n\nFíjate en algo curioso: la celda muestra el **resultado**, pero la **barra de fórmulas** muestra la fórmula que escribiste. Si más tarde cambias el precio de B2, el importe se recalcula en el momento. Por eso la regla de oro es: **nunca escribas un resultado a mano**."
+    },
+    {
+      "title": "Excel no resuelve de izquierda a derecha",
+      "code": "=(D2-D2*E2)*0.16",
+      "language": "formula",
+      "text": "Excel respeta la jerarquía de operaciones (PEMDAS): primero `^`, luego `*` y `/`, y al final `+` y `-`. Así, `=2+3*4` da **14** (primero 3×4) y no 20. Si quieres otro orden, usa **paréntesis**: `=(2+3)*4` da **20**.\n\nLa fórmula de arriba calcula el IVA de un total con descuento: entre los paréntesis se resuelve el descuento (`*` antes que `-`), y al final se multiplica por 0.16 (el 16%)."
+    },
+    {
+      "title": "Dos caminos al mismo resultado",
+      "code": "=D2*(1-E2)",
+      "language": "formula",
+      "text": "Para aplicar un descuento hay dos fórmulas igual de válidas:\n\n- `=D2-D2*E2`: el importe menos lo descontado.\n- `=D2*(1-E2)`: el importe por lo que queda después del descuento. El paréntesis agrupa `1-E2`, así que ese 1 se calcula antes de multiplicar.\n\nAdemás, una fórmula puede apoyarse en otra: el total usa el importe de la columna D, que a su vez es una fórmula. Excel resuelve la cadena en orden.",
+      "tip": "Error común: escribir `=D2*1-E2` creyendo que descuenta. Sin paréntesis, Excel calcula `D2*1` y después le resta E2 (el porcentaje, no el descuento). Si quieres agrupar, usa paréntesis."
+    }
+  ],
+  "exercise": {
+    "scenario": "Acabas de registrar las ventas de la semana en tu papelería. La tabla tiene precio, cantidad y descuento; faltan las columnas calculadas: importe, total con descuento e IVA.",
+    "instructions": [
+      "En D2 escribe =B2*C2 (precio por cantidad) y arrastra el controlador de relleno hasta D6.",
+      "En F2 calcula el total con descuento: =D2-D2*E2 o, con paréntesis, =D2*(1-E2). Rellena hasta F6.",
+      "En G2 escribe =(D2-D2*E2)*0.16 para obtener el IVA (16%) y rellena hasta G6."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 22, "B": 11, "C": 11, "D": 11, "E": 12, "F": 11, "G": 10 },
+        "columnFormats": { "B": "currency", "E": "percent" },
+        "rows": [
+          ["Producto", "Precio", "Cantidad", "Importe", "Descuento", "Total", "IVA"],
+          ["Cuaderno profesional", 45, 12, null, 0.1, null, null],
+          ["Paquete de lápices", 38, 8, null, 0.05, null, null],
+          ["Mochila escolar", 320, 3, null, 0.15, null, null],
+          ["Regla metálica", 25, 10, null, 0.08, null, null],
+          ["Colores de 48 piezas", 145, 5, null, 0.12, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D6 tiene la fórmula =B2*C2 (precio por cantidad).",
+        "detail": { "cells": [ { "ref": "D2:D6", "formula": true, "template": "=B2*C2" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada importe es precio × cantidad.",
+        "detail": { "cells": [ { "ref": "D2:D6", "value": [540, 304, 960, 250, 725], "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F2:F6 calcula el total con una fórmula (=D2-D2*E2 o =D2*(1-E2)).",
+        "detail": { "cells": [ { "ref": "F2:F6", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada total aplica el descuento al importe.",
+        "detail": { "cells": [ { "ref": "F2:F6", "value": [486, 288.8, 816, 230, 638], "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "G2:G6 calcula el IVA con =(D2-D2*E2)*0.16.",
+        "detail": { "cells": [ { "ref": "G2:G6", "formula": true, "template": "=(D2-D2*E2)*0.16", "value": [77.76, 46.208, 130.56, 36.8, 102.08], "tolerance": 0.01 } ] }
+      }
+    ],
+    "hints": [
+      "Una fórmula siempre empieza con =. Para el importe, multiplica el precio por la cantidad de la misma fila.",
+      "El descuento de E2 está en porcentaje (10% = 0.1): lo descontado es D2*E2, y el total es el importe menos eso.",
+      "D2: =B2*C2. F2: =D2-D2*E2 (o =D2*(1-E2)). G2: =(D2-D2*E2)*0.16. Después arrastra cada fórmula hasta la fila 6."
+    ],
+    "solution": "En D2 escribe `=B2*C2`; en F2, `=D2-D2*E2` (o `=D2*(1-E2)`); en G2, `=(D2-D2*E2)*0.16`. Arrastra cada fórmula hasta la fila 6."
+  },
+  "solution": [
+    { "op": "write", "cell": "D2", "value": "=B2*C2" },
+    { "op": "fill", "from": "D2", "to": "D6" },
+    { "op": "write", "cell": "F2", "value": "=D2-D2*E2" },
+    { "op": "fill", "from": "F2", "to": "F6" },
+    { "op": "write", "cell": "G2", "value": "=(D2-D2*E2)*0.16" },
+    { "op": "fill", "from": "G2", "to": "G6" }
+  ]
+}

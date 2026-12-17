@@ -1,0 +1,133 @@
+{
+  "id": "ordenar-formula",
+  "title": "Ordenar sin tocar los datos originales: la función ORDENAR",
+  "summary": "La función ORDENAR devuelve una copia ordenada de tus datos, en un derrame que se actualiza solo cuando cambian: la tabla original queda intacta y puedes tener varias vistas.",
+  "level": "avanzado",
+  "category": "ordenar",
+  "duration": 10,
+  "order": 10,
+  "tags": ["ordenar", "función ordenar", "sort", "matriz dinámica", "derrame", "spill", "copia ordenada", "sin modificar datos", "microsoft 365"],
+  "concepts": ["ordenar", "ordenar-formula"],
+  "prerequisites": ["fundamentos-referencias"],
+  "steps": [
+    {
+      "title": "El problema: ordenar sin tocar el original",
+      "text": "El cuadro de Ordenar mueve las filas de la tabla original. Casi siempre es lo que quieres; a veces no puedes tocar los datos: es una lista compartida, un historial que debe quedar como llegó, o quieres conservar **dos vistas** a la vez — la original y una ordenada por importe.\n\nDesde Microsoft 365 y Excel 2021, las **matrices dinámicas** lo resuelven: una fórmula puede devolver un rango completo. `ORDENAR` devuelve la copia ordenada y la **derrama** en las celdas vecinas, sin modificar el original."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Elige una celda libre a la derecha de la tabla, por ejemplo **E2**.\n2. Escribe `=ORDENAR(A2:C13;3;-1)` y pulsa Enter.\n3. El resultado se derrama solo y ocupa `E2:G13`: una celda escrita, doce filas ordenadas.\n\nLa sintaxis es `ORDENAR(matriz; [índice]; [criterio]; [por_columna])`: la **matriz** es lo que copias; el **índice** es la columna del rango por la que ordenas (aquí la 3.ª, Importe); el **criterio** es `1` para ascendente y `-1` para descendente; y `por_columna` (VERDADERO) ordena hacia la derecha en vez de hacia abajo.",
+      "code": "=ORDENAR(A2:C13;3;-1)",
+      "language": "formula"
+    },
+    {
+      "title": "La copia está viva",
+      "text": "La copia ordenada **se recalcula sola**: cambia un importe en la tabla original y el derrame se reordena al instante, sin tocar nada. Eso la hace ideal para tableros y resúmenes que siempre muestran el orden vigente.\n\nSe combina con **FILTRAR** para vistas aún más finas — por ejemplo, solo las ventas mayores a 500, ordenadas de mayor a menor:",
+      "code": "=ORDENAR(FILTRAR(A2:C13;C2:C13>500);3;-1)",
+      "language": "formula",
+      "tip": "Limpia antes de ordenar: las filas vacías dentro del rango se cuelan en el resultado y arruinan la copia. Bórralas de la original o exclúyelas con FILTRAR."
+    },
+    {
+      "title": "Errores comunes",
+      "text": "- **Escribir encima del derrame**: si tecleas o pegas algo dentro del área del resultado, la fórmula devuelve un error de derrame. Deja libre todo el bloque que va a ocupar.\n- **Olvidar el índice**: `=ORDENAR(A2:C13)` ordena por la primera columna (Producto), no por el importe.\n- **Rango chico**: si la tabla original crece, amplía el rango de la fórmula o la copia se quedará corta.\n\nY la regla de oro: si la tabla debe quedar intacta, la ordenación se hace **con una fórmula**, nunca con el cuadro de Ordenar."
+    }
+  ],
+  "exercise": {
+    "scenario": "El proveedor manda cada semana la lista de ventas y pide un resumen de lo más vendido a lo menos, pero la lista original debe quedar intacta porque la firma el contador. Construye la vista ordenada con una fórmula, en las columnas libres.",
+    "instructions": [
+      "En E2 escribe la fórmula: =ORDENAR(A2:C13;3;-1) y pulsa Enter.",
+      "Observa el derrame: el resultado ocupa E2:G13 con los importes de mayor a menor.",
+      "Revisa que la tabla original A2:C13 sigue exactamente igual, fila por fila."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 28, "B": 16, "C": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Producto", "Cliente", "Importe"],
+          ["Cafetera espresso", "Café Luna", 4890],
+          ["Molino de café", "Café Luna", 1250],
+          ["Prensa francesa", "Doña Carmen", 780],
+          ["Báscula digital", "Panadería Sol", 940],
+          ["Termo de acero (1 L)", "Catering Vega", 460],
+          ["Filtros de papel (caja x100)", "Café Luna", 320],
+          ["Hervidor eléctrico", "Hostal Ríos", 690],
+          ["Jarra térmica 2 L", "Panadería Sol", 540],
+          ["Tazas cerámicas (juego x6)", "Doña Carmen", 850],
+          ["Tamiz para café", "Café Luna", 410],
+          ["Exprimidor de acero", "Catering Vega", 265],
+          ["Vasos para llevar (paq. x50)", "Hostal Ríos", 380]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "E2 contiene una fórmula con ORDENAR: el orden lo calcula la fórmula, no se escribe a mano.",
+        "detail": {
+          "cells": [ { "ref": "E2", "formula": true, "uses": ["ORDENAR"] } ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "El derrame E2:G13 muestra la copia ordenada por Importe, de mayor a menor: 4890 arriba y 265 abajo.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "E2:G13",
+              "value": [
+                "Cafetera espresso", "Café Luna", 4890,
+                "Molino de café", "Café Luna", 1250,
+                "Báscula digital", "Panadería Sol", 940,
+                "Tazas cerámicas (juego x6)", "Doña Carmen", 850,
+                "Prensa francesa", "Doña Carmen", 780,
+                "Hervidor eléctrico", "Hostal Ríos", 690,
+                "Jarra térmica 2 L", "Panadería Sol", 540,
+                "Termo de acero (1 L)", "Catering Vega", 460,
+                "Tamiz para café", "Café Luna", 410,
+                "Vasos para llevar (paq. x50)", "Hostal Ríos", 380,
+                "Filtros de papel (caja x100)", "Café Luna", 320,
+                "Exprimidor de acero", "Catering Vega", 265
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos originales A2:C13 quedaron intactos, fila por fila.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A2:C13",
+              "value": [
+                "Cafetera espresso", "Café Luna", 4890,
+                "Molino de café", "Café Luna", 1250,
+                "Prensa francesa", "Doña Carmen", 780,
+                "Báscula digital", "Panadería Sol", 940,
+                "Termo de acero (1 L)", "Catering Vega", 460,
+                "Filtros de papel (caja x100)", "Café Luna", 320,
+                "Hervidor eléctrico", "Hostal Ríos", 690,
+                "Jarra térmica 2 L", "Panadería Sol", 540,
+                "Tazas cerámicas (juego x6)", "Doña Carmen", 850,
+                "Tamiz para café", "Café Luna", 410,
+                "Exprimidor de acero", "Catering Vega", 265,
+                "Vasos para llevar (paq. x50)", "Hostal Ríos", 380
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Escribe en E2, fuera de la tabla: =ORDENAR(A2:C13;3;-1)",
+      "El 3 es el índice: ordena por la tercera columna del rango (Importe). El -1 lo pone de mayor a menor.",
+      "Si el derrame no aparece completo, revisa que no haya nada escrito en las columnas E, F o G."
+    ],
+    "solution": "En E2 escribe =ORDENAR(A2:C13;3;-1): el índice 3 ordena por Importe y el criterio -1 de mayor a menor. El resultado se derrama en E2:G13 y la tabla original queda intacta."
+  },
+  "solution": [
+    { "op": "write", "cell": "E2", "value": "=ORDENAR(A2:C13;3;-1)" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "formula-si",
+  "title": "La función SI: decidir entre dos valores",
+  "summary": "Convierte una columna de calificaciones en Aprobado o Reprobado sin mirar celda por celda: la función SI evalúa una condición y devuelve un valor si se cumple y otro si no.",
+  "level": "basico",
+  "category": "formulas",
+  "duration": 9,
+  "order": 4,
+  "tags": ["si", "if", "condicional", "condicion", "aprobado reprobado", "decidir", "comparar", "mayor o igual", "funcion si"],
+  "concepts": ["formula", "si"],
+  "prerequisites": ["formula-operadores"],
+  "steps": [
+    {
+      "title": "El problema: decidir 12 veces (o 500)",
+      "text": "Tienes la lista del grupo con su calificación y debes marcar quién aprueba y quién no. Leyendo celda por celda funciona… con 12 alumnos. Con 500, o cuando la regla cambia (la mínima pasó de 60 a 70), es un desastre.\n\nLa función **SI** hace la pregunta una vez y Excel la repite en cada fila: si la calificación es 70 o más, escribe **Aprobado**; si no, **Reprobado**."
+    },
+    {
+      "title": "Los tres argumentos de SI",
+      "code": "=SI(C2>=70; \"Aprobado\"; \"Reprobado\")",
+      "language": "formula",
+      "text": "`SI` hace una **pregunta** y devuelve una cosa u otra según la respuesta:\n\n1. **prueba_lógica**: una comparación con `=`, `<>` (distinto), `>`, `<`, `>=` o `<=`. `C2>=70` es una pregunta: ¿es 70 o más? Su respuesta es VERDADERO o FALSO.\n2. **valor_si_verdadero**: qué escribir si la respuesta es sí.\n3. **valor_si_falso**: qué escribir si es no.\n\nCuidado con las comillas: los **textos** van entre comillas (`\"Aprobado\"`), los **números** no (`70`). Y fíjate que el `=` de la comparación no «asigna» nada: dentro de SI es una pregunta que Excel contesta."
+    },
+    {
+      "title": "El tercer argumento es opcional",
+      "code": "=SI(C2>=70; \"Aprobado\")",
+      "language": "formula",
+      "text": "Si omites el tercer argumento, SI muestra **FALSO** cuando la condición no se cumple. Sirve para casos de «solo avísame si pasa algo»: `=SI(C2<70; \"Reprobado\")` deja FALSO en los aprobados, lo cual rara vez es lo que quieres ver en una lista.\n\nY cuando necesites tres o más categorías (Aprobado, Ordinario, Reprobado…), se puede poner un SI **dentro de otro SI**; lo veremos en la lección de SI anidado."
+    },
+    {
+      "title": "Errores típicos al empezar",
+      "text": "Los tres tropiezos de siempre con SI:\n\n1. **Olvidar las comillas** del texto: `=SI(C2>=70; Aprobado; Reprobado)`. Excel busca una función o celda llamada Aprobado y devuelve `#¿NOMBRE?`.\n2. **Poner comillas a los números**: `\"70\"` es un texto, no un número; la comparación deja de comportarse como esperas y luego no se puede sumar.\n3. **Invertir el orden del operador**: en Excel es `>=` y `<=`, nunca `=>` ni `=<`.",
+      "tip": "Si ves #¿NOMBRE?, revisa primero las comillas del texto y después el nombre de la función: casi siempre es una de las dos cosas."
+    }
+  ],
+  "exercise": {
+    "scenario": "Eres el auxiliar de una escuela: tienes la lista de calificaciones del grupo. Marca quién aprueba (70 o más) y quién obtiene beca (90 o más), cada cosa en su columna.",
+    "instructions": [
+      "En D2 escribe =SI(C2>=70;\"Aprobado\";\"Reprobado\") y arrastra hasta D13.",
+      "En E2 escribe =SI(C2>=90;\"Beca\";\"Sin beca\") y arrastra hasta E13."
+    ],
+    "sheets": [
+      {
+        "name": "Calificaciones",
+        "widths": { "A": 6, "B": 18, "C": 14, "D": 13, "E": 12 },
+        "rows": [
+          ["No", "Alumno", "Calificación", "Resultado", "Beca"],
+          [1, "Ana Torres", 95, null, null],
+          [2, "Luis García", 68, null, null],
+          [3, "Carmen Ruiz", 82, null, null],
+          [4, "Diego Flores", 90, null, null],
+          [5, "Sofía Méndez", 59, null, null],
+          [6, "Javier Ortiz", 74, null, null],
+          [7, "Lucía Castro", 88, null, null],
+          [8, "Miguel Ríos", 91, null, null],
+          [9, "Elena Vargas", 63, null, null],
+          [10, "Pablo Silva", 77, null, null],
+          [11, "Rosa Herrera", 100, null, null],
+          [12, "Hugo Navarro", 45, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 tiene una fórmula SI que compara la calificación con 70.",
+        "detail": { "cells": [ { "ref": "D2:D13", "formula": true, "uses": ["SI"], "template": "=SI(C2>=70;\"Aprobado\";\"Reprobado\")" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada alumno muestra Aprobado o Reprobado según su calificación.",
+        "detail": { "cells": [ { "ref": "D2:D13", "value": ["Aprobado", "Reprobado", "Aprobado", "Aprobado", "Reprobado", "Aprobado", "Aprobado", "Aprobado", "Reprobado", "Aprobado", "Aprobado", "Reprobado"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E13 tiene una fórmula SI que compara la calificación con 90.",
+        "detail": { "cells": [ { "ref": "E2:E13", "formula": true, "uses": ["SI"], "template": "=SI(C2>=90;\"Beca\";\"Sin beca\")" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La beca se asigna solo a las calificaciones de 90 en adelante.",
+        "detail": { "cells": [ { "ref": "E2:E13", "value": ["Beca", "Sin beca", "Sin beca", "Beca", "Sin beca", "Sin beca", "Sin beca", "Beca", "Sin beca", "Sin beca", "Beca", "Sin beca"] } ] }
+      }
+    ],
+    "hints": [
+      "SI tiene tres partes separadas por ;: la pregunta, qué escribir si es VERDADERO y qué escribir si es FALSO.",
+      "«De 70 en adelante» se escribe C2>=70. Los textos de resultado van entre comillas: \"Aprobado\".",
+      "D2: =SI(C2>=70;\"Aprobado\";\"Reprobado\"). E2: =SI(C2>=90;\"Beca\";\"Sin beca\"). Después rellena cada una hasta la fila 13."
+    ],
+    "solution": "En D2 escribe `=SI(C2>=70;\"Aprobado\";\"Reprobado\")` y rellena hasta D13. En E2 escribe `=SI(C2>=90;\"Beca\";\"Sin beca\")` y rellena hasta E13."
+  },
+  "solution": [
+    { "op": "write", "cell": "D2", "value": "=SI(C2>=70;\"Aprobado\";\"Reprobado\")" },
+    { "op": "fill", "from": "D2", "to": "D13" },
+    { "op": "write", "cell": "E2", "value": "=SI(C2>=90;\"Beca\";\"Sin beca\")" },
+    { "op": "fill", "from": "E2", "to": "E13" }
+  ]
+}

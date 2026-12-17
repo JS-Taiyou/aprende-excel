@@ -1,0 +1,90 @@
+{
+  "id": "fundamentos-interfaz",
+  "title": "La interfaz de Excel: celda activa, barra de fórmulas y cinta de opciones",
+  "summary": "Conoce las partes de Excel: la celda activa y su borde verde, el cuadro de nombre, la barra de fórmulas donde aparece todo lo que escribes, y las pestañas de la cinta de opciones.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 6,
+  "order": 1,
+  "tags": ["interfaz", "celda activa", "barra de fórmulas", "cuadro de nombre", "cinta de opciones", "ribbon", "formula bar", "excel básico"],
+  "concepts": ["seleccion"],
+  "steps": [
+    {
+      "title": "La cuadrícula y la celda activa",
+      "text": "Excel organiza la información en una **cuadrícula**: las **columnas** se nombran con letras (A, B, C…) y las **filas** con números (1, 2, 3…). Donde se cruzan queda una **celda**, y su dirección es letra y número: `B3` es la columna B, fila 3.\n\nSiempre hay una celda **activa**: la del borde verde grueso. Es la única que recibirá lo que escribas, y su dirección aparece en el **cuadro de nombre**, la cajita a la izquierda de la barra de fórmulas. Si seleccionas varias celdas, ahí verás el rango completo (por ejemplo `A1:E12`).",
+      "tip": "El borde verde es tu brújula: antes de escribir algo, mira dónde está para no teclear en la celda equivocada."
+    },
+    {
+      "title": "La barra de fórmulas",
+      "text": "Todo lo que tecleas en la celda activa aparece al instante en la **barra de fórmulas**, la franja larga que está encima de la cuadrícula. Puedes escribir directamente en la celda o en la barra: es el mismo contenido, y la barra es cómoda para revisar textos largos.\n\n- **Enter** confirma lo escrito y baja a la celda de abajo.\n- **Escape** cancela: la celda se queda como estaba antes de empezar a escribir."
+    },
+    {
+      "title": "La cinta de opciones",
+      "text": "En la parte superior está la **cinta de opciones**, organizada en pestañas. En **Inicio** viven los formatos de uso diario (negrita, colores, alineación, formato de números); en **Datos** está el ordenamiento y las herramientas para listas; en **Fórmulas** encuentras las funciones y el botón **Insertar función**.\n\nLas pestañas no son fijas: según lo que hagas (una tabla, una gráfica, una macro) aparecen pestañas extra. Si no encuentras un botón, pregúntate primero en qué pestaña vive.",
+      "tip": "Pasar el puntero sobre un botón muestra su nombre y para qué sirve: es la forma más rápida de explorar la cinta sin miedo."
+    },
+    {
+      "title": "Muévete también con el teclado",
+      "text": "Las **flechas de dirección** avanzan celda por celda. Al confirmar con **Enter** bajas una fila, y con **Tab** pasas a la columna de la derecha. Esa combinación te deja llenar una columna entera sin tocar el ratón: escribe, Enter, escribe, Enter.",
+      "tip": "Otra forma de saltar rápido: teclea la dirección en el cuadro de nombre (por ejemplo `E1`) y pulsa Enter para ir directo a esa celda."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la ferretería «El Tornillo Feliz» te acaban de pasar el inventario y te piden dejar lista la columna Total: primero el encabezado y el primer dato. Aprovecha el ejercicio para explorar la interfaz.",
+    "instructions": [
+      "Haz clic en la celda E1 (o muévete hasta ella con las flechas): fíjate cómo su dirección aparece en el cuadro de nombre.",
+      "Escribe Total en E1 y confirma con Enter.",
+      "Haz clic en E2 y escribe 4320 desde la barra de fórmulas (es el valor del primer producto: 24 martillos de $180). Confirma con Enter.",
+      "Para terminar, selecciona el rango A1:E12: haz clic en A1 y, sin soltar, arrastra hasta E12."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 26, "B": 15, "C": 11, "D": 11, "E": 11 },
+        "columnFormats": { "D": "currency" },
+        "rows": [
+          [ { "v": "Producto", "bold": true }, { "v": "Categoría", "bold": true }, { "v": "Unidades", "bold": true }, { "v": "Precio", "bold": true } ],
+          [ "Martillo de uña", "Herramientas", 24, 180 ],
+          [ "Destornillador de estrella", "Herramientas", 40, 65 ],
+          [ "Cinta métrica de 5 m", "Medición", 15, 120 ],
+          [ "Taladro eléctrico", "Herramientas", 8, 1450 ],
+          [ "Llave inglesa mediana", "Herramientas", 12, 210 ],
+          [ "Nivel de burbuja", "Medición", 10, 95 ],
+          [ "Sierra circular", "Herramientas", 5, 2300 ],
+          [ "Pinza de electricista", "Herramientas", 30, 140 ],
+          [ "Lámpara LED de trabajo", "Iluminación", 18, 320 ],
+          [ "Casco de seguridad", "Protección", 45, 220 ],
+          [ "Guantes de trabajo", "Protección", 60, 85 ]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "E1 tiene el encabezado Total.",
+        "detail": { "cells": [ { "ref": "E1", "value": ["Total"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E2 muestra el número 4320.",
+        "detail": { "cells": [ { "ref": "E2", "value": [4320] } ] }
+      },
+      {
+        "type": "select",
+        "description": "Al terminar, el rango A1:E12 queda seleccionado.",
+        "detail": { "range": "A1:E12" }
+      }
+    ],
+    "hints": [
+      "La celda activa —la del borde verde— es la única que recibe lo que escribes; el cuadro de nombre te dice en todo momento dónde estás.",
+      "Primero el encabezado Total en E1; después el número en E2, escrito desde la barra de fórmulas en lugar de la celda.",
+      "En E2 escribe 4320. La selección final debe ser exactamente A1:E12: clic en A1 y arrastrar hasta E12."
+    ],
+    "solution": "Haz clic en E1, escribe Total y pulsa Enter. Haz clic en E2 y escribe 4320 en la barra de fórmulas. Para terminar, arrastra desde A1 hasta E12 para dejar seleccionada la tabla completa."
+  },
+  "solution": [
+    { "op": "write", "cell": "E1", "value": "Total" },
+    { "op": "write", "cell": "E2", "value": 4320 },
+    { "op": "select", "range": "A1:E12" }
+  ]
+}

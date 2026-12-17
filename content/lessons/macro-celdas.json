@@ -1,0 +1,100 @@
+{
+  "id": "macro-celdas",
+  "title": "Leer y escribir celdas desde VBA (Range y Cells)",
+  "summary": "Una macro sirve de verdad cuando puede tocar la hoja: escribe valores con Range(\"B2\").Value, léelos en variables y usa Cells(fila, columna) para recorrer filas con números.",
+  "level": "basico",
+  "category": "macros",
+  "duration": 12,
+  "order": 2,
+  "tags": ["macro", "vba", "range", "cells", "leer celda", "escribir celda", "value", "celdas en vba", "variable", "multiplicar celda"],
+  "concepts": ["macro", "vba-celdas"],
+  "prerequisites": ["macro-primera-macro"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Tu primera macro escribió un texto fijo en A1, pero una macro útil tiene que trabajar con **los datos que ya están en la hoja**: leer el precio de una celda, calcular y escribir el resultado en otra.\n\nEn VBA eso se hace con dos objetos: `Range` cuando conoces la dirección (B2, C5…) y `Cells` cuando la fila o la columna son números que cambian, como dentro de un bucle."
+    },
+    {
+      "title": "Escribir y leer con Range",
+      "text": "La propiedad `.Value` es la llave de entrada y salida de una celda. Lo que cambia es el lado del signo `=`:\n\n1. **Escribir**: la celda va a la izquierda — `Range(\"B2\").Value = 10`.\n2. **Leer**: la celda va a la derecha y el valor se guarda en una variable — `precio = Range(\"B2\").Value`.\n\nComo la lectura devuelve un valor normal de VBA, puedes operar con él y regresar el resultado a la misma u otra celda.",
+      "code": "Sub Precios()\n    Dim precio As Double\n    precio = Range(\"B2\").Value        ' lee la celda\n    precio = precio * 1.1             ' calcula con el valor\n    Range(\"B2\").Value = precio        ' escribe el resultado\nEnd Sub",
+      "language": "vba",
+      "tip": "Cuidado con el tipo al leer: si declaras la variable `As Long`, un precio con centavos se redondea al guardarse. Para dinero usa `Double`."
+    },
+    {
+      "title": "Cells(fila, columna): la versión para bucles",
+      "text": "`Range(\"B2\")` identifica la celda por su dirección, pero en una macro que recorre filas necesitas números. Para eso existe `Cells(fila, columna)`: `Cells(2, 3)` es la celda de la fila 2, columna 3, es decir **C2**.\n\nLa gracia es que la fila puede ser una variable: `Cells(i, 2)` apunta a la fila `i`, columna B. Cuando `i` cambie de 2 a 3, a 4…, la celda cambia sola. Con `Range` tendrías que armar el texto \"B\" & i a mano; con `Cells` es aritmética pura.\n\nTambién puedes escribir de una vez a todo un rango: `Range(\"B2:B7\").Value = 0` pone cero en las seis celdas."
+    },
+    {
+      "title": "Números y textos: el papel de las comillas",
+      "text": "Excel distingue lo que escribes en una celda igual que si lo teclearas a mano:\n\n- `Range(\"A1\").Value = 10` — guarda el **número** 10 (se alinea a la derecha y puedes sumarlo).\n- `Range(\"A1\").Value = \"10\"` — guarda el **texto** «10» (se alinea a la izquierda y SUMA lo ignora).\n\nLas comillas siempre delimitan texto. Si olvidas las comillas alrededor de un texto, VBA creerá que es una variable y dará error; si pones comillas de más alrededor de un número, tendrás texto que parece número.",
+      "tip": "Error común: confundir las comillas de la dirección con las del contenido. En `Range(\"B2\").Value = \"Actualizado\"` hay dos textos: la dirección de la celda (B2) y el valor que escribes (Actualizado)."
+    }
+  ],
+  "exercise": {
+    "scenario": "El proveedor de tu cafetería subió sus precios un 10 %. Vas a actualizar la lista con una macro: empiezas por el primer producto y preparas una columna en E para comparar precios.",
+    "instructions": [
+      "En Actualizar(), declara `Dim precio As Double`, lee en ella el precio de B2 con `Range(\"B2\").Value` y súbelo un 10 % (multiplica por 1.1).",
+      "Escribe el precio nuevo en B2 y el texto «Actualizado» en C2.",
+      "Copia el encabezado de A1 a E1 con `Range(\"E1\").Value = Range(\"A1\").Value`.",
+      "Pulsa Ejecutar y revisa B2, C2 y E1."
+    ],
+    "sheets": [
+      {
+        "name": "Insumos",
+        "widths": { "A": 26, "B": 10, "C": 12, "E": 12 },
+        "columnFormats": { "B": "currency" },
+        "rows": [
+          ["Producto", "Precio", "Estado"],
+          ["Leche entera 1 L", 25.5],
+          ["Café molido 500 g", 129.9],
+          ["Azúcar estándar 1 kg", 32],
+          ["Vasos 12 oz (paquete 50)", 89],
+          ["Servilletas (paquete 100)", 45],
+          ["Tapas para vaso (50)", 18.5]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Actualizar()\n\nEnd Sub", "entryPoint": "Actualizar" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2 muestra el precio de la leche con el aumento del 10 % (28.05).",
+        "detail": { "cells": [ { "ref": "B2", "value": 28.05, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C2 dice «Actualizado».",
+        "detail": { "cells": [ { "ref": "C2", "value": "Actualizado" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E1 tiene el encabezado «Producto» copiado desde A1.",
+        "detail": { "cells": [ { "ref": "E1", "value": "Producto" } ] }
+      },
+      {
+        "type": "code",
+        "description": "La macro usa Range para leer y escribir celdas y declara la variable con Dim.",
+        "detail": { "contains": ["Range", "Dim"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Con `.Value` se lee y se escribe: a la izquierda del `=` la celda recibe, a la derecha la celda entrega su valor.",
+      "Subir un 10 % es multiplicar por 1.1: `precio = precio * 1.1`.",
+      "Para copiar una celda a otra: `Range(\"E1\").Value = Range(\"A1\").Value`. El de la derecha se lee, el de la izquierda se escribe."
+    ],
+    "solution": "Declara Dim precio As Double, lee precio = Range(\"B2\").Value, súbelo con precio = precio * 1.1 y escríbelo en B2. Después Range(\"C2\").Value = \"Actualizado\" y Range(\"E1\").Value = Range(\"A1\").Value para copiar el encabezado."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Actualizar()\n    Dim precio As Double\n    precio = Range(\"B2\").Value\n    precio = precio * 1.1\n    Range(\"B2\").Value = precio\n    Range(\"C2\").Value = \"Actualizado\"\n    Range(\"E1\").Value = Range(\"A1\").Value\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Actualizar" }
+  ]
+}

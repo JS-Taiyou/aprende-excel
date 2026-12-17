@@ -1,0 +1,5 @@
+# Fin de línea normalizado en el repositorio (LF); el checkout usa el nativo de cada sistema.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

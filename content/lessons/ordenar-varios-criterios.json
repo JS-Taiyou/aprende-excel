@@ -1,0 +1,102 @@
+{
+  "id": "ordenar-varios-criterios",
+  "title": "Ordenar por varios criterios (niveles de ordenación)",
+  "summary": "Ordena una tabla primero por una columna y, cuando hay empates, por una segunda: por ejemplo, por categoría y luego por importe de mayor a menor.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 8,
+  "order": 4,
+  "tags": ["ordenar", "varios criterios", "múltiples columnas", "niveles de ordenación", "dos columnas", "agregar nivel", "desempatar", "sort", "multi-level sort"],
+  "concepts": ["ordenar", "ordenar-multicriterio", "ordenar-desc"],
+  "prerequisites": ["ordenar-basico"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Ordenar por una sola columna resuelve la mayoría de los casos, pero muchas veces hace falta **desempatar**. Imagina una lista de ventas: quieres ver cada categoría junta y, dentro de cada categoría, los productos que más vendieron arriba.\n\nCon un solo nivel no puedes: si ordenas por importe, las categorías se mezclan; si ordenas por categoría, los importes quedan en cualquier orden."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "Excel ordena por **niveles**: aplica el primero y, solo cuando dos filas empatan, mira el segundo.\n\n1. Haz clic en cualquier celda de la tabla.\n2. Ve a la pestaña **Datos** y pulsa **Ordenar**.\n3. Marca **Mis datos tienen encabezados**.\n4. En el primer nivel elige la columna **Categoría** y el orden **De A a Z**.\n5. Pulsa **Agregar nivel** y elige **Importe**, **De mayor a menor**.\n6. Pulsa **Aceptar**."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Excel no ordena dos veces. Compara las filas por el nivel 1; si empatan, por el nivel 2; si vuelven a empatar, por el nivel 3… Puedes añadir hasta 64 niveles y cambiar su orden con los botones ↑ ↓.",
+      "tip": "El orden de los niveles importa: primero Categoría y luego Importe no es lo mismo que primero Importe y luego Categoría. El nivel de arriba manda."
+    },
+    {
+      "title": "Error común: ordenar una sola columna",
+      "text": "Si seleccionas solo una columna antes de ordenar, Excel pregunta si quieres **expandir la selección**. Si eliges «Continuar con la selección actual», ordenarás esa columna aislada y sus valores dejarán de corresponder con el resto de la fila.",
+      "tip": "Basta con tener una sola celda seleccionada dentro de la tabla: Excel detecta el rango completo automáticamente."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tu jefa quiere un reporte de ventas agrupado por categoría y, dentro de cada categoría, con los productos que más vendieron arriba.",
+    "instructions": [
+      "Haz clic en una celda de la tabla (o selecciona A1:E21).",
+      "Ve a Datos → Ordenar y marca «Mis datos tienen encabezados».",
+      "Nivel 1: Categoría, de A a Z.",
+      "Pulsa «Agregar nivel». Nivel 2: Importe, de mayor a menor.",
+      "Pulsa Aceptar."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 26, "B": 14, "C": 12, "D": 12, "E": 14 },
+        "columnFormats": { "C": "currency", "E": "currency" },
+        "rows": [
+          ["Producto", "Categoría", "Precio", "Unidades", "Importe"],
+          ["Teclado mecánico", "Cómputo", 1250, 14, 17500],
+          ["Silla ergonómica", "Oficina", 3890, 6, 23340],
+          ["Mouse inalámbrico", "Cómputo", 349, 32, 11168],
+          ["Audífonos Bluetooth", "Audio", 899, 21, 18879],
+          ["Lámpara de escritorio", "Oficina", 560, 18, 10080],
+          ["Monitor 27 pulgadas", "Cómputo", 3299, 9, 29691],
+          ["Bocina portátil", "Audio", 749, 25, 18725],
+          ["Escritorio de roble", "Oficina", 5400, 4, 21600],
+          ["Webcam HD", "Cómputo", 620, 17, 10540],
+          ["Barra de sonido", "Audio", 1890, 8, 15120],
+          ["Hub USB-C", "Accesorios", 310, 40, 12400],
+          ["Audífonos gamer", "Audio", 1150, 15, 17250],
+          ["Cable HDMI 2 m", "Accesorios", 159, 60, 9540],
+          ["Soporte para laptop", "Accesorios", 480, 22, 10560],
+          ["Teclado numérico", "Accesorios", 240, 35, 8400],
+          ["Micrófono condensador", "Audio", 1490, 11, 16390],
+          ["Impresora láser", "Cómputo", 4150, 5, 20750],
+          ["Mochila antirrobo", "Accesorios", 780, 19, 14820],
+          ["Archivador metálico", "Oficina", 1290, 13, 16770],
+          ["Regulador de voltaje", "Cómputo", 980, 16, 15680]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "Las filas están ordenadas por Categoría (A→Z) y, dentro de cada categoría, por Importe (mayor a menor).",
+        "detail": {
+          "range": "A1:E21",
+          "headers": true,
+          "levels": [ { "column": "B", "direction": "asc" }, { "column": "E", "direction": "desc" } ]
+        }
+      },
+      {
+        "type": "action",
+        "description": "Usa el cuadro Ordenar con la tabla completa (no los botones rápidos de una sola columna).",
+        "detail": { "action": "sort", "rangeCovers": "A1:E21" }
+      }
+    ],
+    "hints": [
+      "Ve a la pestaña Datos y abre el botón Ordenar (no los botones rápidos de A a Z).",
+      "El cuadro de diálogo admite varios niveles: usa el botón «Agregar nivel».",
+      "Nivel 1: Categoría → De A a Z. Nivel 2: Importe → De mayor a menor."
+    ],
+    "solution": "Datos → Ordenar. Marca «Mis datos tienen encabezados». Nivel 1: Categoría, De A a Z. Pulsa «Agregar nivel»; nivel 2: Importe, De mayor a menor. Aceptar."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:E21",
+      "headers": true,
+      "levels": [ { "column": "B", "direction": "asc" }, { "column": "E", "direction": "desc" } ]
+    }
+  ]
+}

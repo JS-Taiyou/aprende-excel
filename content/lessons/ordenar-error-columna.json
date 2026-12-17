@@ -1,0 +1,112 @@
+{
+  "id": "ordenar-error-columna",
+  "title": "Se desalinearon mis datos: ordenar una sola columna",
+  "summary": "Ordenar una sola columna desalinea la tabla: los precios dejan de corresponder a sus productos. Aprende el hábito correcto (una celda o la tabla completa) y a reparar el accidente con Deshacer.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 8,
+  "order": 6,
+  "tags": ["ordenar", "desalinear", "expandir la selección", "continuar con la selección actual", "deshacer", "ctrl+z", "integridad", "sort", "columna sola"],
+  "concepts": ["ordenar", "ordenar-error-columna"],
+  "prerequisites": ["ordenar-varios-criterios"],
+  "steps": [
+    {
+      "title": "El problema: una columna que se va sola",
+      "text": "Seleccionas la columna de precios, pulsas ordenar… y en dos segundos la tabla está rota: los precios quedaron de mayor a menor, pero cada uno junto al producto equivocado. La tabla «se ve bien», así que el error pasa desapercibido hasta que alguien factura mal.\n\nExcel avisa antes de hacerlo: pregunta si quieres **expandir la selección** o **continuar con la selección actual**. El accidente ocurre cuando se elige continuar — o cuando se ordena con la columna seleccionada y se ignora el aviso de selección parcial.",
+      "tip": "Señales del accidente: un producto carísimo aparece con el precio más barato, los totales no cuadran, una búsqueda ya no encuentra nada. Revisa siempre una fila completa después de ordenar."
+    },
+    {
+      "title": "El buen hábito: una celda o toda la tabla",
+      "text": "Para ordenar bien no hace falta seleccionar nada grande:\n\n1. Haz clic en **una sola celda** dentro de la tabla (por ejemplo, C5): Excel detecta la región de datos completa alrededor de ella.\n2. Ve a **Datos** y pulsa **Ordenar** (o usa los botones rápidos **Ordenar de A a Z** / **Ordenar de Z a A**).\n3. Marca **Mis datos tienen encabezados** para que los títulos no participen en el orden.\n4. Elige columna y orden, y pulsa **Aceptar**.\n\nTambién vale seleccionar la tabla completa (aquí, `A1:E17`) antes de abrir el cuadro. Lo único que nunca debes hacer es seleccionar **una columna suelta**.",
+      "tip": "Si el cuadro de Ordenar muestra el aviso «Seleccionaste solo parte de la tabla», detente: pulsa **Seleccionar toda la tabla** antes de ordenar."
+    },
+    {
+      "title": "Si ya pasó: Deshacer, y rápido",
+      "text": "Si ordenaste una columna sola, pulsa **Ctrl+Z** de inmediato: la ordenación se deshace entera y cada fila vuelve a su lugar. Deshacer aguanta muchos pasos; lo que no perdona es **guardar y cerrar**: al reabrir el archivo ya no hay historia que deshacer.\n\nEn ese caso solo queda buscar una copia de seguridad o reconstruir las parejas a mano, celda por celda. Por eso este error se corrige en el momento, no mañana."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "El cuadro de Ordenar trabaja con **registros**, no con celdas: ordena por una columna pero mueve **filas enteras**. Por eso basta una celda seleccionada: Excel usa la región contigua de datos alrededor de ella como rango a ordenar.\n\nCuando la selección cubre solo parte de esa región aparece el aviso de selección parcial; es el equivalente de la pregunta «expandir la selección» de Excel, y la respuesta correcta siempre es la misma: abarcar toda la tabla."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la ferretería, la lista de precios quedó sin ningún orden y tu jefe quiere ver primero lo más caro. La semana pasada un compañero ordenó «solo la columna de precios» y el catálogo quedó inservible: hazlo bien esta vez.",
+    "instructions": [
+      "Haz clic en una celda de la tabla (por ejemplo C5) o selecciona A1:E17; no selecciones la columna Precio sola.",
+      "Ve a Datos → Ordenar, marca «Mis datos tienen encabezados» y ordena por Precio de mayor a menor.",
+      "Pulsa Aceptar y revisa una fila completa: cada precio debe seguir junto a su producto y su código."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 28, "B": 10, "C": 14, "D": 11, "E": 12 },
+        "columnFormats": { "D": "currency" },
+        "rows": [
+          ["Producto", "Código", "Categoría", "Precio", "Existencias"],
+          ["Martillo de uña", "H-104", "Herramientas", 189, 24],
+          ["Taladro percutor", "H-210", "Herramientas", 1450, 7],
+          ["Cinta métrica 5 m", "H-055", "Medición", 95, 40],
+          ["Pintura vinílica 4 L", "P-311", "Pinturas", 620, 15],
+          ["Clavo 2 pulgadas (kg)", "F-120", "Ferretería", 42, 100],
+          ["Llave inglesa 10 pulgadas", "H-178", "Herramientas", 310, 12],
+          ["Broca para concreto (juego)", "H-232", "Herramientas", 260, 18],
+          ["Rodillo para pintura", "P-090", "Pinturas", 78, 30],
+          ["Sierra circular", "H-315", "Herramientas", 2190, 4],
+          ["Soldadura (varilla)", "F-240", "Ferretería", 135, 55],
+          ["Nivel de burbuja 60 cm", "M-045", "Medición", 240, 10],
+          ["Guantes de trabajo (par)", "S-018", "Seguridad", 89, 60],
+          ["Casco de seguridad", "S-001", "Seguridad", 175, 35],
+          ["Lija al agua (paquete)", "P-150", "Pinturas", 55, 80],
+          ["Pegamento contacto 500 ml", "P-201", "Pinturas", 110, 22],
+          ["Pistola de silicona", "H-199", "Herramientas", 230, 14]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "La tabla A1:E17 queda ordenada por Precio de mayor a menor, con cada fila completa.",
+        "detail": {
+          "range": "A1:E17",
+          "headers": true,
+          "levels": [ { "column": "D", "direction": "desc" } ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "En la fila 2 queda el producto más caro (Sierra circular, código H-315) todavía emparejado con su precio 2190.",
+        "detail": {
+          "cells": [
+            { "ref": "A2", "value": "Sierra circular" },
+            { "ref": "B2", "value": "H-315" },
+            { "ref": "D2", "value": 2190 }
+          ]
+        }
+      },
+      {
+        "type": "action",
+        "description": "Alguna ordenación abarcó la tabla completa A1:E17 (con una sola celda seleccionada, Excel la detecta).",
+        "detail": { "action": "sort", "rangeCovers": "A1:E17" }
+      },
+      {
+        "type": "validator",
+        "description": "Ninguna ordenación cubrió menos que la tabla completa: nunca se ordenó una columna suelta.",
+        "detail": { "name": "ordenCompleta", "params": { "range": "A1:E17" } }
+      }
+    ],
+    "hints": [
+      "No hace falta seleccionar la columna: con un clic en cualquier celda de la tabla, Excel la detecta completa.",
+      "Datos → Ordenar: marca «Mis datos tienen encabezados», elige la columna Precio y «De mayor a menor».",
+      "Si falla la comprobación de los datos emparejados, pulsa Ctrl+Z, vuelve a empezar y ordena con la tabla completa."
+    ],
+    "solution": "Haz clic en una celda de la tabla y ve a Datos → Ordenar. Con «Mis datos tienen encabezados» marcado, ordena por Precio de mayor a menor: se mueven filas enteras y cada precio conserva su producto. Si alguna vez ordenas una columna suelta, Ctrl+Z de inmediato."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:E17",
+      "headers": true,
+      "levels": [ { "column": "D", "direction": "desc" } ]
+    }
+  ]
+}

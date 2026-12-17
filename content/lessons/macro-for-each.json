@@ -1,0 +1,113 @@
+{
+  "id": "macro-for-each",
+  "title": "For Each: recorrer las celdas de un rango",
+  "summary": "Recorre un rango sin contador con For Each c In Range(\"B2:B13\"): en cada vuelta, c es una celda. Ideal para limpiar una lista: LCase, Trim y Replace dejan los correos en minúsculas, sin espacios y con el dominio correcto.",
+  "level": "intermedio",
+  "category": "macros",
+  "duration": 12,
+  "order": 6,
+  "tags": ["macro", "vba", "for each", "foreach", "recorrer rango", "recorrer celdas", "bucle", "loop", "lcase", "ucase", "trim", "replace", "limpiar texto", "correos", "normalizar", "minusculas"],
+  "concepts": ["macro", "vba-for-each"],
+  "prerequisites": ["macro-for"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "La lista de clientes de tu tienda se armó copiando y pegando desde tres sistemas distintos, y el correo quedó como salió: hay direcciones EN MAYÚSCULAS, con espacios de más al inicio o al final, y varias con el dominio mal escrito, «.con» en lugar de «.com». A mano son 12 correcciones — y las que no veas se convertirán en correos devueltos.\n\nEn la lección de bucles recorriste filas con `For i = 2 To 13` y `Cells(i, 2)`. Hay otra forma de decir «visita cada celda de este rango» que ni siquiera necesita el número de fila: **For Each**. Y para limpiar el texto usarás tres funciones de VBA: `LCase`, `Trim` y `Replace`."
+    },
+    {
+      "title": "For Each c In Range(…)",
+      "text": "El bucle `For Each` entrega los elementos de una colección de uno en uno, sin contador:\n\n- `Dim c As Range` declara la variable de recorrido: en cada vuelta, `c` **es** una celda del rango.\n- `For Each c In Range(\"B2:B13\")` señala la colección: las celdas del rango, de arriba abajo.\n- Dentro, usas `c` directamente: `c.Value` lee su valor y `c.Value = …` lo escribe.\n- `Next c` pasa a la celda siguiente; cuando se acaban, el bucle termina.\n\nNo hay `i` que inicializar ni fila que calcular: el bucle no puede empezar en la fila equivocada ni quedarse corto, porque recorre exactamente las celdas del rango que escribiste.",
+      "code": "Dim c As Range\nFor Each c In Range(\"B2:B13\")\n    c.Value = UCase(c.Value)   ' pasa cada correo a mayúsculas\nNext c",
+      "language": "vba",
+      "tip": "¿Por dónde va el bucle? Pregúntale a la propia c: `Debug.Print c.Address` imprime su dirección ($B$2, $B$3…) en la ventana Inmediato, y con Paso a paso la ves cambiar en cada vuelta."
+    },
+    {
+      "title": "¿For con contador o For Each?",
+      "text": "Los dos bucles pueden recorrer lo mismo; el que conviene depende de qué necesitas:\n\n- **For Each** cuando vas a tocar cada elemento una vez y no te importa su posición: limpiar, colorear, revisar. Es más corto y no hay fila de la que puedas equivocarte.\n- **For i = … To …** cuando el número importa: armar direcciones con la fila (`\"A\" & i`), avanzar de 2 en 2 con `Step`, recorrer al revés o saltar filas según una condición.\n\nTambién se combinan: un `For i` por filas puede llevar dentro un `For Each` por las celdas de esa fila — por ejemplo, revisar cada columna de la fila i. Y For Each no se limita a celdas sueltas: recorre `Range(\"A2:D13\").Rows` fila por fila, o los elementos de una matriz."
+    },
+    {
+      "title": "LCase, Trim y Replace: limpiar el texto",
+      "text": "Las tres funciones toman un texto y devuelven otro limpio:\n\n- `LCase(\"ANA@X.COM\")` devuelve `ana@x.com` — y `UCase` pasa a mayúsculas.\n- `Trim(\"  hola  \")` devuelve `hola`: quita los espacios del inicio y del final, no los de en medio.\n- `Replace(texto, buscar, reemplazo)` cambia todas las apariciones: `Replace(\"ana@correo.con\", \".con\", \".com\")` corrige el dominio.\n\nEl patrón para transformar una celda es leer, limpiar y devolver: `correo = c.Value` guarda el texto en una variable String, las tres limpiezas trabajan sobre esa variable y al final `c.Value = correo` escribe el resultado en la celda. Con **Paso a paso** ves en el panel **Variables** cómo cambia `correo` línea por línea.",
+      "tip": "Error común: hacer el Replace antes del LCase. Replace distingue mayúsculas: en «MARTA@CORREO.CON» busca «.con» en minúsculas y no encuentra nada. Primero `LCase`, después `Replace`."
+    }
+  ],
+  "exercise": {
+    "scenario": "La lista de clientes de tu tienda en línea salió del sistema con el correo sucio: direcciones en mayúsculas, espacios de más y varias con el dominio mal escrito «.con». Con un For Each sobre la columna de correos, la macro Normalizar deja las 12 direcciones listas para enviar.",
+    "instructions": [
+      "En Normalizar(), declara `Dim c As Range` y `Dim correo As String`, y arranca `For Each c In Range(\"B2:B13\") … Next c`.",
+      "Dentro del bucle, lee el correo en la variable y límpialo: `LCase`, `Trim` y `Replace(correo, \".con\", \".com\")` (primero LCase: Replace distingue mayúsculas).",
+      "Escribe el correo limpio de vuelta con `c.Value = correo`.",
+      "Pulsa Ejecutar y revisa la columna B: todo en minúsculas, sin espacios de más y con «.com» al final. Los nombres de la columna A deben quedar intactos."
+    ],
+    "sheets": [
+      {
+        "name": "Clientes",
+        "widths": { "A": 18, "B": 34 },
+        "rows": [
+          ["Cliente", "Correo"],
+          ["Ana Torres", "Ana.Torres@Gmail.con"],
+          ["Luis Mendoza", "  luis.mendoza@hotmail.com  "],
+          ["Marta Ruiz", "MARTA@CORREO.CON"],
+          ["Jorge Salas", "jorge.salas@yahoo.com"],
+          ["Sofía Canul", "Sofia.Canul@Outlook.con"],
+          ["Pedro Díaz", " pedro.diaz@prodigy.con"],
+          ["Lucía Ramos", "LUCIA.RAMOS@GMAIL.COM"],
+          ["Diego Fuentes", "diego.fuentes@correo.con "],
+          ["Carmen Ortiz", "carmen.ortiz@hotmail.con"],
+          ["Raúl Vela", " Raul.Vela@Yahoo.CON "],
+          ["Elena Prado", "elena.prado@gmail.com"],
+          ["Hugo Castel", "Hugo@Correo.con"]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Normalizar()\n\nEnd Sub", "entryPoint": "Normalizar" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "A2:B13 conserva los nombres y los correos quedaron limpios: en minúsculas, sin espacios de más y con el dominio «.com».",
+        "detail": {
+          "cells": [ {
+            "ref": "A2:B13",
+            "value": [
+              "Ana Torres", "ana.torres@gmail.com",
+              "Luis Mendoza", "luis.mendoza@hotmail.com",
+              "Marta Ruiz", "marta@correo.com",
+              "Jorge Salas", "jorge.salas@yahoo.com",
+              "Sofía Canul", "sofia.canul@outlook.com",
+              "Pedro Díaz", "pedro.diaz@prodigy.com",
+              "Lucía Ramos", "lucia.ramos@gmail.com",
+              "Diego Fuentes", "diego.fuentes@correo.com",
+              "Carmen Ortiz", "carmen.ortiz@hotmail.com",
+              "Raúl Vela", "raul.vela@yahoo.com",
+              "Elena Prado", "elena.prado@gmail.com",
+              "Hugo Castel", "hugo@correo.com"
+            ]
+          } ]
+        }
+      },
+      {
+        "type": "code",
+        "description": "La macro recorre el rango con un bucle For Each … Next.",
+        "detail": { "contains": ["For Each", "Next"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "El patrón es leer, limpiar y devolver: `correo = c.Value` al inicio del bucle y `c.Value = correo` al final, antes del `Next c`.",
+      "Las tres limpiezas sobre la variable: `correo = LCase(Trim(correo))` de una vez, y después `correo = Replace(correo, \".con\", \".com\")`.",
+      "Antes del bucle van las declaraciones: `Dim c As Range` y `Dim correo As String`. El bucle abre con `For Each c In Range(\"B2:B13\")` y cierra con `Next c`."
+    ],
+    "solution": "Declara Dim c As Range y Dim correo As String. Con For Each c In Range(\"B2:B13\") … Next c recorre los correos; dentro, correo = LCase(Trim(c.Value)) los pasa a minúsculas y quita los espacios de las orillas, correo = Replace(correo, \".con\", \".com\") corrige el dominio, y c.Value = correo escribe el resultado en la celda."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Normalizar()\n    Dim c As Range\n    Dim correo As String\n    For Each c In Range(\"B2:B13\")\n        correo = c.Value\n        correo = LCase(Trim(correo))\n        correo = Replace(correo, \".con\", \".com\")\n        c.Value = correo\n    Next c\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Normalizar" }
+  ]
+}

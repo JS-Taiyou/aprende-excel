@@ -1,0 +1,108 @@
+{
+  "id": "macro-depurador",
+  "title": "Depurar paso a paso: encontrar el error de una macro",
+  "summary": "Cuando la macro corre sin mensaje pero la hoja queda mal, el depurador la devela: ejecuta paso a paso mirando el panel Variables y la ventana Inmediato (Debug.Print). También: cómo leer los errores clásicos de VBA y qué revisar cuando algo no cuadra.",
+  "level": "intermedio",
+  "category": "macros",
+  "duration": 12,
+  "order": 8,
+  "tags": ["macro", "vba", "depurar", "debug", "paso a paso", "debugger", "depurador", "panel variables", "ventana inmediato", "debug print", "error 13", "error 9", "subindice fuera del intervalo", "no coinciden los tipos", "variable no definida", "option explicit", "bug", "error de macro"],
+  "concepts": ["macro", "vba-depurador"],
+  "prerequisites": ["macro-for"],
+  "steps": [
+    {
+      "title": "El problema: corrió sin error… y quedó mal",
+      "text": "Tu ayudante dejó lista la macro del pedido: llena el total de cada producto y el gran total. La ejecutó, no saltó ningún mensaje… pero la hoja quedó mal: falta el total de un producto y el gran total no cuadra con la columna. El error más difícil no es el que avisa — es el que se queda callado.\n\nPara estos casos sirve el **depurador**: ejecutar la macro paso a paso y observar, línea por línea, qué hace y qué deja de hacer. Antes de abrirlo, conviene una habilidad previa: saber leer los mensajes para cuando sí hay error."
+    },
+    {
+      "title": "Cuando sí hay error: leer el mensaje",
+      "text": "Cuando una macro se detiene con error, el mensaje trae pistas: el número, la descripción y la línea donde pasó. Los que verás más seguido:\n\n- **«Error '13': No coinciden los tipos»** — le diste a una variable un valor de otro tipo: texto a un Long, o un texto que no es número en una cuenta.\n- **«Error '9': Subíndice fuera del intervalo»** — pediste una posición que no existe: la posición 5 de una matriz de 3, o una hoja con un nombre que no está en el libro.\n- **«Variable no definida»** (error de compilación) — con `Option Explicit` en la primera línea del módulo, VBA avisa si usas una variable que no declaraste con Dim: casi siempre es un nombre mal escrito.\n- **«Error '91': Variable de objeto o bloque With no establecido»** — usaste una variable de objeto (un Range, una hoja) que nunca recibió su `Set`.\n\nEl número de línea te dice dónde mirar y la descripción, qué buscar. Pero cuando no hay mensaje — como hoy — el paso a paso es el camino."
+    },
+    {
+      "title": "Paso a paso: ver la ejecución con tus ojos",
+      "text": "El plan de cacería:\n\n1. **Paso a paso**: cada clic ejecuta una línea y la hoja se actualiza al instante. La línea actual queda **resaltada**, así sabes exactamente dónde va la ejecución.\n2. **Panel Variables**: muestra el valor de cada variable en ese momento. En un bucle, ver cómo cambia `i` vuelta por vuelta es la forma más rápida de notar que el bucle termina antes de tiempo.\n3. **Ventana Inmediato**: `Debug.Print` escribe ahí lo que quieras vigilar — `Debug.Print \"i = \" & i` dentro del bucle deja una lista de valores que puedes leer de corrido.\n\nSi te pasaste de largo o quieres empezar de nuevo, **Detener** cancela y **Reiniciar** deja todo listo para otra pasada. Y ojo: lo que la macro ya escribió en la hoja no se borra solo — si los restos de una pasada anterior pueden confundirte, limpia antes de repetir.",
+      "tip": "Los errores de compilación (un If sin End If, una palabra mal escrita) no llegan a correr: el editor los señala antes de empezar. Si Ejecutar no arranca, lee ese mensaje antes de revisar la lógica."
+    },
+    {
+      "title": "Los sospechosos de siempre",
+      "text": "Casi todos los errores silenciosos de una macro sencilla están en esta lista — revísala en orden:\n\n- **El rango del bucle queda corto o largo**: `2 To 12` cuando los datos llegan a la fila 13. El clásico: la tabla creció y la macro no.\n- **La columna equivocada**: `Cells(i, 3)` cuando el dato está en la columna 2. Ayuda pensar en letras: B es la 2, C es la 3, D es la 4.\n- **Olvidar `.Value`**: `Cells(i, 2)` sin `.Value` no entrega el número de la celda sino la celda entera — y el resultado no es el que esperabas.\n- **Comparar texto con número**: si la celda guarda «12» como texto y la condición compara con 12, puede no cumplirse nunca. Pista visual de la hoja: los textos se alinean a la izquierda y los números, a la derecha.\n\nLa disciplina que los encuentra a todos es la misma: reducir la velocidad. Paso a paso, mirar el panel **Variables**, y comparar lo que la línea promete con lo que la hoja muestra.",
+      "tip": "Error común: corregir a base de prueba y error de corrido. Cambia una sola cosa, ejecuta y compara: si cambias tres y mejora, nunca sabrás cuál era la culpable — y la próxima macro será igual de misteriosa."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tu ayudante dejó escrita la macro Totales para el pedido de la abarrotería: debe llenar D2:D13 con precio × cantidad y dejar el gran total en D14. La ejecutó sin ningún mensaje de error, pero la hoja quedó mal. Tu trabajo hoy es de detective: encontrar la línea culpable con el depurador y corregirla.",
+    "instructions": [
+      "Ejecuta Totales() tal como está y observa la hoja: ¿qué fila de la columna D quedó sin total y qué número dio D14?",
+      "Ejecútala Paso a paso mirando el panel Variables: sigue el valor de i y fíjate en qué vuelta termina el bucle.",
+      "Corrige la línea culpable para que el bucle llegue hasta la fila 13 (o calcula la última fila con `Cells(Rows.Count, 1).End(xlUp).Row`).",
+      "Vuelve a ejecutar: D2:D13 muestra los 12 totales y D14 el gran total (2604)."
+    ],
+    "sheets": [
+      {
+        "name": "Pedido",
+        "widths": { "A": 26, "B": 10, "C": 10, "D": 12 },
+        "columnFormats": { "B": "currency", "C": "integer", "D": "currency" },
+        "rows": [
+          ["Producto", "Precio", "Cantidad", "Total"],
+          ["Arroz 1 kg", 34, 6],
+          ["Frijol negro 1 kg", 42, 5],
+          ["Aceite 1 L", 58, 4],
+          ["Azúcar 1 kg", 29, 8],
+          ["Sal 1 kg", 15, 10],
+          ["Atún en agua (lata)", 26, 12],
+          ["Leche en polvo 400 g", 68, 3],
+          ["Pasta espagueti 500 g", 21, 9],
+          ["Sardina en tomate (lata)", 24, 7],
+          ["Harina de maíz 1 kg", 33, 5],
+          ["Café soluble 100 g", 87, 4],
+          ["Galletas saladas (paquete)", 19, 10]
+        ]
+      }
+    ],
+    "vba": {
+      "initialCode": "Sub Totales()\n    ' Debe llenar D2:D13 con precio x cantidad\n    ' y dejar el gran total del pedido en D14\n    Dim i As Long\n    Dim total As Double\n    total = 0\n    For i = 2 To 12\n        Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value\n        total = total + Cells(i, 4).Value\n    Next i\n    Cells(14, 4).Value = total\nEnd Sub",
+      "entryPoint": "Totales"
+    },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 tiene el total de cada producto (precio × cantidad).",
+        "detail": {
+          "cells": [ {
+            "ref": "D2:D13",
+            "value": [204, 210, 232, 232, 150, 312, 204, 189, 168, 165, 348, 190],
+            "tolerance": 0.01
+          } ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "D14 tiene el gran total de todos los importes (2604).",
+        "detail": { "cells": [ { "ref": "D14", "value": 2604, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "code",
+        "description": "La macro llena las filas con un bucle For…Next.",
+        "detail": { "contains": ["For", "Next"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Paso a paso y panel Variables: observa hasta qué valor llega i antes de que el bucle termine, y qué fila queda pendiente.",
+      "El bucle se queda corto: la tabla ocupa hasta la fila 13 y el For se detiene en la 12 — por eso falta un total y el gran total sale por debajo.",
+      "Cambia `For i = 2 To 12` por `For i = 2 To 13` (o usa `ultima = Cells(Rows.Count, 1).End(xlUp).Row` con `For i = 2 To ultima`) y vuelve a ejecutar."
+    ],
+    "solution": "El bucle se quedaba corto: For i = 2 To 12 recorre hasta la fila 12 y la tabla termina en la 13. Corrígelo a For i = 2 To 13 (o calcula la última fila con End(xlUp)) y vuelve a ejecutar: aparecen los 12 totales en D2:D13 y el gran total 2604 en D14. El paso a paso lo mostraba: i llegaba a 12 y salía del bucle sin visitar la última fila."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Totales()\n    ' Debe llenar D2:D13 con precio x cantidad\n    ' y dejar el gran total del pedido en D14\n    Dim i As Long\n    Dim total As Double\n    total = 0\n    For i = 2 To 13\n        Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value\n        total = total + Cells(i, 4).Value\n    Next i\n    Cells(14, 4).Value = total\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Totales" }
+  ]
+}

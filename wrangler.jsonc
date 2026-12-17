@@ -1,0 +1,26 @@
+// Configuración de Cloudflare Workers. En desarrollo no se usa: el API corre en Node
+// (npm run dev:api) contra el Postgres local. `vite build` empaqueta la web estática y
+// este Worker juntos; `npm run deploy` los publica.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aprende-excel",
+  "main": "api/entries/workers.ts",
+  "compatibility_date": "2026-11-01",
+  // postgres-js (driver de Drizzle) necesita la compatibilidad con Node.
+  "compatibility_flags": ["nodejs_compat"],
+  // La web es una SPA: las rutas que no existan van a index.html.
+  "assets": {
+    "not_found_handling": "single-page-application"
+  },
+  // Embeddings con el modelo @cf/baai/bge-m3 (multilingüe).
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // PRODUCCIÓN: cuando exista la base de datos en Neon, crea el Hyperdrive y añádelo:
+  //   npx wrangler hyperdrive create aprende-excel-db --connection-string="<url de Neon>"
+  //   "hyperdrive": [{ "name": "HYPERDRIVE", "id": "<id que devuelva el comando>" }]
+  // Secretos (npx wrangler secret put ADMIN_SECRET): solo hacen falta para /api/admin/reindex.
+}

@@ -1,0 +1,82 @@
+{
+  "id": "fundamentos-series",
+  "title": "Series y autocompletar: el controlador de relleno",
+  "summary": "Rellena listas al instante con el controlador de relleno: arrastra los meses o los días para continuar la serie y escribe dos números para definir el paso de una serie de números.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 8,
+  "order": 4,
+  "tags": ["autocompletar", "relleno", "controlador de relleno", "series", "fill handle", "meses", "series de números", "arrastrar"],
+  "concepts": ["series-autocompletar"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Listas que se repiten hay por todas partes: los meses del año, los días de la semana, los folios 1, 2, 3… Escribirlas a mano es lento y, para el undécimo dato, ya se te coló un error. Excel puede **continuar** esas listas por ti con un solo gesto."
+    },
+    {
+      "title": "El controlador de relleno",
+      "text": "Selecciona la celda donde empieza la lista y mira su **esquina inferior derecha**: ahí vive el **controlador de relleno**, un cuadrito pequeño. Pon el puntero encima (se convierte en una cruz fina) y **arrastra** hacia abajo o hacia la derecha: Excel llenará las celdas del camino.\n\nLo que hace depende del contenido:\n\n- `enero` → febrero, marzo… los 12 meses en orden.\n- `lunes` → martes, miércoles… los días de la semana.\n- una fecha → el día siguiente, y el siguiente…\n- un texto cualquiera → se copia tal cual en cada celda.",
+      "tip": "Si te pasas de largo arrastrando, no pasa nada: borra las celdas de más o deshaz con Ctrl+Z."
+    },
+    {
+      "title": "Con números, dos celdas definen la serie",
+      "text": "Con un solo número el controlador **copia**: arrastra `1` y tendrás puros 1. Para que Excel **cuente**, muéstrale el paso con dos celdas: escribe `1` en la primera y `2` en la segunda, **selecciona las dos** y arrastra el controlador desde la esquina del rango: verás 3, 4, 5…\n\nEl paso puede ser el que necesites: `5` y `10` produce 15, 20, 25…",
+      "tip": "Error común: arrastrar con una sola celda numérica y esperar la serie. Sin un segundo número, Excel no sabe de cuánto en cuánto avanzar y copia el mismo valor."
+    },
+    {
+      "title": "Y con las fórmulas, también",
+      "text": "El mismo gesto sirve para copiar **fórmulas**: al arrastrar una celda con fórmula, Excel la copia en cada celda ajustando sus referencias, así una fórmula escrita una sola vez sirve para toda la columna. Lo veremos a fondo en la sección de fórmulas; por ahora, quédate con la idea: el controlador de relleno es el atajo universal para rellenar."
+    }
+  ],
+  "exercise": {
+    "scenario": "Vas a armar el programa anual de capacitación de tu equipo. La plantilla ya tiene el título y los encabezados; ahora crearás las listas que se usan todo el año: los meses, la numeración de sesiones y la sede.",
+    "instructions": [
+      "Escribe enero en A3, toma el controlador de relleno de esa celda y arrastra hasta A14 para completar los 12 meses.",
+      "Escribe 1 en B3 y 2 en B4; selecciona B3:B4 y arrastra el controlador hasta B12 para que la serie llegue a 10.",
+      "Escribe Campus Centro en C3 y arrastra el controlador hasta C7: al ser un texto suelto, se copia igual en las cinco celdas."
+    ],
+    "sheets": [
+      {
+        "name": "Programa",
+        "widths": { "A": 14, "B": 10, "C": 16 },
+        "rows": [
+          [ { "v": "Programa anual de capacitación", "bold": true }, null, null ],
+          [ { "v": "Mes", "bold": true }, { "v": "Sesión", "bold": true }, { "v": "Sede", "bold": true } ]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "A3:A14 tiene los 12 meses, de enero a diciembre.",
+        "detail": { "cells": [ { "ref": "A3:A14", "value": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "B3:B12 tiene la serie del 1 al 10.",
+        "detail": { "cells": [ { "ref": "B3:B12", "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C3:C7 tiene el texto Campus Centro copiado en las cinco celdas.",
+        "detail": { "cells": [ { "ref": "C3:C7", "value": ["Campus Centro", "Campus Centro", "Campus Centro", "Campus Centro", "Campus Centro"] } ] }
+      }
+    ],
+    "hints": [
+      "El controlador de relleno es el cuadrito de la esquina inferior derecha de la selección; el cursor se convierte en una cruz fina cuando lo apuntas.",
+      "Para que los números avancen necesitas dos celdas seleccionadas juntas (1 y 2) antes de arrastrar; con una sola se copiaría siempre el mismo número.",
+      "Arrastra los meses hasta A14, los números hasta B12 y la sede hasta C7. La serie de la columna B debe terminar en 10."
+    ],
+    "solution": "Escribe enero en A3 y arrastra el controlador hasta A14. Escribe 1 en B3 y 2 en B4, selecciona las dos celdas y arrastra hasta B12. Escribe Campus Centro en C3 y arrastra hasta C7."
+  },
+  "solution": [
+    { "op": "write", "cell": "A3", "value": "enero" },
+    { "op": "fill", "from": "A3", "to": "A3:A14" },
+    { "op": "write", "cell": "B3", "value": 1 },
+    { "op": "write", "cell": "B4", "value": 2 },
+    { "op": "fill", "from": "B3:B4", "to": "B3:B12" },
+    { "op": "write", "cell": "C3", "value": "Campus Centro" },
+    { "op": "fill", "from": "C3", "to": "C3:C7" }
+  ]
+}

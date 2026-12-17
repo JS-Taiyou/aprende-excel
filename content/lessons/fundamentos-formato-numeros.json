@@ -1,0 +1,110 @@
+{
+  "id": "fundamentos-formato-numeros",
+  "title": "Formato de número: moneda, porcentaje, decimales y fechas",
+  "summary": "Muestra los números como dinero, porcentaje, decimales o fechas sin cambiar su valor: la barra de fórmulas conserva el número original y los números de serie se convierten en fechas.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 8,
+  "order": 6,
+  "tags": ["formato de números", "formato número", "moneda", "currency", "porcentaje", "percent", "decimales", "número", "fecha", "date", "número de serie", "serial", "pesos", "dinero", "número format"],
+  "concepts": ["formato-numeros"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "La lista salió del sistema sin vestir: precios como `42.5`, descuentos como `0.1` y fechas que llegaron como números como `45719`. Se puede leer, pero cuesta trabajo y se presta a confusiones.\n\nLo importante antes de tocar nada: **cambiar el formato no cambia el valor**. La celda sigue guardando 42.5; solo cambia lo que se pinta en la cuadrícula. La prueba está en la **barra de fórmulas**: selecciona la celda y ahí verás el valor real, siempre."
+    },
+    {
+      "title": "Cómo se hace",
+      "code": "42.5 → $42.50        0.16 → 16%        45719 → 03/03/2025",
+      "language": "text",
+      "text": "Selecciona el rango (por ejemplo toda la columna de datos, B2:B13) y usa la lista desplegable del grupo **Número** de la cinta:\n\n- **Moneda**: dinero, con su símbolo y dos decimales.\n- **Porcentaje**: multiplica por 100 y agrega el símbolo: `0.16` se ve como `16%`.\n- **Número**: enteros, sin decimales que estorben.\n- **Decimal**: dos decimales fijos, ideal para medidas como kilogramos.\n- **Fecha**: convierte números de serie en fechas."
+    },
+    {
+      "title": "Las fechas son números",
+      "text": "Excel guarda cada fecha como un **número de serie**: los días contados desde el 30 de diciembre de 1899. Por eso `45719` se convierte en `03/03/2025` al darle formato Fecha — y por eso puedes restar dos fechas y obtener días, o ordenarlas de la más vieja a la más nueva.\n\nCuando un sistema viejo entrega fechas como números, no están rotas: solo les falta el disfraz. Aplica el formato y verás las fechas; por dentro seguirán siendo números."
+    },
+    {
+      "title": "Error común: escribir el símbolo a mano",
+      "text": "Si escribes `$42.5` o `16%` en la celda, Excel entiende **texto**: la celda se alinea a la izquierda, no se puede sumar bien y al ordenar se comporta de forma rara. El número se volvió etiqueta.\n\nDeja el número limpio y deja que el formato ponga el símbolo: selecciona y elige **Moneda** o **Porcentaje**. El valor queda numérico y la apariencia, profesional.",
+      "tip": "¿Y puedo seguir operando con un número al que le puse Moneda o Porcentaje? Sí: el formato es solo apariencia; en la barra de fórmulas el valor sigue siendo el número original."
+    }
+  ],
+  "exercise": {
+    "scenario": "Te pasaron la lista de precios de la distribuidora tal como salió del sistema: números crudos, sin pesos ni porcentajes, y las fechas como números de serie. Dala de alta presentable sin alterar ni un valor.",
+    "instructions": [
+      "Selecciona B2:B13 y dale formato Moneda.",
+      "Selecciona C2:C13 y dale formato Porcentaje.",
+      "La columna D trae las fechas como números de serie: selecciónala (D2:D13) y dale formato Fecha.",
+      "Selecciona E2:E13 y dale formato Decimal para ver los pesos con dos decimales.",
+      "Revisa la barra de fórmulas: los valores siguen siendo los números originales, sin $ ni % escritos a mano."
+    ],
+    "sheets": [
+      {
+        "name": "Lista",
+        "widths": { "A": 26, "B": 14, "C": 12, "D": 14, "E": 11 },
+        "rows": [
+          ["Producto", "Precio unitario", "Descuento", "Última compra", "Peso (kg)"],
+          ["Cuaderno profesional 100 h", 42.5, 0.1, 45719, 0.35],
+          ["Lapicero azul (caja de 12)", 78, 0.05, 45691, 1.2],
+          ["Lápiz HB (caja de 24)", 96, 0.08, 45733, 0.9],
+          ["Goma blanca", 4.5, 0, 45663, 0.1],
+          ["Marcador rojo", 12, 0.12, 45747, 0.25],
+          ["Regla de 30 cm", 14, 0, 45677, 0.15],
+          ["Tijeras premium", 38, 0.15, 45761, 0.4],
+          ["Pegamento en barra", 15.5, 0.1, 45705, 0.3],
+          ["Sacapuntas metálico", 3.5, 0.05, 45775, 0.2],
+          ["Colores 24 piezas", 65, 0.2, 45789, 1.8],
+          ["Block de notas", 28, 0.1, 45803, 0.6],
+          ["Folder carta (paquete de 10)", 32, 0.08, 45817, 1.1]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "format",
+        "description": "B2:B13 tiene formato Moneda.",
+        "detail": { "range": "B2:B13", "format": "currency" }
+      },
+      {
+        "type": "format",
+        "description": "C2:C13 tiene formato Porcentaje.",
+        "detail": { "range": "C2:C13", "format": "percent" }
+      },
+      {
+        "type": "format",
+        "description": "D2:D13 tiene formato Fecha: los números de serie se ven como fechas.",
+        "detail": { "range": "D2:D13", "format": "date" }
+      },
+      {
+        "type": "format",
+        "description": "E2:E13 tiene formato Decimal.",
+        "detail": { "range": "E2:E13", "format": "decimal" }
+      },
+      {
+        "type": "cells",
+        "description": "Los valores no cambiaron: la barra de fórmulas sigue mostrando los números originales.",
+        "detail": {
+          "cells": [
+            { "ref": "B2:B13", "value": [42.5, 78, 96, 4.5, 12, 14, 38, 15.5, 3.5, 65, 28, 32] },
+            { "ref": "C2:C13", "value": [0.1, 0.05, 0.08, 0, 0.12, 0, 0.15, 0.1, 0.05, 0.2, 0.1, 0.08] },
+            { "ref": "D2:D13", "value": [45719, 45691, 45733, 45663, 45747, 45677, 45761, 45705, 45775, 45789, 45803, 45817] },
+            { "ref": "E2:E13", "value": [0.35, 1.2, 0.9, 0.1, 0.25, 0.15, 0.4, 0.3, 0.2, 1.8, 0.6, 1.1] }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "El grupo Número de la cinta tiene la lista desplegable de formatos; primero selecciona el rango y después elige el formato.",
+      "El reparto: Moneda para B, Porcentaje para C, Fecha para D y Decimal para E. Todo dentro de las filas 2 a 13.",
+      "Si un dato se ve raro (por ejemplo, «$42.5» tecleado a mano), deshaz con Ctrl+Z y aplica el formato de la lista: el símbolo lo pone el formato, no tú."
+    ],
+    "solution": "Aplica el formato Moneda a B2:B13, Porcentaje a C2:C13, Fecha a D2:D13 y Decimal a E2:E13. Los valores no cambian: solo su apariencia."
+  },
+  "solution": [
+    { "op": "format", "range": "B2:B13", "format": "currency" },
+    { "op": "format", "range": "C2:C13", "format": "percent" },
+    { "op": "format", "range": "D2:D13", "format": "date" },
+    { "op": "format", "range": "E2:E13", "format": "decimal" }
+  ]
+}

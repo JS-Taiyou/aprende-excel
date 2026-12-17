@@ -1,0 +1,117 @@
+{
+  "id": "macro-worksheetfunction",
+  "title": "Usar funciones de hoja y ordenar desde VBA",
+  "summary": "Calcula totales y promedios desde la macro con WorksheetFunction (las funciones de hoja, siempre en inglés: Sum, Average) y ordena la tabla con una línea: Range(...).Sort con Key1, xlDescending y Header:=xlYes.",
+  "level": "intermedio",
+  "category": "macros",
+  "duration": 13,
+  "order": 7,
+  "tags": ["macro", "vba", "worksheetfunction", "sum", "average", "suma", "promedio", "total", "ordenar", "sort", "xldescending", "xlascending", "headeryes", "funciones de hoja", "ordenar con vba", "numberformat"],
+  "concepts": ["macro", "vba-worksheetfunction", "vba-ordenar"],
+  "prerequisites": ["macro-celdas"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Al cerrar el día quieres tres cosas de la tabla de ventas: el total facturado, el promedio por venta y la lista ordenada del artículo más caro al más barato. En la hoja lo resuelves con `SUMA`, `PROMEDIO` y el cuadro Ordenar. Desde una macro, las mismas operaciones existen — con un detalle: las funciones de hoja se llaman **en inglés** dentro de VBA, y ordenar se hace con el método `.Sort` del rango.\n\nLa buena noticia: no hace falta programar la suma con un bucle. Excel ya sabe sumar un rango; tu macro solo tiene que pedirle el resultado."
+    },
+    {
+      "title": "WorksheetFunction: tus funciones de siempre, en inglés",
+      "text": "Casi cualquier función que usas en la hoja está disponible en la macro a través de `WorksheetFunction`: `WorksheetFunction.Sum(Range(\"C2:C13\"))` devuelve el mismo número que SUMA en la hoja, y `Application.WorksheetFunction.Average(…)` es la forma larga equivalente — con o sin `Application.` funciona.\n\nDos reglas para no troppezar:\n\n1. **Los nombres van en inglés siempre**: es el único lugar donde el interruptor de idioma no traduce — `Sum`, `Average`, `CountIf`, `VLookup`… nunca SUMA ni PROMEDIO.\n2. **El argumento es un Range**: entre paréntesis va la celda o el rango que procesa, igual que le pasarías una referencia a la función en la hoja.\n\nEl resultado se guarda como cualquier número: lo escribes con `.Value` y le das presentación con `.NumberFormat` para que se lea como moneda.",
+      "code": "Dim total As Double\ntotal = WorksheetFunction.Sum(Range(\"C2:C13\"))\nRange(\"C15\").Value = total\nRange(\"C15\").NumberFormat = \"$#,##0.00\"   ' se verá como $54,688.00",
+      "language": "vba",
+      "tip": "Sumar con un bucle funciona, pero son cinco líneas donde cabe una — y la línea que ya viene probada por Microsoft. Si existe una función de hoja para el cálculo, úsala antes de programarlo."
+    },
+    {
+      "title": ".Sort: el cuadro Ordenar, en una línea",
+      "text": "Ordenar desde VBA es el mismo cuadro de **Datos → Ordenar** que ya conoces, escrito como método del rango:\n\n`Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes`\n\n- Antes del `.Sort` va el **rango completo de la tabla**, de A1 a C13. Si ordenas solo una columna, los productos se desalinean de sus importes: el error clásico.\n- `Key1` es la columna por la que se ordena; basta una celda de ella (aquí C1, el encabezado del importe).\n- `Order1` es el sentido: `xlAscending` (menor a mayor, A→Z) o `xlDescending` (mayor a menor, Z→A).\n- `Header:=xlYes` avisa que la primera fila es encabezado y no participa; con `xlNo` se ordenaría también.",
+      "tip": "Las constantes `xlYes`, `xlAscending` y `xlDescending` son números con nombre (xlYes vale 1): VBA las entiende tal cual, sin que las declares."
+    },
+    {
+      "title": "La receta completa",
+      "text": "Conviene dejar el orden de las operaciones claro: primero los cálculos, después el orden. Total y promedio van en las filas de abajo, fuera del rango que se ordena, así el `.Sort` no los molesta. Ejecuta la macro **Paso a paso** y verás cómo la tabla se reordena entera de golpe en la línea del `.Sort`, mientras C15 y C16 se quedan quietas debajo.\n\nSi mañana la tabla crece, no edites las direcciones a mano: calcula la última fila como en la lección de bucles y arma los rangos con ella — `Range(\"C2:C\" & ultima)` y `Range(\"A1:C\" & ultima).Sort …`.",
+      "code": "Sub Resumen()\n    Dim total As Double\n    Dim promedio As Double\n    total = WorksheetFunction.Sum(Range(\"C2:C13\"))\n    promedio = WorksheetFunction.Average(Range(\"C2:C13\"))\n    Range(\"C15\").Value = total\n    Range(\"C16\").Value = promedio\n    Range(\"C15\").NumberFormat = \"$#,##0.00\"\n    Range(\"C16\").NumberFormat = \"$#,##0.00\"\n    Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes\nEnd Sub",
+      "language": "vba",
+      "tip": "Error común: ordenar `Range(\"C1:C13\")` porque «solo importa el importe». La columna C quedaría ordenada y los productos, desalineados: siempre ordena toda la tabla."
+    }
+  ],
+  "exercise": {
+    "scenario": "La tienda vendió 12 artículos hoy y quieres el corte en una macro: el total facturado y el promedio por venta en las filas de abajo, y la tabla ordenada del importe mayor al menor para ver de un vistazo qué fue lo estelar.",
+    "instructions": [
+      "En Resumen(), calcula el total con `WorksheetFunction.Sum(Range(\"C2:C13\"))` y escríbelo en C15; dale formato de moneda con `.NumberFormat = \"$#,##0.00\"`.",
+      "Calcula el promedio con `WorksheetFunction.Average(Range(\"C2:C13\"))` y escríbelo en C16 (también con su formato de moneda).",
+      "Ordena toda la tabla por importe, de mayor a menor: `Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes`.",
+      "Pulsa Ejecutar y revisa: C15 muestra $54,688.00, C16 el promedio, y la tabla quedó ordenada con la laptop (12499) arriba."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 28, "B": 16, "C": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Producto", "Categoría", "Importe"],
+          ["Televisor 43 pulgadas", "Audio y video", 6499],
+          ["Laptop 14 pulgadas", "Cómputo", 12499],
+          ["Teléfono celular 128 GB", "Comunicación", 8999],
+          ["Cafetera programable", "Cocina", 1899],
+          ["Aspiradora robot", "Hogar", 4599],
+          ["Tableta 10 pulgadas", "Cómputo", 5499],
+          ["Barra de sonido", "Audio y video", 3299],
+          ["Microondas 1.1 pies cúbicos", "Cocina", 2499],
+          ["Impresora multifuncional", "Cómputo", 3199],
+          ["Ventilador de torre", "Hogar", 1599],
+          ["Cámara de seguridad", "Comunicación", 1299],
+          ["Freidora de aire 4 L", "Cocina", 2799],
+          [null, null, null],
+          [ { "v": "Total", "bold": true }, null, null ],
+          [ { "v": "Promedio", "bold": true }, null, null ]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Resumen()\n\nEnd Sub", "entryPoint": "Resumen" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "C15 tiene el total facturado del día (54688).",
+        "detail": { "cells": [ { "ref": "C15", "value": 54688, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C16 tiene el promedio por venta (4557.33).",
+        "detail": { "cells": [ { "ref": "C16", "value": 4557.33, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "sorted",
+        "description": "La tabla A1:C13 quedó ordenada por Importe (columna C), de mayor a menor, y cada producto sigue junto a su importe.",
+        "detail": {
+          "range": "A1:C13",
+          "headers": true,
+          "levels": [ { "column": "C", "direction": "desc" } ],
+          "integrity": true
+        }
+      },
+      {
+        "type": "code",
+        "description": "La macro calcula con WorksheetFunction y ordena con .Sort.",
+        "detail": { "contains": ["WorksheetFunction", "Sort"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Las funciones van en inglés: `WorksheetFunction.Sum(...)` y `WorksheetFunction.Average(...)`; el rango a procesar va entre paréntesis.",
+      "Escribe el resultado en la celda y formatéalo: `Range(\"C15\").Value = total` y `Range(\"C15\").NumberFormat = \"$#,##0.00\"`.",
+      "La ordenación completa: `Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes` — todo el rango de la tabla, no solo la columna C."
+    ],
+    "solution": "Calcula total = WorksheetFunction.Sum(Range(\"C2:C13\")) y promedio = WorksheetFunction.Average(Range(\"C2:C13\")); escríbelos en C15 y C16 con .Value y dales formato de moneda con .NumberFormat. Al final, Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes ordena la tabla por importe de mayor a menor."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Resumen()\n    Dim total As Double\n    Dim promedio As Double\n    total = WorksheetFunction.Sum(Range(\"C2:C13\"))\n    promedio = WorksheetFunction.Average(Range(\"C2:C13\"))\n    Range(\"C15\").Value = total\n    Range(\"C16\").Value = promedio\n    Range(\"C15\").NumberFormat = \"$#,##0.00\"\n    Range(\"C16\").NumberFormat = \"$#,##0.00\"\n    Range(\"A1:C13\").Sort Key1:=Range(\"C1\"), Order1:=xlDescending, Header:=xlYes\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Resumen" }
+  ]
+}

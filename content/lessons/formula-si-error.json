@@ -1,0 +1,104 @@
+{
+  "id": "formula-si-error",
+  "title": "SI.ERROR: fórmulas que no muestran #N/D",
+  "summary": "Aprende qué significa cada error (#N/D, #¡DIV/0!, #¡REF!…) y envuelve tus búsquedas y promedios con SI.ERROR (o SI.ND) para mostrar un texto o un 0 en los casos sin datos. Con ESERROR para auditar sin tapar nada.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 8,
+  "order": 10,
+  "tags": ["si.error", "iferror", "si.nd", "ifna", "errores", "#n/d", "#div/0", "#valor", "#ref", "#nombre", "quitar errores", "ocultar errores", "eserror", "iserror"],
+  "concepts": ["si-error", "errores", "formula"],
+  "prerequisites": ["formula-buscarv"],
+  "steps": [
+    {
+      "title": "Conoce a los errores",
+      "text": "Cada error de Excel cuenta algo distinto; leerlos bien es la mitad del arreglo:\n\n- `#N/D`: no lo encontró. Típico de BUSCARV y BUSCARX cuando la clave no está en la tabla.\n- `#¡DIV/0!`: división entre cero, o un PROMEDIO de un rango que aún no tiene números.\n- `#¡VALOR!`: el argumento no es del tipo esperado (texto donde va un número).\n- `#¡REF!`: la referencia apunta a algo que ya no existe (borraste filas o columnas que la fórmula usaba).\n- `#¿NOMBRE?`: Excel no reconoce el nombre escrito (función mal escrita o que no existe en tu versión).\n- `#¡NUM!`: un número inválido para la función (por ejemplo, raíz cuadrada de un negativo)."
+    },
+    {
+      "title": "SI.ERROR y SI.ND",
+      "code": "=SI.ERROR(valor; valor_si_error)",
+      "language": "formula",
+      "text": "`SI.ERROR` evalúa `valor`: si sale bien, lo muestra tal cual; si da **cualquier** error, muestra el segundo argumento. Dentro de `valor` va tu fórmula de siempre, intacta.\n\nSu hermana `SI.ND` es más precisa: solo intercepta `#N/D` y deja pasar los demás errores, que conviene ver. Para auditar sin tapar nada, `ESERROR` y `ESNOD` devuelven VERDADERO o FALSO: útiles en una columna aparte para marcar qué filas tienen problema."
+    },
+    {
+      "title": "Paso a paso",
+      "code": "=SI.ERROR(BUSCARV(A2;$E$2:$F$9;2;FALSO);\"Sin dato\")",
+      "language": "formula",
+      "text": "La columna B ya tiene su BUSCARV escrita; no la borres: **envuélvela**. En B2 escribe la fórmula de arriba —la misma BUSCARV de siempre como primer argumento— y arrastra hasta B13: los clientes sin registro en la tabla muestran «Sin dato».\n\nEn C15 pasa lo contrario: el promedio da `#¡DIV/0!` porque este mes todavía no hay importes capturados. Envuélvelo también: `=SI.ERROR(PROMEDIO(C2:C13);0)`."
+    },
+    {
+      "title": "Antes de esconder un error",
+      "text": "SI.ERROR es un parche elegante, pero también es ciego: si la BUSCARV tiene la tabla mal bloqueada con $, te mostrará «Sin dato» en filas que sí deberían tener nombre, y nadie lo notará. Antes de envolver una fórmula, revisa que el error sea el **esperado** (aquí: clientes que de verdad no están en la tabla).",
+      "tip": "Regla práctica: primero arregla la causa, después tapa lo que queda. SI.ERROR es para los errores legítimos y previstos (un cliente nuevo, un mes sin datos), no para silenciar fórmulas mal escritas."
+    }
+  ],
+  "exercise": {
+    "scenario": "La hoja Consultas lista las ventas del mes con su BUSCARV ya escrita en la columna Nombre del cliente, pero los clientes nuevos no están en la tabla de la derecha y sus filas muestran #N/D. Además, la celda C15 marca #¡DIV/0! porque aún no hay importes capturados. Deja la hoja presentable con SI.ERROR.",
+    "instructions": [
+      "En B2 envuelve la BUSCARV existente en un SI.ERROR para que los clientes sin registro en la tabla muestren \"Sin dato\" en lugar de #N/D. Conserva la tabla bloqueada con $ ($E$2:$F$9).",
+      "Arrastra la fórmula de B2 hasta B13 con el controlador de relleno.",
+      "En C15 envuelve el PROMEDIO en un SI.ERROR que muestre 0 mientras no haya importes capturados."
+    ],
+    "sheets": [
+      {
+        "name": "Consultas",
+        "widths": { "A": 13, "B": 20, "C": 11, "D": 3, "E": 12, "F": 20 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["ID cliente", "Nombre del cliente", "Importe", null, "ID", "Nombre"],
+          ["CLI-104", "=BUSCARV(A2;$E$2:$F$9;2;FALSO)", null, null, "CLI-101", "Laura Mendoza"],
+          ["CLI-101", "=BUSCARV(A3;$E$2:$F$9;2;FALSO)", null, null, "CLI-102", "Diego Herrera"],
+          ["CLI-110", "=BUSCARV(A4;$E$2:$F$9;2;FALSO)", null, null, "CLI-103", "Ana Rivas"],
+          ["CLI-102", "=BUSCARV(A5;$E$2:$F$9;2;FALSO)", null, null, "CLI-104", "Carlos Pineda"],
+          ["CLI-108", "=BUSCARV(A6;$E$2:$F$9;2;FALSO)", null, null, "CLI-105", "Sofía Castro"],
+          ["CLI-105", "=BUSCARV(A7;$E$2:$F$9;2;FALSO)", null, null, "CLI-106", "Miguel Salas"],
+          ["CLI-109", "=BUSCARV(A8;$E$2:$F$9;2;FALSO)", null, null, "CLI-107", "Rita Nieves"],
+          ["CLI-103", "=BUSCARV(A9;$E$2:$F$9;2;FALSO)", null, null, "CLI-108", "Tomás Ibarra"],
+          ["CLI-106", "=BUSCARV(A10;$E$2:$F$9;2;FALSO)", null, null, null, null],
+          ["CLI-112", "=BUSCARV(A11;$E$2:$F$9;2;FALSO)", null, null, null, null],
+          ["CLI-107", "=BUSCARV(A12;$E$2:$F$9;2;FALSO)", null, null, null, null],
+          ["CLI-111", "=BUSCARV(A13;$E$2:$F$9;2;FALSO)", null, null, null, null],
+          [null, null, null, null, null, null],
+          ["Promedio de importes", null, "=PROMEDIO(C2:C13)", null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2:B13 debe usar SI.ERROR alrededor de la BUSCARV, con la tabla bloqueada ($E$2:$F$9) y \"Sin dato\" como segundo argumento.",
+        "detail": { "cells": [ { "ref": "B2:B13", "uses": ["SI.ERROR"], "template": "=SI.ERROR(BUSCARV(A2;$E$2:$F$9;2;FALSO);\"Sin dato\")" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La columna Nombre ya no muestra ningún error: cada fila muestra el nombre del cliente o \"Sin dato\".",
+        "detail": {
+          "cells": [
+            { "ref": "B2:B13", "value": ["Carlos Pineda", "Laura Mendoza", "Sin dato", "Diego Herrera", "Tomás Ibarra", "Sofía Castro", "Sin dato", "Ana Rivas", "Miguel Salas", "Sin dato", "Rita Nieves", "Sin dato"] }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "C15 debe usar SI.ERROR alrededor de PROMEDIO(C2:C13), mostrando 0 si el promedio da error.",
+        "detail": { "cells": [ { "ref": "C15", "uses": ["SI.ERROR"], "template": "=SI.ERROR(PROMEDIO(C2:C13);0)" } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C15 muestra 0 en lugar de #¡DIV/0!.",
+        "detail": { "cells": [ { "ref": "C15", "value": 0 } ] }
+      }
+    ],
+    "hints": [
+      "SI.ERROR(valor; valor_si_error): el primer argumento es tu fórmula de siempre; el segundo, lo que se muestra si aquella da error.",
+      "No borres la BUSCARV: métela dentro del SI.ERROR. La tabla de clientes sigue bloqueada con $: $E$2:$F$9.",
+      "B2: =SI.ERROR(BUSCARV(A2;$E$2:$F$9;2;FALSO);\"Sin dato\") · C15: =SI.ERROR(PROMEDIO(C2:C13);0)."
+    ],
+    "solution": "En B2 escribe `=SI.ERROR(BUSCARV(A2;$E$2:$F$9;2;FALSO);\"Sin dato\")` y rellena hasta B13. En C15 usa `=SI.ERROR(PROMEDIO(C2:C13);0)` para que el promedio muestre 0 mientras no haya importes."
+  },
+  "solution": [
+    { "op": "write", "cell": "B2", "value": "=SI.ERROR(BUSCARV(A2;$E$2:$F$9;2;FALSO);\"Sin dato\")" },
+    { "op": "fill", "from": "B2", "to": "B13" },
+    { "op": "write", "cell": "C15", "value": "=SI.ERROR(PROMEDIO(C2:C13);0)" }
+  ]
+}

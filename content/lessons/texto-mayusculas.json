@@ -1,0 +1,91 @@
+{
+  "id": "texto-mayusculas",
+  "title": "MAYUSC, MINUSC y NOMPROPIO: cambiar mayúsculas",
+  "summary": "Normaliza el texto importado: NOMPROPIO pone mayúscula a cada palabra de un nombre, MINUSC pasa los correos a minúsculas y MAYUSC uniforma los códigos, sin reescribir nada a mano.",
+  "level": "basico",
+  "category": "texto-fechas",
+  "duration": 7,
+  "order": 2,
+  "tags": ["mayusculas", "minusculas", "nompropio", "upper", "lower", "proper", "capitalizar", "cambiar mayúsculas y minúsculas", "normalizar texto"],
+  "concepts": ["funciones-texto"],
+  "prerequisites": ["texto-espacios"],
+  "steps": [
+    {
+      "title": "El problema: la caja de letras rota",
+      "text": "El sistema anterior guardaba los datos como cayeron: nombres en MAYÚSCULAS, otros todo en minúsculas, correos con la primera letra en mayúscula… Un informe así se ve descuidado, y fuera de Excel hay sistemas que sí distinguen mayúsculas: un cupón tecleado con otra caja de letras puede no valer.\n\nLa solución no es reescribir nada a mano: son tres funciones que cambian la caja de las letras y se rellenan hacia abajo como cualquier fórmula."
+    },
+    {
+      "title": "Las tres funciones",
+      "code": "=NOMPROPIO(A2)",
+      "language": "formula",
+      "text": "- `MAYUSC` (UPPER): todo en mayúsculas. `=MAYUSC(\"abc\")` → «ABC». Ideal para códigos.\n- `MINUSC` (LOWER): todo en minúsculas. `=MINUSC(\"ANA@CORREO.COM\")` → «ana@correo.com». Ideal para correos.\n- `NOMPROPIO` (PROPER): primera letra de **cada palabra** en mayúscula y el resto en minúscula. `=NOMPROPIO(\"ana lucía\")` → «Ana Lucía». Ideal para nombres de personas.\n\nComo siempre con funciones de texto: la fórmula va en una **columna nueva** y se arrastran hacia abajo; la original queda intacta."
+    },
+    {
+      "title": "El límite de NOMPROPIO",
+      "text": "`NOMPROPIO` capitaliza **todas** las palabras, sin excepciones: «maría de la cruz» se vuelve «María De La Cruz», cuando lo correcto es «María de la Cruz». Con apellidos que llevan conectores (de, del, la…) corrige a mano esas pocas celdas: la función no sabe distinguirlos.",
+      "tip": "NOMPROPIO también mayúscula la letra que sigue a un guion: «maría-josé» → «María-José». Eso sí suele ser lo que quieres."
+    },
+    {
+      "title": "Combínala con ESPACIOS",
+      "text": "Si los nombres además traen espacios de más, encadena las dos limpiezas en una sola fórmula: `=NOMPROPIO(ESPACIOS(A2))`. Se lee de adentro hacia afuera: primero se quitan los espacios, luego se capitaliza cada palabra."
+    }
+  ],
+  "exercise": {
+    "scenario": "La lista de suscriptores de la tienda llegó con la caja de letras rota: nombres en mayúsculas o en minúsculas, correos en MAYÚSCULAS y cupones en minúsculas. Normaliza las tres columnas.",
+    "instructions": [
+      "En B2 usa NOMPROPIO para escribir el nombre de A2 con la primera letra de cada palabra en mayúscula. Rellena hasta B11.",
+      "En D2 usa MINUSC para pasar el correo de C2 todo a minúsculas. Rellena hasta D11.",
+      "En F2 usa MAYUSC para pasar el cupón de E2 todo a mayúsculas. Rellena hasta F11."
+    ],
+    "sheets": [
+      {
+        "name": "Suscriptores",
+        "widths": { "A": 24, "B": 24, "C": 26, "D": 26, "E": 20, "F": 20 },
+        "rows": [
+          ["Cliente (importado)", "Cliente", "Correo (importado)", "Correo", "Cupón (importado)", "Cupón"],
+          ["ANA LUCÍA MARTÍNEZ", null, "ANA.LUCIA@CORREO.COM", null, "promo-verano-24", null],
+          ["jorge isaac herrera", null, "JHERRERA@MAIL.COM", null, "blackfriday10", null],
+          ["VALERIA DUARTE", null, "Valeria.D@Tienda.COM", null, "enviogratis-abc", null],
+          ["diego armando salas", null, "DSALAS@CORREO.COM", null, "primeracompra-15", null],
+          ["MARÍA FERNANDA LÓPEZ", null, "MFLOPEZ@MAIL.COM", null, "navidad-2024", null],
+          ["carlos eduardo peña", null, "CARLOSP@CORREO.COM", null, "rebajas-enero", null],
+          ["SOFÍA VALENTINA MÁRQUEZ", null, "SOFIAM@TIENDA.COM", null, "bienvenida-5", null],
+          ["andrés manuel lozano", null, "ALOZANO@MAIL.COM", null, "cumpleclub-2024", null],
+          ["RENATA CUÉLLAR", null, "RCUELLAR@CORREO.COM", null, "aniversario-3", null],
+          ["emilio navarro", null, "ENAVARRO@TIENDA.COM", null, "megaventa-50", null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2:B11 usa NOMPROPIO sobre la columna A.",
+        "detail": { "cells": [ { "ref": "B2:B11", "formula": true, "uses": ["NOMPROPIO"], "template": "=NOMPROPIO(A2)", "value": ["Ana Lucía Martínez", "Jorge Isaac Herrera", "Valeria Duarte", "Diego Armando Salas", "María Fernanda López", "Carlos Eduardo Peña", "Sofía Valentina Márquez", "Andrés Manuel Lozano", "Renata Cuéllar", "Emilio Navarro"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "D2:D11 usa MINUSC sobre la columna C.",
+        "detail": { "cells": [ { "ref": "D2:D11", "formula": true, "uses": ["MINUSC"], "template": "=MINUSC(C2)", "value": ["ana.lucia@correo.com", "jherrera@mail.com", "valeria.d@tienda.com", "dsalas@correo.com", "mflopez@mail.com", "carlosp@correo.com", "sofiam@tienda.com", "alozano@mail.com", "rcuellar@correo.com", "enavarro@tienda.com"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F2:F11 usa MAYUSC sobre la columna E.",
+        "detail": { "cells": [ { "ref": "F2:F11", "formula": true, "uses": ["MAYUSC"], "template": "=MAYUSC(E2)", "value": ["PROMO-VERANO-24", "BLACKFRIDAY10", "ENVIOGRATIS-ABC", "PRIMERACOMPRA-15", "NAVIDAD-2024", "REBAJAS-ENERO", "BIENVENIDA-5", "CUMPLECLUB-2024", "ANIVERSARIO-3", "MEGAVENTA-50"] } ] }
+      }
+    ],
+    "hints": [
+      "NOMPROPIO recibe el texto a capitalizar: la celda del nombre importado, en la columna A.",
+      "En B2 es `=NOMPROPIO(A2)`. Para el correo, la función es MINUSC y la celda es C2.",
+      "B: `=NOMPROPIO(A2)` · D: `=MINUSC(C2)` · F: `=MAYUSC(E2)`. Rellena cada columna hasta la fila 11."
+    ],
+    "solution": "En B2 escribe `=NOMPROPIO(A2)`, en D2 `=MINUSC(C2)` y en F2 `=MAYUSC(E2)`; rellena cada una hasta la fila 11."
+  },
+  "solution": [
+    { "op": "write", "cell": "B2", "value": "=NOMPROPIO(A2)" },
+    { "op": "fill", "from": "B2", "to": "B11" },
+    { "op": "write", "cell": "D2", "value": "=MINUSC(C2)" },
+    { "op": "fill", "from": "D2", "to": "D11" },
+    { "op": "write", "cell": "F2", "value": "=MAYUSC(E2)" },
+    { "op": "fill", "from": "F2", "to": "F11" }
+  ]
+}

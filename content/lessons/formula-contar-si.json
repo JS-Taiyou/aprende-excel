@@ -1,0 +1,111 @@
+{
+  "id": "formula-contar-si",
+  "title": "CONTAR.SI y SUMAR.SI: contar y sumar con condiciones",
+  "summary": "Cuenta o suma solo las filas que cumplen una condición: CONTAR.SI, SUMAR.SI y PROMEDIO.SI, con criterios como \"Bebidas\" o \">1000\", comodines * y ? y las versiones .CONJUNTO para varias condiciones.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 10,
+  "order": 7,
+  "tags": ["contar.si", "countif", "sumar.si", "sumif", "promedio.si", "averageif", "contar con condicion", "sumar con condicion", "criterio", "comodines", "wildcards", "countifs", "sumifs"],
+  "concepts": ["contar-si", "sumar-si", "formula"],
+  "prerequisites": ["formula-suma-promedio"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "¿Cuántos pedidos fueron de Bebidas? ¿Y cuánto sumaron? Con filtros lo puedes ver, pero el resultado no queda escrito en ninguna celda y hay que rehacerlo con cada cambio. Estas funciones contestan la pregunta y dejan la respuesta **viva** en la hoja: si mañana llega otro pedido de Bebidas, el número se actualiza solo."
+    },
+    {
+      "title": "El criterio va entre comillas",
+      "code": "=CONTAR.SI(B2:B17;\">1000\")",
+      "language": "formula",
+      "text": "`CONTAR.SI` cuenta las celdas de un rango que cumplen un criterio, y el criterio es **texto**: `\"Bebidas\"` para igualdad exacta, `\">1000\"` para comparaciones, `\"<>Bebidas\"` para «todo menos eso». No mezcles: si escribes `>1000` sin comillas, Excel lo lee como fórmula y da error.\n\nDiferencia con `CONTARA`: esa cuenta todas las celdas no vacías, sin ninguna condición. También hay comodines: `*` sustituye cualquier cantidad de caracteres y `?` uno solo (`\"Lap*\"` cuenta «Laptop», «Laptop 15»…)."
+    },
+    {
+      "title": "SUMAR.SI: el tercer argumento",
+      "code": "=SUMAR.SI(B2:B17;\"Bebidas\";C2:C17)",
+      "language": "formula",
+      "text": "`SUMAR.SI` suma lo que cumple el criterio. Los dos primeros argumentos son los mismos de CONTAR.SI; el tercero es el **rango que se suma** (los importes).\n\nAhí viven los dos errores clásicos: olvidar el tercer argumento (entonces suma el mismo rango donde está el criterio) o darle un rango desalineado. Si el criterio mira B2:B17, el rango a sumar debe ser C2:C17: mismo tamaño y fila por fila. `PROMEDIO.SI` funciona igual, solo que en lugar de sumar, promedia."
+    },
+    {
+      "title": "Varias condiciones a la vez: las versiones .CONJUNTO",
+      "code": "=SUMAR.SI.CONJUNTO(C2:C17;B2:B17;\"Bebidas\";C2:C17;\">500\")",
+      "language": "formula",
+      "text": "Cuando necesitas dos o más condiciones (Bebidas **y** importe mayor a 500), usa las versiones `.CONJUNTO`: `CONTAR.SI.CONJUNTO` y `SUMAR.SI.CONJUNTO` reciben pares de rango;criterio, uno por condición.\n\nOjo con el orden: en `SUMAR.SI.CONJUNTO` el rango a suma va **primero**, y después vienen los pares; es al revés que en SUMAR.SI.",
+      "tip": "Si CONTAR.SI devuelve 0 cuando juras que hay coincidencias, casi siempre hay espacios de más en los datos. Envuelve el criterio o la columna con ESPACIOS para limpiarlos."
+    }
+  ],
+  "exercise": {
+    "scenario": "Llevas el control de pedidos de una tienda. La hoja Ventas tiene 16 pedidos con su categoría e importe, y en el bloque de la derecha quieres las respuestas de siempre: cuántos pedidos de Bebidas hay, cuánto sumaron, cuántos rebasaron 1000 y cuánto se paga en promedio por un pedido de Despensa.",
+    "instructions": [
+      "En F2 cuenta cuántos pedidos son de la categoría Bebidas usando CONTAR.SI sobre la columna de categorías.",
+      "En F3 suma los importes de los pedidos de Bebidas con SUMAR.SI: el criterio mira la columna Categoría y el rango a sumar es el de importes.",
+      "En F4 cuenta cuántos importes son mayores a 1000. El criterio es texto y va entre comillas: \">1000\".",
+      "En F5 calcula el importe promedio de la categoría Despensa con PROMEDIO.SI."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 22, "B": 12, "C": 11, "D": 3, "E": 32, "F": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Producto", "Categoría", "Importe", null, "Consulta", "Resultado"],
+          ["Refresco 600 ml", "Bebidas", 740, null, "Pedidos de Bebidas", null],
+          ["Pan integral", "Despensa", 1680, null, "Importe total de Bebidas", null],
+          ["Detergente líquido", "Limpieza", 1250, null, "Pedidos con importe mayor a 1000", null],
+          ["Jugo de naranja", "Bebidas", 960, null, "Importe promedio de Despensa", null],
+          ["Arroz 1 kg", "Despensa", 535, null, null, null],
+          ["Jabón de barra", "Limpieza", 300, null, null, null],
+          ["Agua mineral 1 L", "Bebidas", 240, null, null, null],
+          ["Fideos 500 g", "Despensa", 438, null, null, null],
+          ["Cloro 1 L", "Limpieza", 566, null, null, null],
+          ["Café molido", "Despensa", 1780, null, null, null],
+          ["Té verde caja", "Bebidas", 950, null, null, null],
+          ["Aceite 1 L", "Despensa", 1160, null, null, null],
+          ["Esponjas paquete", "Limpieza", 398, null, null, null],
+          ["Leche evaporada", "Despensa", 530, null, null, null],
+          ["Soda 2 L", "Bebidas", 540, null, null, null],
+          ["Limpiador multiusos", "Limpieza", 774, null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "F2:F5 debe contener fórmulas: cada respuesta se calcula con su función, no a mano.",
+        "detail": { "cells": [ { "ref": "F2:F5", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F2 cuenta los pedidos de Bebidas con CONTAR.SI y muestra 5.",
+        "detail": { "cells": [ { "ref": "F2", "uses": ["CONTAR.SI"], "value": 5 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F3 suma los importes de Bebidas con SUMAR.SI (con su tercer argumento) y muestra 3430.",
+        "detail": { "cells": [ { "ref": "F3", "uses": ["SUMAR.SI"], "value": 3430, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F4 cuenta con CONTAR.SI los importes mayores a 1000 y muestra 4.",
+        "detail": { "cells": [ { "ref": "F4", "uses": ["CONTAR.SI"], "value": 4 } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F5 promedia con PROMEDIO.SI los importes de Despensa y muestra 1020.5.",
+        "detail": { "cells": [ { "ref": "F5", "uses": ["PROMEDIO.SI"], "value": 1020.5, "tolerance": 0.01 } ] }
+      }
+    ],
+    "hints": [
+      "Las cuatro fórmulas tienen la misma base: un rango y un criterio entre comillas. En SUMAR.SI y PROMEDIO.SI el criterio va sobre la columna Categoría (B).",
+      "Recuerda el tercer argumento de SUMAR.SI y PROMEDIO.SI: el rango de importes C2:C17. En F4 el criterio mira los propios importes, así que no hay tercer argumento.",
+      "F2: =CONTAR.SI(B2:B17;\"Bebidas\") · F3: =SUMAR.SI(B2:B17;\"Bebidas\";C2:C17) · F4: =CONTAR.SI(C2:C17;\">1000\") · F5: =PROMEDIO.SI(B2:B17;\"Despensa\";C2:C17)."
+    ],
+    "solution": "En F2 `=CONTAR.SI(B2:B17;\"Bebidas\")`; en F3 `=SUMAR.SI(B2:B17;\"Bebidas\";C2:C17)`; en F4 `=CONTAR.SI(C2:C17;\">1000\")` y en F5 `=PROMEDIO.SI(B2:B17;\"Despensa\";C2:C17)`."
+  },
+  "solution": [
+    { "op": "write", "cell": "F2", "value": "=CONTAR.SI(B2:B17;\"Bebidas\")" },
+    { "op": "write", "cell": "F3", "value": "=SUMAR.SI(B2:B17;\"Bebidas\";C2:C17)" },
+    { "op": "write", "cell": "F4", "value": "=CONTAR.SI(C2:C17;\">1000\")" },
+    { "op": "write", "cell": "F5", "value": "=PROMEDIO.SI(B2:B17;\"Despensa\";C2:C17)" }
+  ]
+}

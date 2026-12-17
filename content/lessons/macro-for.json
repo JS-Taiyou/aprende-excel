@@ -1,0 +1,109 @@
+{
+  "id": "macro-for",
+  "title": "Bucles For: recorrer las filas de una tabla",
+  "summary": "Repite instrucciones con For i = 2 To 13 … Next i y combina Cells(i, columna) para llenar fila por fila. Descubre la última fila con datos usando End(xlUp) y acumula un total dentro del bucle.",
+  "level": "intermedio",
+  "category": "macros",
+  "duration": 14,
+  "order": 4,
+  "tags": ["macro", "vba", "for", "next", "bucle", "loop", "recorrer filas", "ultima fila", "end xlup", "cells", "acumulador", "total", "step"],
+  "concepts": ["macro", "vba-bucle-for", "vba-ultima-fila"],
+  "prerequisites": ["macro-variables"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Tienes 12 productos y necesitas el importe de cada uno: precio × cantidad. A mano son 12 fórmulas — y el día que lleguen 50 productos, 50. Ese trabajo repetido con un contador que cambia (fila 2, 3, 4…) es exactamente lo que un **bucle** hace mejor.\n\nUn bucle repite unas mismas instrucciones mientras una variable de control (`i`) toma valores sucesivos. Tú escribes las instrucciones una vez; el bucle las ejecuta por cada fila."
+    },
+    {
+      "title": "For i = 2 To 13 … Next i",
+      "text": "El bucle `For` toma una variable numérica y le asigna valores de un número inicial a uno final:\n\n1. `For i = 1 To 3` — empieza con i = 1.\n2. Ejecuta las líneas de adentro con ese valor de i.\n3. Al llegar a `Next i`, sube i en 1 (i = 2) y regresa al inicio del bucle.\n4. Cuando i pasa del final (3), sale del bucle y sigue con lo que hay después.\n\nCombinado con `Cells(i, columna)`, la fila la controla i: cada vuelta toca una fila distinta.",
+      "code": "For i = 1 To 3\n    Cells(i, 1).Value = \"Fila \" & i\nNext i\n' Escribe \"Fila 1\", \"Fila 2\" y \"Fila 3\" en A1:A3",
+      "language": "vba",
+      "tip": "Ejecuta el bucle con Paso a paso y mira el panel Variables: verás cómo i cambia de valor en cada vuelta y qué celda se escribe en ese momento."
+    },
+    {
+      "title": "¿Hasta dónde? Encontrar la última fila",
+      "text": "Escribir `To 13` funciona hoy, pero el día que agregues un producto, la macro se quedará corta. Lo profesional es preguntarle a la hoja dónde terminan los datos:\n\n`ultima = Cells(Rows.Count, 1).End(xlUp).Row`\n\nSe lee así: colócate en la última fila posible de la columna A (`Rows.Count` es el final de la hoja) y sube con `End(xlUp)`, como cuando haces doble clic en el borde inferior de una celda y Excel salta a la última celda con datos. De esa celda, `.Row` es su número de fila.\n\nCon eso el bucle se adapta solo: `For i = 2 To ultima`. Si mañana hay 30 productos, la macro sigue funcionando sin tocar una línea."
+    },
+    {
+      "title": "Acumular un total dentro del bucle",
+      "text": "Muchas veces el bucle no solo escribe: también **acumula**. Un acumulador es una variable que empieza en 0 y a la que cada vuelta le suma algo: `total = total + Cells(i, 4).Value`. Cuando el bucle termina, `total` tiene la suma de todas las filas, lista para escribirse debajo de la tabla.\n\nEl `For` admite ajustes finos: `Step 2` avanza de 2 en 2 y `Step -1` cuenta hacia atrás (`For i = 10 To 1 Step -1`). Para recorrer una tabla normal no los necesitas, pero ahí están cuando haga falta.",
+      "code": "Dim total As Double\ntotal = 0\nFor i = 2 To ultima\n    Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value\n    total = total + Cells(i, 4).Value\nNext i\nCells(ultima + 1, 4).Value = total",
+      "language": "vba",
+      "tip": "Error común: arrancar el bucle en 1 y pisar el encabezado, o olvidar el `Next i` (VBA dará error de compilación). Si el total te sale en la fila equivocada, revisa qué fila ocupa tu última fila de datos."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tu ferretería despacha 12 productos y cada pedido necesita el importe por producto y el gran total al final. Hoy lo haces con 12 multiplicaciones manuales; la macro lo va a hacer de un tirón.",
+    "instructions": [
+      "En Totales(), encuentra la última fila de la tabla con `ultima = Cells(Rows.Count, 1).End(xlUp).Row`.",
+      "Con un bucle `For i = 2 To ultima … Next i`, escribe en `Cells(i, 4)` el importe de cada fila: precio × cantidad.",
+      "Acumula el gran total dentro del bucle (`total = total + ...`) y escríbelo en la fila `ultima + 1`, columna 4.",
+      "Pulsa Ejecutar (o Paso a paso y mira cómo cambia i en el panel Variables) y revisa D2:D13 y el total."
+    ],
+    "sheets": [
+      {
+        "name": "Pedido",
+        "widths": { "A": 26, "B": 10, "C": 10, "D": 12 },
+        "columnFormats": { "B": "currency", "C": "integer", "D": "currency" },
+        "rows": [
+          ["Producto", "Precio", "Cantidad", "Total"],
+          ["Martillo", 125, 8],
+          ["Destornillador", 89, 12],
+          ["Cinta métrica 5 m", 149, 5],
+          ["Taladro 600 W", 1899, 3],
+          ["Clavos 2 pulgadas (caja)", 45, 20],
+          ["Llave inglesa 10 pulgadas", 210, 6],
+          ["Pinza de electricista", 175, 9],
+          ["Lija surtida (paquete)", 38, 15],
+          ["Pintura blanca 1 L", 245, 7],
+          ["Brocha 2 pulgadas", 52, 10],
+          ["Nivel de burbuja 60 cm", 180, 4],
+          ["Caja de herramientas", 520, 2]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Totales()\n\nEnd Sub", "entryPoint": "Totales" },
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 tiene el importe de cada producto (precio × cantidad).",
+        "detail": {
+          "cells": [ {
+            "ref": "D2:D13",
+            "value": [1000, 1068, 745, 5697, 900, 1260, 1575, 570, 1715, 520, 720, 1040],
+            "tolerance": 0.01
+          } ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "D14 tiene el gran total de todos los importes (16810).",
+        "detail": { "cells": [ { "ref": "D14", "value": 16810, "tolerance": 0.01 } ] }
+      },
+      {
+        "type": "code",
+        "description": "La macro llena las filas con un bucle For…Next.",
+        "detail": { "contains": ["For", "Next"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "Dentro del bucle la fila la controla i: `Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value`.",
+      "Antes del bucle pon `total = 0`; dentro, en cada vuelta, `total = total + Cells(i, 4).Value`.",
+      "La última fila: `ultima = Cells(Rows.Count, 1).End(xlUp).Row`. El total se escribe en `Cells(ultima + 1, 4).Value`."
+    ],
+    "solution": "Obtén la última fila con ultima = Cells(Rows.Count, 1).End(xlUp).Row. Con For i = 2 To ultima escribe Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value y acumula total = total + Cells(i, 4).Value. Al terminar, escribe el total en Cells(ultima + 1, 4).Value."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Totales()\n    Dim i As Long\n    Dim ultima As Long\n    Dim total As Double\n    ultima = Cells(Rows.Count, 1).End(xlUp).Row\n    total = 0\n    For i = 2 To ultima\n        Cells(i, 4).Value = Cells(i, 2).Value * Cells(i, 3).Value\n        total = total + Cells(i, 4).Value\n    Next i\n    Cells(ultima + 1, 4).Value = total\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Totales" }
+  ]
+}

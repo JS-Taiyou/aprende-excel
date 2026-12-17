@@ -1,0 +1,93 @@
+{
+  "id": "formula-buscarv",
+  "title": "BUSCARV: buscar un valor en otra tabla",
+  "summary": "Trae un dato de una tabla a otra buscando por una clave. Aprende los 4 argumentos de BUSCARV, la coincidencia exacta y por qué bloquear la tabla con $.",
+  "level": "intermedio",
+  "category": "formulas",
+  "duration": 10,
+  "order": 6,
+  "tags": ["buscarv", "vlookup", "buscar", "consulta", "coincidencia exacta", "buscar un valor", "traer dato de otra tabla", "referencias absolutas"],
+  "concepts": ["buscarv", "buscar-datos", "referencias-absolutas"],
+  "prerequisites": ["formula-referencias-absolutas"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Tienes una lista de pedidos con el **ID del cliente** y una tabla aparte con los **nombres**. Quieres que en cada pedido aparezca el nombre sin escribirlo a mano. Copiar y pegar 500 veces no es opción: se necesita una fórmula que **busque**."
+    },
+    {
+      "title": "La función",
+      "code": "=BUSCARV(valor_buscado; rango; número_columna; [rango_buscado])",
+      "language": "formula",
+      "text": "`BUSCARV` (VLOOKUP en inglés) busca un valor en la **primera columna** de un rango y devuelve el dato que está en la misma fila, en la columna que indiques.\n\n- `valor_buscado`: lo que buscas (el ID del cliente).\n- `rango`: la tabla donde buscar; la clave debe estar en su primera columna.\n- `número_columna`: qué columna del rango devolver (2 = la segunda).\n- `rango_buscado`: `FALSO` (o `0`) para coincidencia **exacta**. Casi siempre quieres FALSO."
+    },
+    {
+      "title": "Paso a paso",
+      "code": "=BUSCARV(A2;$E$2:$F$6;2;0)",
+      "language": "formula",
+      "text": "Escribe en B2 la fórmula de arriba y arrástrala hasta B6.\n\nLos `$` convierten la referencia en **absoluta**: al copiar la fórmula hacia abajo, el rango de la tabla de clientes no se desplaza."
+    },
+    {
+      "title": "El error clásico: olvidar los $",
+      "text": "Si escribes `=BUSCARV(A2;E2:F6;2;0)` sin `$` y arrastras, en la fila 4 la fórmula buscará en `E4:F8`: la tabla se ha «deslizado» y algunos ID ya no aparecen. El resultado es `#N/D`.",
+      "tip": "Regla práctica: en BUSCARV el rango casi siempre va con `$` delante de la fila."
+    },
+    {
+      "title": "Si ves #N/D",
+      "text": "Significa «no disponible»: el valor buscado no está en la primera columna del rango. Revisa tres cosas: que la clave esté en la primera columna del rango, que el rango esté bloqueado con `$` y que no haya espacios de más (la función `ESPACIOS` los quita)."
+    }
+  ],
+  "exercise": {
+    "scenario": "En la hoja Pedidos cada fila tiene el ID del cliente y la tabla de clientes está en E2:F6. Completa la columna Nombre del cliente con BUSCARV.",
+    "instructions": [
+      "En B2 escribe una fórmula BUSCARV con coincidencia exacta (0 o FALSO).",
+      "Bloquea la tabla de clientes con $ ($E$2:$F$6).",
+      "Arrastra la fórmula con el controlador de relleno hasta B6."
+    ],
+    "sheets": [
+      {
+        "name": "Pedidos",
+        "widths": { "A": 14, "B": 22, "C": 12, "D": 4, "E": 14, "F": 22 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["ID cliente", "Nombre del cliente", "Importe", null, "ID", "Nombre"],
+          ["CLI-104", null, 2350, null, "CLI-101", "Laura Mendoza"],
+          ["CLI-101", null, 890, null, "CLI-102", "Diego Herrera"],
+          ["CLI-105", null, 4120, null, "CLI-103", "Ana Rivas"],
+          ["CLI-102", null, 1575, null, "CLI-104", "Carlos Pineda"],
+          ["CLI-103", null, 640, null, "CLI-105", "Sofía Castro"]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2:B6 debe contener fórmulas (arrastra desde B2 con el controlador de relleno).",
+        "detail": { "cells": [ { "ref": "B2:B6", "formula": true } ] }
+      },
+      {
+        "type": "cells",
+        "description": "La fórmula debe usar BUSCARV y bloquear la tabla con $ ($E$2:$F$6).",
+        "detail": { "cells": [ { "ref": "B2:B6", "uses": ["BUSCARV"], "contains": ["\\$E\\$2:\\$F\\$6"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "Cada pedido muestra el nombre correcto de su cliente.",
+        "detail": {
+          "cells": [
+            { "ref": "B2:B6", "value": ["Carlos Pineda", "Laura Mendoza", "Sofía Castro", "Diego Herrera", "Ana Rivas"] }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "La estructura es =BUSCARV(valor; rango; columna; 0). El valor buscado está en la columna A.",
+      "El rango es la tabla de clientes E2:F6. Escríbelo como $E$2:$F$6 para fijarla.",
+      "=BUSCARV(A2;$E$2:$F$6;2;0). Después arrastra desde la esquina inferior derecha de B2."
+    ],
+    "solution": "En B2 escribe `=BUSCARV(A2;$E$2:$F$6;2;0)` y rellena hasta B6."
+  },
+  "solution": [
+    { "op": "write", "cell": "B2", "value": "=BUSCARV(A2;$E$2:$F$6;2;0)" },
+    { "op": "fill", "from": "B2", "to": "B6" }
+  ]
+}

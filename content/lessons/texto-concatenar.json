@@ -1,0 +1,96 @@
+{
+  "id": "texto-concatenar",
+  "title": "Unir texto: el operador & y UNIRCADENAS",
+  "summary": "Combina celdas en un solo texto con el operador &, agrega separadores entre comillas, da formato a los números con TEXTO y junta una lista completa en una celda con UNIRCADENAS.",
+  "level": "basico",
+  "category": "texto-fechas",
+  "duration": 7,
+  "order": 4,
+  "tags": ["concatenar", "unir texto", "&", "unircadenas", "textjoin", "texto", "concatenate", "combinar texto", "juntar celdas", "nombre completo"],
+  "concepts": ["funciones-texto", "concatenar"],
+  "prerequisites": ["texto-espacios"],
+  "steps": [
+    {
+      "title": "El problema: frases hechas de celdas sueltas",
+      "text": "Para mandar el informe por correo necesitas frases completas: «Pérez, Ana» en vez de apellido en una celda y nombre en otra, o «Total: 1,250.50» en vez de un número crudo. Eso es **concatenar**: unir textos, y se hace con el operador `&`."
+    },
+    {
+      "title": "El operador &",
+      "code": "=A2&\", \"&B2",
+      "language": "formula",
+      "text": "El ampersand (`&`) pega textos: lo que haya en las celdas y lo que tú escribas entre comillas. Fíjate en el detalle: `=A2&\", \"&B2` une apellido, **coma y espacio**, nombre. Sin comillas — «`=A2&,&B2`» — da error, y sin espacio saldría «Pérez,Ana».\n\nLa función antigua `CONCATENAR` hace lo mismo (`=CONCATENAR(A2;\", \";B2)`), pero con `&` se escribe más rápido y se lee mejor."
+    },
+    {
+      "title": "Los números entran crudos: TEXTO",
+      "code": "=\"Total: \"&TEXTO(C2;\"#,##0.00\")",
+      "language": "formula",
+      "text": "Si escribes `=\"Total: \"&C2`, el número entra tal cual y verás «Total: 1250.5». `TEXTO` (TEXT) convierte el número en **texto con el formato que le indiques**: `\"#,##0.00\"` da «1,250.50», `\"#,##0\"` quita los decimales y `\"0%\"` lo muestra como porcentaje.\n\nOjo: el resultado ya es **texto**, no un número: no lo uses después en sumas."
+    },
+    {
+      "title": "Listas completas con UNIRCADENAS",
+      "code": "=UNIRCADENAS(\"; \";VERDADERO;E2:E6)",
+      "language": "formula",
+      "text": "El `&` une celda por celda; para juntar **una lista entera en una celda** está `UNIRCADENAS` (TEXTJOIN): primero el separador, luego si debe omitir las celdas vacías (`VERDADERO`) y al final el rango. Con `\"; \"` como separador, «Pérez, Ana» y «López, Bruno» quedan como «Pérez, Ana; López, Bruno»: la coma interna de cada nombre ya no estorba."
+    },
+    {
+      "title": "Error común: olvidar el separador",
+      "text": "`=A2&B2` devuelve «PérezAna»: la unión funciona, pero falta la coma y el espacio. Todo texto literal — la coma, los espacios, «Total: » — va **entre comillas**.",
+      "tip": "Piensa en el resultado final antes de escribir: «Pérez, Ana» lleva coma y espacio, así que el texto del medio es \", \"."
+    }
+  ],
+  "exercise": {
+    "scenario": "El informe de ventas se envía por correo: necesitas cada vendedor como «Apellido, Nombre», una etiqueta con su importe bien formateado y una celda que liste a todo el equipo.",
+    "instructions": [
+      "En E2 une el apellido (A2) y el nombre (B2) con el operador & para obtener «Apellido, Nombre». Rellena hasta E6.",
+      "En F2 escribe la etiqueta: el texto «Total: » seguido del importe de C2 con formato #,##0.00, usando TEXTO. Rellena hasta F6.",
+      "En E8 une la lista completa de vendedores (E2:E6) con UNIRCADENAS, separados por «; » y omitiendo las celdas vacías."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 12, "B": 12, "C": 12, "D": 18, "E": 20, "F": 18 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Apellido", "Nombre", "Importe", null, "Vendedor", "Etiqueta"],
+          ["Pérez", "Ana", 1250.5, null, null, null],
+          ["López", "Bruno", 890, null, null, null],
+          ["Gómez", "Carla", 2340.75, null, null, null],
+          ["Ruiz", "Diego", 640.25, null, null, null],
+          ["Cruz", "Elena", 1780, null, null, null],
+          [null, null, null, null, null, null],
+          [null, null, null, "Equipo completo:", null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "E2:E6 une apellido y nombre con el operador &.",
+        "detail": { "cells": [ { "ref": "E2:E6", "formula": true, "template": "=A2&\", \"&B2", "value": ["Pérez, Ana", "López, Bruno", "Gómez, Carla", "Ruiz, Diego", "Cruz, Elena"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "F2:F6 arma la etiqueta «Total: …» con TEXTO para dar formato al importe.",
+        "detail": { "cells": [ { "ref": "F2:F6", "formula": true, "uses": ["TEXTO"], "template": "=\"Total: \"&TEXTO(C2;\"#,##0.00\")", "value": ["Total: 1,250.50", "Total: 890.00", "Total: 2,340.75", "Total: 640.25", "Total: 1,780.00"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "E8 une la lista E2:E6 con UNIRCADENAS y el separador «; ».",
+        "detail": { "cells": [ { "ref": "E8", "formula": true, "uses": ["UNIRCADENAS"], "template": "=UNIRCADENAS(\"; \";VERDADERO;E2:E6)", "value": "Pérez, Ana; López, Bruno; Gómez, Carla; Ruiz, Diego; Cruz, Elena" } ] }
+      }
+    ],
+    "hints": [
+      "El texto del medio es una coma y un espacio, entre comillas: `&\", \"`.",
+      "En E2 es `=A2&\", \"&B2`. Para la etiqueta: `=\"Total: \"&TEXTO(C2;\"#,##0.00\")`.",
+      "UNIRCADENAS(delimitador; omitir_vacío; rango): en E8 es `=UNIRCADENAS(\"; \";VERDADERO;E2:E6)`."
+    ],
+    "solution": "En E2 escribe `=A2&\", \"&B2` y en F2 `=\"Total: \"&TEXTO(C2;\"#,##0.00\")`, rellenando ambas hasta la fila 6; en E8, `=UNIRCADENAS(\"; \";VERDADERO;E2:E6)`."
+  },
+  "solution": [
+    { "op": "write", "cell": "E2", "value": "=A2&\", \"&B2" },
+    { "op": "fill", "from": "E2", "to": "E6" },
+    { "op": "write", "cell": "F2", "value": "=\"Total: \"&TEXTO(C2;\"#,##0.00\")" },
+    { "op": "fill", "from": "F2", "to": "F6" },
+    { "op": "write", "cell": "E8", "value": "=UNIRCADENAS(\"; \";VERDADERO;E2:E6)" }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "fundamentos-seleccionar",
+  "title": "Seleccionar celdas, rangos, columnas y filas",
+  "summary": "Aprende a seleccionar celdas con clic y arrastre, a extender la selección con Shift, a tomar columnas y filas completas con su encabezado y a usar Ctrl+A para la tabla entera.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 6,
+  "order": 2,
+  "tags": ["seleccionar", "seleccionar celdas", "rangos", "seleccionar columna", "seleccionar fila", "ctrl+a", "shift", "selección", "select range"],
+  "concepts": ["seleccion"],
+  "prerequisites": ["fundamentos-interfaz"],
+  "steps": [
+    {
+      "title": "Antes de actuar, selecciona",
+      "text": "Casi todas las herramientas de Excel se aplican sobre lo que tienes seleccionado: si vas a dar formato, ordenar o borrar, primero debes decirle **a qué celdas** les afecta. Por eso seleccionar es la habilidad que más vas a usar, incluso sin darte cuenta.\n\nEl **cuadro de nombre** te confirma lo que tienes: con una celda muestra su dirección y con varias muestra el rango (por ejemplo `B2:D5`).",
+      "tip": "Si un comando «no hace nada», revisa primero tu selección: seguramente quedó en otra celda o de tamaño equivocado."
+    },
+    {
+      "title": "Clic, arrastre y Shift",
+      "text": "- **Clic**: selecciona una sola celda.\n- **Arrastrar**: haz clic en la primera celda y, sin soltar, recorre hasta la última. Ese bloque es un **rango**, y se escribe con la primera y la última celda separadas por dos puntos: `B2:D5`.\n- **Mayús + clic**: haz clic en la primera celda y después en la última con Mayús pulsado; ideal para rangos largos donde arrastrar se pasa de largo.\n- **Mayús + flechas**: extiende la selección celda a celda desde la celda activa."
+    },
+    {
+      "title": "Columnas, filas completas y Ctrl+A",
+      "text": "Para tomar una **columna completa**, haz clic en su letra, el encabezado gris de arriba; para una **fila completa**, haz clic en su número, el de la izquierda. Si estás dentro de una tabla y pulsas **Ctrl+A**, Excel selecciona la **región actual**: toda la tabla que rodea a la celda activa, sin necesidad de medir dónde termina.",
+      "tip": "Ctrl+A es el paso perfecto antes de ordenar o dar formato a una tabla completa: no importa si la tabla tiene 10 o 500 filas."
+    },
+    {
+      "title": "Rangos que no se tocan",
+      "text": "A veces interesan celdas separadas, por ejemplo los totales de dos columnas que están lejos una de la otra. Mantén **Ctrl** pulsado mientras haces clic o arrastras y la selección acumula rangos sin soltar los anteriores. En esta lección solo usarás rangos continuos, pero es bueno saber que existe.",
+      "tip": "Cada selección nueva reemplaza a la anterior; solo la última cuenta cuando se revisa el trabajo."
+    }
+  ],
+  "exercise": {
+    "scenario": "La lista de pedidos pendientes de «Eventos del Bajío» llegó con dos huecos. Practica tus nuevas habilidades de selección y, de paso, completa los datos que faltan.",
+    "instructions": [
+      "Practica: haz clic en B2 y, sin soltar, arrastra hasta D5. El cuadro de nombre debe mostrar B2:D5.",
+      "Practica: haz clic en D2 y extiende la selección con Mayús+clic hasta D9.",
+      "Practica: haz clic en la letra B, el encabezado de la columna, para seleccionar la columna completa.",
+      "Escribe Monterrey en C7: es la ciudad que falta en el pedido de Iván Castro.",
+      "Escribe 850 en D9: el importe pendiente del pedido de Mario Lara.",
+      "Para terminar, deja seleccionado exactamente el rango A1:D13 (clic en A1 y Mayús+clic en D13, o Ctrl+A con una celda de la tabla activa)."
+    ],
+    "sheets": [
+      {
+        "name": "Pedidos",
+        "widths": { "A": 16, "B": 14, "C": 26, "D": 12 },
+        "columnFormats": { "D": "currency" },
+        "rows": [
+          [ { "v": "Cliente", "bold": true }, { "v": "Ciudad", "bold": true }, { "v": "Producto", "bold": true }, { "v": "Importe", "bold": true } ],
+          [ "Ana Rivas", "Guadalajara", "Sillas plegables", 1840 ],
+          [ "Luis Moreno", "Monterrey", "Mesas de plástico", 2300 ],
+          [ "Carmen Ortiz", "CDMX", "Manteles grandes", 950 ],
+          [ "Jorge Medina", "Puebla", "Vasos reutilizables", 760 ],
+          [ "Rosa Díaz", "Guadalajara", "Loza básica", 1520 ],
+          [ "Iván Castro", null, "Sillas infantiles", 1100 ],
+          [ "Elena Vargas", "Toluca", "Cuerdas para decorar", 430 ],
+          [ "Mario Lara", "Querétaro", "Iluminación LED", null ],
+          [ "Susana Peña", "Mérida", "Cintas decorativas", 380 ],
+          [ "Raúl Guzmán", "León", "Pantallas de proyección", 2750 ],
+          [ "Paula Herrera", "CDMX", "Carpas 3x3", 4200 ],
+          [ "Tomás Aguilar", "Tijuana", "Enfriadores de agua", 690 ]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "C7 tiene la ciudad Monterrey.",
+        "detail": { "cells": [ { "ref": "C7", "value": ["Monterrey"] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "D9 tiene el importe 850.",
+        "detail": { "cells": [ { "ref": "D9", "value": [850] } ] }
+      },
+      {
+        "type": "select",
+        "description": "Al terminar, el rango A1:D13 queda seleccionado.",
+        "detail": { "range": "A1:D13" }
+      }
+    ],
+    "hints": [
+      "En los pasos de práctica puedes soltar sin miedo: cada selección nueva reemplaza a la anterior y al final solo cuenta la última.",
+      "Los huecos son C7 (la ciudad) y D9 (el importe): haz clic en cada celda, escribe el dato y confirma con Enter.",
+      "La selección final debe ser exactamente A1:D13: clic en A1, Mayús+clic en D13; con Ctrl+A, asegúrate de estar dentro de la tabla para que la región sea justamente esa."
+    ],
+    "solution": "Practica las selecciones que quieras y luego escribe Monterrey en C7 y 850 en D9. Termina seleccionando el rango A1:D13 con clic en A1 y Mayús+clic en D13."
+  },
+  "solution": [
+    { "op": "write", "cell": "C7", "value": "Monterrey" },
+    { "op": "write", "cell": "D9", "value": 850 },
+    { "op": "select", "range": "A1:D13" }
+  ]
+}

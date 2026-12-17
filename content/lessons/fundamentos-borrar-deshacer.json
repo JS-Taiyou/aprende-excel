@@ -1,0 +1,93 @@
+{
+  "id": "fundamentos-borrar-deshacer",
+  "title": "Borrar contenido o formato, deshacer y rehacer",
+  "summary": "Distingue borrar el contenido (la tecla Supr) de borrar los formatos, y recupera cualquier paso en falso con Deshacer (Ctrl+Z) y Rehacer (Ctrl+Y).",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 6,
+  "order": 7,
+  "tags": ["borrar", "borrar contenido", "borrar formatos", "suprimir", "delete", "limpiar", "quitar color", "deshacer", "rehacer", "undo", "redo", "ctrl+z", "ctrl+y", "clear"],
+  "concepts": ["deshacer"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "Dos tipos de basura",
+      "text": "Las hojas envejecen: quedan columnas que ya nadie usa y colores de experimentos pasados. Limpiar bien empieza por distinguir dos cosas distintas que viven en la misma celda: el **contenido** (el dato que ves y edita) y el **formato** (la negrita, el relleno, los colores).\n\nCada botón quita una sola de las dos cosas: **Borrar contenido** deja el formato puesto; **Borrar formatos** deja los datos intactos. Saber cuál necesitas es la diferencia entre limpiar y destrozar."
+    },
+    {
+      "title": "Borrar contenido (Supr)",
+      "text": "Selecciona el rango y pulsa `Supr`, o usa el botón **Borrar contenido** de la cinta: los valores desaparecen, pero la negrita, el relleno y el formato de número se quedan en las celdas.\n\nEs lo que quieres cuando una columna deja de usarse pero el diseño de la hoja se conserva: mañana podrás escribir algo ahí sin volver a dar formato. En Excel de escritorio existe también «Borrar todo», que quita datos y formato a la vez; aquí tienes los dos botones separados, que cubren los casos más útiles."
+    },
+    {
+      "title": "Borrar formatos (o tapar con el bueno)",
+      "text": "El botón **Borrar formatos** deja los datos exactamente como están y quita negrita, rellenos y colores. Es la herramienta cuando alguien pintó la hoja de colores sin sentido.\n\nTambién puedes simplemente **pintar encima**: si una columna debía ser amarilla y está roja, aplica el relleno amarillo y listo. El formato nuevo reemplaza al anterior y los datos no se enteran. Para el color de fuente funciona igual: el color que aplicas sustituye al que había."
+    },
+    {
+      "title": "Deshacer y rehacer: la red de seguridad",
+      "text": "¿Borraste una columna que sí servía? **Deshacer** (`Ctrl+Z`) devuelve la hoja al paso anterior, y **Rehacer** (`Ctrl+Y`) vuelve a aplicarlo. En la barra de título del simulador están también los botones **Deshacer** y **Rehacer**.\n\nUn límite honesto: el historial de deshacer vive solo mientras dura el ejercicio. Si sales, se pierde y la hoja queda como la dejaste — por eso conviene deshacer en cuanto notes el error, no al final.",
+      "tip": "Cuando dudes si borraste datos o formato, deshaz un paso y mira la barra de fórmulas: si el valor volvió, era contenido; si solo cambió el color, era formato."
+    }
+  ],
+  "exercise": {
+    "scenario": "El reporte de la papelería quedó con restos de una remodelación: una columna de códigos de 2019 que ya nadie usa y la columna de descuentos pintada de rojo por una prueba que nadie recuerda. Déjalo limpio sin perder ni un dato.",
+    "instructions": [
+      "La columna D (Código 2019) está obsoleta: selecciona D2:D13 y borra solo el contenido (tecla Supr o botón «Borrar contenido»). El formato se queda: la negrita sigue ahí.",
+      "La columna Descuento quedó pintada de rojo por una prueba: deja C2:C13 con el relleno amarillo (#FFFF00) sin tocar sus datos; puedes pintar encima o usar «Borrar formatos» y luego aplicar el amarillo.",
+      "Al terminar, mira la barra de fórmulas: los descuentos siguen siendo números. Si algo salió mal en el camino, Deshacer (Ctrl+Z) es tu red."
+    ],
+    "sheets": [
+      {
+        "name": "Reporte",
+        "widths": { "A": 26, "B": 11, "C": 12, "D": 14 },
+        "columnFormats": { "C": "percent" },
+        "rows": [
+          ["Producto", "Vendidos", "Descuento", "Código 2019"],
+          ["Cuaderno profesional 100 h", 35, { "v": 0.1, "fill": "#FF0000" }, { "v": "CUE-19-01", "bold": true, "fill": "#BFBFBF" }],
+          ["Lapicero azul", 90, { "v": 0.05, "fill": "#FF0000" }, { "v": "LAP-19-02", "bold": true, "fill": "#BFBFBF" }],
+          ["Lápiz HB", 110, { "v": 0.08, "fill": "#FF0000" }, { "v": "LAP-19-03", "bold": true, "fill": "#BFBFBF" }],
+          ["Goma blanca", 45, { "v": 0, "fill": "#FF0000" }, { "v": "GOM-19-04", "bold": true, "fill": "#BFBFBF" }],
+          ["Marcador rojo", 58, { "v": 0.12, "fill": "#FF0000" }, { "v": "MAR-19-05", "bold": true, "fill": "#BFBFBF" }],
+          ["Regla de 30 cm", 33, { "v": 0, "fill": "#FF0000" }, { "v": "REG-19-06", "bold": true, "fill": "#BFBFBF" }],
+          ["Tijeras premium", 22, { "v": 0.15, "fill": "#FF0000" }, { "v": "TIJ-19-07", "bold": true, "fill": "#BFBFBF" }],
+          ["Pegamento en barra", 66, { "v": 0.1, "fill": "#FF0000" }, { "v": "PEG-19-08", "bold": true, "fill": "#BFBFBF" }],
+          ["Sacapuntas metálico", 72, { "v": 0.05, "fill": "#FF0000" }, { "v": "SAC-19-09", "bold": true, "fill": "#BFBFBF" }],
+          ["Colores 24 piezas", 41, { "v": 0.2, "fill": "#FF0000" }, { "v": "COL-19-10", "bold": true, "fill": "#BFBFBF" }],
+          ["Block de notas", 30, { "v": 0.1, "fill": "#FF0000" }, { "v": "BLO-19-11", "bold": true, "fill": "#BFBFBF" }],
+          ["Folder carta", 47, { "v": 0.08, "fill": "#FF0000" }, { "v": "FOL-19-12", "bold": true, "fill": "#BFBFBF" }]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "D2:D13 quedó vacío: se borró el contenido de los códigos obsoletos.",
+        "detail": { "cells": [ { "ref": "D2:D13", "value": null } ] }
+      },
+      {
+        "type": "format",
+        "description": "D2:D13 conserva su formato: la negrita no se borró junto con el contenido.",
+        "detail": { "range": "D2:D13", "bold": true }
+      },
+      {
+        "type": "format",
+        "description": "C2:C13 tiene el relleno amarillo (#FFFF00): el rojo de la prueba ya no está.",
+        "detail": { "range": "C2:C13", "fill": "#FFFF00" }
+      },
+      {
+        "type": "cells",
+        "description": "Los descuentos de C2:C13 siguen intactos: quitar o cambiar formato no borra datos.",
+        "detail": { "cells": [ { "ref": "C2:C13", "value": [0.1, 0.05, 0.08, 0, 0.12, 0, 0.15, 0.1, 0.05, 0.2, 0.1, 0.08] } ] }
+      }
+    ],
+    "hints": [
+      "La tecla Supr y el botón «Borrar contenido» hacen lo mismo: quitan el dato, no la negrita ni el relleno.",
+      "Para el relleno: selecciona C2:C13, abre «Color de relleno» y elige el amarillo; el color nuevo tapa al rojo.",
+      "Si en algún paso te equivocaste, Ctrl+Z deshace. Y ojo: no uses «Borrar formatos» en D, porque ahí el formato debe quedarse."
+    ],
+    "solution": "Borra el contenido de D2:D13 con Supr (el formato permanece) y aplica el relleno amarillo #FFFF00 sobre C2:C13, donde los descuentos siguen intactos."
+  },
+  "solution": [
+    { "op": "clear", "range": "D2:D13" },
+    { "op": "format", "range": "C2:C13", "fill": "#FFFF00" }
+  ]
+}

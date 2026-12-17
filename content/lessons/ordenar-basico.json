@@ -1,0 +1,95 @@
+{
+  "id": "ordenar-basico",
+  "title": "Ordenar de A a Z y de Z a A",
+  "summary": "Ordena una tabla alfabéticamente con los botones «Ordenar de A a Z» y «Ordenar de Z a A» de la pestaña Datos: las filas se mueven completas y cada dato conserva su fila.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 1,
+  "tags": ["ordenar", "ordenar de a a z", "ordenar de z a a", "alfabético", "ordenar nombres", "sort", "sort a to z", "sort z to a", "ascendente", "descendente"],
+  "concepts": ["ordenar", "ordenar-asc", "ordenar-desc", "ordenar-texto"],
+  "prerequisites": ["fundamentos-seleccionar"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Tienes una lista de clientes y necesitas encontrar a alguien o revisarla en orden: buscar fila por fila con los ojos es lento y te salta nombres. **Ordenar** reordena las filas de una tabla según una columna: por nombre, por ciudad, por lo que necesites.\n\nUn detalle que conviene entender desde el inicio: al ordenar, **las filas completas se mueven juntas**. Cada cliente sigue conservando su ciudad y su correo; lo único que cambia es la posición de las filas. Si solo se moviera una columna, los datos quedarían desalineados y cada cliente «heredaría» los datos de otro."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "Para las ordenaciones más comunes no hace falta ningún cuadro de diálogo: hay dos botones rápidos.\n\n1. Haz clic en **una sola celda** dentro de la tabla.\n2. Ve a la pestaña **Datos** y pulsa **Ordenar de A a Z** o **Ordenar de Z a A**.\n3. Listo: Excel detecta la tabla completa alrededor de esa celda y reacomoda las filas.\n\nEn Excel de escritorio esos mismos botones también aparecen en la pestaña **Inicio**; aquí en el simulador los tienes en **Datos**, junto al cuadro **Ordenar**.",
+      "tip": "No hace falta seleccionar toda la tabla: con una celda dentro de ella basta. Excel «ve» la tabla completa y mueve cada fila entera."
+    },
+    {
+      "title": "Qué significa A a Z y Z a A",
+      "text": "Con texto (nombres, ciudades, correos):\n\n- **De A a Z** pone primero lo que empieza con letras del principio del alfabeto: Ana antes de Beatriz, Beatriz antes de Carlos.\n- **De Z a A** es lo contrario: primero Carlos, después Beatriz, al final Ana.\n\nLa comparación ignora mayúsculas y acentos: «ANDRES» y «Andrés» empatan, y para Excel «Maria» y «María» son la misma palabra.\n\nY recuerda: ordenar **cambia el orden real de los datos**. No es como un filtro, que solo esconde filas sin moverlas: aquí la tabla queda físicamente reordenada hasta que vuelvas a ordenar o deshagas con Ctrl+Z."
+    },
+    {
+      "title": "Error común: ordenar una columna aislada",
+      "text": "Si **seleccionas una sola columna** antes de pulsar el botón, Excel pregunta si quieres **expandir la selección**. Si respondes «Continuar con la selección actual», solo esa columna se reordena: los nombres cambian de posición, pero las ciudades y los correos se quedan donde estaban, y cada fila queda mezclada.\n\nLa regla de oro: clic en una celda cualquiera de la tabla (sin seleccionar nada más) y ordenar. Las filas siempre viajan en bloque.",
+      "tip": "¿Ya ordenaste y los datos quedaron desalineados? Ctrl+Z lo deshace al instante; después vuelve a ordenar con una sola celda seleccionada."
+    }
+  ],
+  "exercise": {
+    "scenario": "Trabajas en la atención a clientes de una tienda en línea. Tu compañera ya llamó a los clientes cuyos nombres empiezan con letras de la A; a ti te tocan los de la Z hacia atrás, así que necesitas la lista ordenada de Z a A por nombre.",
+    "instructions": [
+      "Haz clic en una celda de la columna Nombre (por ejemplo, A5).",
+      "Practica: en la pestaña Datos pulsa «Ordenar de A a Z» y observa cómo se reacomodan las filas completas (cada cliente conserva su ciudad y su correo).",
+      "Ahora deja la tabla como se necesita: pulsa «Ordenar de Z a A». El estado final debe quedar ordenado de Z a A por Nombre."
+    ],
+    "sheets": [
+      {
+        "name": "Clientes",
+        "widths": { "A": 20, "B": 14, "C": 30 },
+        "rows": [
+          ["Nombre", "Ciudad", "Correo"],
+          ["Valeria Ríos", "Monterrey", "valeria.rios@correo.com"],
+          ["Diego Fuentes", "Guadalajara", "diego.fuentes@correo.com"],
+          ["Marta Espinoza", "Puebla", "marta.espinoza@correo.com"],
+          ["Andrés Cabrera", "Mérida", "andres.cabrera@correo.com"],
+          ["Sofía Delgado", "Querétaro", "sofia.delgado@correo.com"],
+          ["Rubén Salazar", "Toluca", "ruben.salazar@correo.com"],
+          ["Camila Otero", "León", "camila.otero@correo.com"],
+          ["Iván Mendoza", "Tijuana", "ivan.mendoza@correo.com"],
+          ["Lucía Herrera", "Cancún", "lucia.herrera@correo.com"],
+          ["Tomás Aguilar", "Veracruz", "tomas.aguilar@correo.com"],
+          ["Elena Vargas", "Oaxaca", "elena.vargas@correo.com"],
+          ["Pablo Jiménez", "Culiacán", "pablo.jimenez@correo.com"],
+          ["Nadia Castillo", "Hermosillo", "nadia.castillo@correo.com"],
+          ["Óscar Medina", "Durango", "oscar.medina@correo.com"],
+          ["Julia Peña", "Morelia", "julia.pena@correo.com"]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "La tabla está ordenada por Nombre, de Z a A, y cada cliente conserva su ciudad y su correo.",
+        "detail": {
+          "range": "A1:C16",
+          "headers": true,
+          "levels": [ { "column": "A", "direction": "desc" } ],
+          "integrity": true
+        }
+      },
+      {
+        "type": "action",
+        "description": "Ordenaste con las herramientas de la pestaña Datos (botones rápidos o cuadro Ordenar) abarcando la tabla completa.",
+        "detail": { "action": "sort", "rangeCovers": "A1:C16" }
+      }
+    ],
+    "hints": [
+      "Los botones rápidos están en la pestaña Datos: «Ordenar de A a Z» y «Ordenar de Z a A».",
+      "Con una sola celda dentro de la tabla basta; no selecciones una columna completa ni escribas nada.",
+      "Haz clic en cualquier celda de la columna Nombre y pulsa «Ordenar de Z a A». Si el resultado no convence, Ctrl+Z y vuelve a intentarlo."
+    ],
+    "solution": "Haz clic en una celda cualquiera de la columna Nombre y, en la pestaña Datos, pulsa «Ordenar de Z a A». Excel detecta la tabla completa y mueve cada fila entera, de modo que cada cliente conserva su ciudad y su correo."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:C16",
+      "headers": true,
+      "levels": [ { "column": "A", "direction": "desc" } ]
+    }
+  ]
+}

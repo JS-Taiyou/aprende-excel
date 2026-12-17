@@ -1,0 +1,118 @@
+{
+  "id": "filtrar-varios-criterios",
+  "title": "Filtrar por varios criterios a la vez",
+  "summary": "Aplica filtros en varias columnas al mismo tiempo para mostrar solo las filas que cumplen todas las condiciones a la vez.",
+  "level": "intermedio",
+  "category": "ordenar",
+  "duration": 8,
+  "order": 13,
+  "tags": ["filtrar", "filtro", "varios criterios", "múltiples criterios", "autofiltro", "filtro personalizado", "y", "and", "filter", "multiple criteria", "custom filter"],
+  "concepts": ["filtrar", "filtrar-varios-criterios", "filtrar-condiciones"],
+  "prerequisites": ["filtrar-autofiltro"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Un solo criterio no siempre basta. Si pides un listado de reconocimiento para quienes «empiezan con A», incluirías también a quienes apenas vienen a la oficina. Necesitas combinar condiciones: apellido que empiece con A **y** asistencias mayores a 10."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Activa **Datos → Filtro** sobre la tabla.\n2. Abre la flecha de **Apellido**, elige **Filtro personalizado** → **Empieza con** y escribe `A`.\n3. Aplica el primer filtro.\n4. Abre la flecha de **Asistencias**, elige **Filtro personalizado** → **Mayor que** y escribe `10`.\n5. Aplica el segundo filtro.\n\nEn Excel el procedimiento es el mismo: cada columna tiene su propia flecha y sus propias condiciones."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Todos los filtros activos se aplican a la vez: una fila se muestra solo si cumple el filtro de la columna C **y** el de la columna D. El orden en que los añadas no importa. La flecha de una columna con filtro aparece en verde, y puedes quitarlos todos de una sola vez desde la flecha de cualquier columna («Borrar todos los filtros»; en Excel, **Datos** → **Borrar**)."
+    },
+    {
+      "title": "Error común",
+      "text": "No mezcles «Y» y «O» entre columnas. Si necesitas «apellido que empiece con A o con M», eso se resuelve dentro del **Filtro personalizado** de la misma columna Apellido, no poniendo un filtro en una columna y otro en otra.\n\nOjo con el correo: una celda con solo espacios **no está vacía** para el filtro, así que «No vacías» la dejaría pasar. Para eso existe la función `FILTRAR`, que verás en la siguiente lección.",
+      "tip": "Cuando filtres varias columnas, revisa la barra de estado: te dice cuántos registros cumplen todas las condiciones a la vez."
+    }
+  ],
+  "exercise": {
+    "scenario": "Para un listado de reconocimiento necesitas los empleados cuyo apellido empiece con A y que además tengan más de 10 asistencias. La hoja Empleados tiene 15 registros.",
+    "instructions": [
+      "Activa **Datos → Filtro** sobre la tabla A1:E16.",
+      "Filtra la columna **Apellido** con **Filtro personalizado** → **Empieza con** → `A`.",
+      "Filtra la columna **Asistencias** con **Filtro personalizado** → **Mayor que** → `10`.",
+      "Comprueba que los datos originales siguen completos: filtrar solo oculta filas."
+    ],
+    "sheets": [
+      {
+        "name": "Empleados",
+        "widths": { "A": 6, "B": 12, "C": 14, "D": 13, "E": 28 },
+        "rows": [
+          ["ID", "Nombre", "Apellido", "Asistencias", "Correo"],
+          [1, "Rosa", "Aguilar", 12, "rosa.aguilar@correo.mx"],
+          [2, "Andrés", "Bermúdez", 8, "andres.bermudez@correo.mx"],
+          [3, "Lucía", "Cárdenas", 11, "   "],
+          [4, "Alicia", "Duarte", 14, "alicia.duarte@correo.mx"],
+          [5, "Mario", "Escobar", 9, ""],
+          [6, "Ana", "Fuentes", 10, "ana.fuentes@correo.mx"],
+          [7, "Jorge", "Vega", 13, "jorge.vega@correo.mx"],
+          [8, "Elena", "Acosta", 7, "elena.acosta@correo.mx"],
+          [9, "Pablo", "Gutiérrez", 12, "pablo.gutierrez@correo.mx"],
+          [10, "Mariana", "Arana", 15, "mariana.arana@correo.mx"],
+          [11, "Tomás", "Herrera", 9, "tomas.herrera@correo.mx"],
+          [12, "Sofía", "Ibarra", 11, "sofia.ibarra@correo.mx"],
+          [13, "Raúl", "Alcántara", 12, "  "],
+          [14, "Carla", "Jiménez", 8, "carla.jimenez@correo.mx"],
+          [15, "Diego", "Aldana", 11, "diego.aldana@correo.mx"]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "filtered",
+        "description": "Con los dos filtros a la vez (Apellido empieza con A y Asistencias mayor que 10) se ven solo Aguilar, Arana, Alcántara y Aldana.",
+        "detail": {
+          "rangeCovers": "A1:E16",
+          "filters": [
+            { "column": "C", "op": "begins", "value": "A" },
+            { "column": "D", "op": "gt", "value": 10 }
+          ],
+          "visible": [1, 10, 13, 15]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "Los datos siguen completos: filtrar oculta filas, no las borra.",
+        "detail": {
+          "cells": [
+            {
+              "ref": "A1:E16",
+              "value": [
+                "ID", "Nombre", "Apellido", "Asistencias", "Correo",
+                1, "Rosa", "Aguilar", 12, "rosa.aguilar@correo.mx",
+                2, "Andrés", "Bermúdez", 8, "andres.bermudez@correo.mx",
+                3, "Lucía", "Cárdenas", 11, "   ",
+                4, "Alicia", "Duarte", 14, "alicia.duarte@correo.mx",
+                5, "Mario", "Escobar", 9, "",
+                6, "Ana", "Fuentes", 10, "ana.fuentes@correo.mx",
+                7, "Jorge", "Vega", 13, "jorge.vega@correo.mx",
+                8, "Elena", "Acosta", 7, "elena.acosta@correo.mx",
+                9, "Pablo", "Gutiérrez", 12, "pablo.gutierrez@correo.mx",
+                10, "Mariana", "Arana", 15, "mariana.arana@correo.mx",
+                11, "Tomás", "Herrera", 9, "tomas.herrera@correo.mx",
+                12, "Sofía", "Ibarra", 11, "sofia.ibarra@correo.mx",
+                13, "Raúl", "Alcántara", 12, "  ",
+                14, "Carla", "Jiménez", 8, "carla.jimenez@correo.mx",
+                15, "Diego", "Aldana", 11, "diego.aldana@correo.mx"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Activa **Datos → Filtro**; luego configura primero la columna Apellido y después la columna Asistencias.",
+      "En Apellido usa **Filtro personalizado** → **Empieza con** → `A`; en Asistencias, **Mayor que** → `10`.",
+      "Deben quedar visibles los ID 1 (Aguilar), 10 (Arana), 13 (Alcántara) y 15 (Aldana)."
+    ],
+    "solution": "Activa **Datos → Filtro**, filtra **Apellido** con **Empieza con** `A` y luego **Asistencias** con **Mayor que** `10`. Los dos filtros se combinan con Y, así que solo se ven Aguilar, Arana, Alcántara y Aldana."
+  },
+  "solution": [
+    { "op": "filter", "range": "A1:E16" },
+    { "op": "filter", "range": "A1:E16", "column": "C", "conditions": [{ "op": "begins", "value": "A" }] },
+    { "op": "filter", "range": "A1:E16", "column": "D", "conditions": [{ "op": "gt", "value": 10 }] }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "macro-if-color",
+  "title": "If…Then: colorear las filas que cumplen una condición",
+  "summary": "Con If…Then la macro decide: compara existencias contra el mínimo fila por fila y pinta de rojo claro con Interior.Color y RGB solo las filas de los productos que hay que reordenar.",
+  "level": "intermedio",
+  "category": "macros",
+  "duration": 14,
+  "order": 5,
+  "tags": ["macro", "vba", "if", "then", "else", "elseif", "condicional", "colorear filas", "pintar filas", "resaltar filas", "macro para colorear", "interior color", "rgb", "color de celda", "if else vba"],
+  "concepts": ["macro", "vba-if", "vba-color"],
+  "prerequisites": ["macro-for"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "En tu papelería revisas el inventario cada tarde: hay que pedir hoy los productos que quedaron por debajo del mínimo. Con 12 productos puedes mirar fila por fila, comparando existencias contra mínimo — pero ese mismo tanteo con 200 productos no es vida.\n\nLa combinación que necesitas son tres piezas: el bucle `For` visita cada fila, un `If` pregunta «¿existencias < mínimo?» y, cuando la respuesta es sí, `.Interior.Color` pinta la fila completa. Es la rutina que harías tú, escrita una sola vez."
+    },
+    {
+      "title": "If…Then: la macro decide",
+      "text": "Una condición es una pregunta cuya respuesta es sí o no, escrita con los operadores de comparación de VBA: `=` igual, `<>` diferente, `>` mayor que, `<` menor que, `>=` mayor o igual y `<=` menor o igual.\n\nSi la rama cabe en una línea, el If va todo seguido: `If total > 1000 Then MsgBox \"Pide descuento\"`. En cuanto la decisión necesita varias instrucciones — o un «de lo contrario» — conviene la forma en bloque: `If…Then` abre, `Else` cubre el caso contrario, `ElseIf otraCondicion Then` encadena más preguntas, y el bloque siempre cierra con `End If`. Olvidar el cierre es un error de compilación.",
+      "code": "If Cells(i, 2).Value < Cells(i, 3).Value Then\n    ' sí se cumple: pintar la fila\n    Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)\nElse\n    ' no se cumple: no hay que pedirlo\nEnd If",
+      "language": "vba",
+      "tip": "Error común: buscar `==` para comparar. VBA usa un solo `=` para todo: `x = 5` asigna, `If x = 5 Then` compara. El contexto lo desambigua."
+    },
+    {
+      "title": "Varias condiciones: And y Or",
+      "text": "A veces una pregunta no basta: quieres marcar los productos bajo el mínimo **y** de cierto proveedor, o los agotados **o** los dañados. `And` exige que todas las condiciones se cumplan; `Or` basta con que se cumpla una:\n\n`If Cells(i, 2).Value < Cells(i, 3).Value And Cells(i, 4).Value = \"Plumas y Compañía\" Then`\n\nCada lado del `And` o del `Or` es una comparación completa, con sus propios valores. Puedes unir más de dos, y con paréntesis dejas claro el orden: `If (a > 1 And b < 2) Or c = 3 Then`.",
+      "tip": "Error común: escribir `If a = 1 And 2 Then`. El `2` solo no compara nada: cada condición necesita su propia comparación completa (`And b = 2`)."
+    },
+    {
+      "title": "Interior.Color y RGB: pintar celdas",
+      "text": "El relleno de una celda vive en `.Interior.Color`, y el color se arma con `RGB(rojo, verde, azul)`: tres números de 0 a 255 que se mezclan igual que en la paleta de Excel. `RGB(255, 0, 0)` es rojo puro; `RGB(255, 199, 206)` es el rojo claro con que Excel resalta lo que «anda mal», el mismo de los formatos condicionales clásicos.\n\nPara pintar la fila completa en vez de una celda, arma el `Range` con la fila del bucle: `Range(\"A\" & i & \":D\" & i)` — cuando i vale 6 se convierte en `Range(\"A6:D6\")`, de la columna A a la D de esa fila.\n\nExiste también `.Interior.ColorIndex`, que nombra los colores por número de una paleta fija (el 3 es rojo, el 6 es amarillo…). Funciona, pero nadie recuerda que el morado es el 26: con `RGB` el color está a la vista y coincide con el de la paleta de Excel.",
+      "code": "Cells(i, 2).Interior.Color = RGB(255, 199, 206)              ' pinta solo la celda B\nRange(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206) ' pinta la fila completa A:D",
+      "language": "vba",
+      "tip": "El orden de los tres números nunca cambia: rojo, verde, azul. Si la fila sale de otro color, revisa los tres valores antes de sospechar del resto del código."
+    },
+    {
+      "title": "El patrón completo, paso a paso",
+      "text": "Junta las piezas y tienes el patrón «pintar lo que cumple una condición»: el `For` recorre las filas de la tabla y el `If` compara existencias contra mínimo; solo las filas que responden sí reciben el color.\n\nLa mejor forma de verlo funcionar es **Paso a paso**: la línea resaltada entra al `If` en cada fila — y en las que no cumplen salta directo al `End If` sin pintar nada. El panel **Variables** te muestra el valor de `i`, así que en cada paso sabes qué fila se está decidiendo.\n\nUna nota honesta: para una regla simple que deba vivir siempre en la hoja, el **formato condicional** de Excel logra lo mismo sin una línea de código. VBA gana cuando la macro debe correr una sola vez (marcar, avisar y cerrar), cuando la condición es más compleja de lo que el formato condicional acepta, o cuando el mismo recorrido debe hacer más cosas: pintar **y además** armar el pedido.",
+      "code": "Sub Marcar()\n    Dim i As Long\n    For i = 2 To 13\n        If Cells(i, 2).Value < Cells(i, 3).Value Then\n            Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)\n        End If\n    Next i\nEnd Sub",
+      "language": "vba",
+      "tip": "En una tabla que crece, calcula la última fila como en la lección de bucles (`ultima = Cells(Rows.Count, 1).End(xlUp).Row`) y usa `For i = 2 To ultima`: la macro no se quedará corta si agregas productos."
+    }
+  ],
+  "exercise": {
+    "scenario": "Cerraste el mostrador y toca revisar el inventario de la papelería: cada producto tiene sus existencias y el mínimo que conviene tener en estante. La macro debe recorrer la tabla y pintar de rojo claro la fila completa — de la columna A a la D — de todo producto que quedó por debajo del mínimo, para saber qué pedir mañana.",
+    "instructions": [
+      "En Marcar(), recorre la tabla con `For i = 2 To 13 … Next i` (la fila la controla `i`).",
+      "En cada vuelta, compara existencias contra mínimo con `If Cells(i, 2).Value < Cells(i, 3).Value Then` … `End If`.",
+      "Dentro del If, pinta la fila completa: `Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)`.",
+      "Pulsa Ejecutar y revisa la hoja: las filas 6 y 7 quedaron en rojo claro y las demás sin relleno. Después ejecútala Paso a paso y observa cómo el If se salta el pintado en las filas que cumplen."
+    ],
+    "sheets": [
+      {
+        "name": "Inventario",
+        "widths": { "A": 30, "B": 12, "C": 10, "D": 22 },
+        "columnFormats": { "B": "integer", "C": "integer" },
+        "rows": [
+          ["Producto", "Existencias", "Mínimo", "Proveedor"],
+          ["Cuadernos cuadro chico", 45, 20, "Editores Unidos"],
+          ["Lápices HB (docena)", 18, 15, "Lápices de México"],
+          ["Bolígrafos azules", 60, 25, "Plumas y Compañía"],
+          ["Gomas de borrar", 30, 12, "Escolar Importado"],
+          ["Plumas de tinta negra", 8, 20, "Plumas y Compañía"],
+          ["Hojas bond tamaño carta (resma)", 5, 10, "Papelera del Centro"],
+          ["Clips surtidos (caja)", 22, 10, "Escolar Importado"],
+          ["Pegamento en barra", 26, 15, "Adhesivos Nacionales"],
+          ["Tijeras escolares", 14, 8, "Ferro Núñez"],
+          ["Marcadores de colores", 19, 12, "Plumas y Compañía"],
+          ["Sacapuntas metálicos", 31, 10, "Ferro Núñez"],
+          ["Reglas de plástico 30 cm", 16, 8, "Escolar Importado"]
+        ]
+      }
+    ],
+    "vba": { "initialCode": "Sub Marcar()\n\nEnd Sub", "entryPoint": "Marcar" },
+    "checks": [
+      {
+        "type": "format",
+        "description": "Las filas 6 y 7 — plumas de tinta negra y hojas bond — quedaron con relleno rojo claro en A:D.",
+        "detail": { "range": "A6:D7", "fill": "#FFC7CE" }
+      },
+      {
+        "type": "format",
+        "description": "Las filas de arriba (A2:D5) quedaron sin relleno: sus existencias alcanzan el mínimo.",
+        "detail": { "range": "A2:D5", "fill": "none" }
+      },
+      {
+        "type": "format",
+        "description": "Las filas de abajo (A8:D13) quedaron sin relleno: sus existencias alcanzan el mínimo.",
+        "detail": { "range": "A8:D13", "fill": "none" }
+      },
+      {
+        "type": "code",
+        "description": "La macro decide con If…Then y pinta con Interior.Color.",
+        "detail": { "contains": ["If", "Then", "Interior"], "notContains": [] }
+      },
+      {
+        "type": "action",
+        "description": "Ejecutas la macro y termina sin errores.",
+        "detail": { "action": "macro" }
+      }
+    ],
+    "hints": [
+      "El bucle da la fila y el If decide: dentro de `For i = 2 To 13`, compara la columna B (existencias) contra la C (mínimo).",
+      "El bloque es `If Cells(i, 2).Value < Cells(i, 3).Value Then` … `End If`; la instrucción que pinta va entre ambas líneas, así solo corre cuando se cumple la condición.",
+      "La línea que pinta la fila completa: `Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)`."
+    ],
+    "solution": "Con For i = 2 To 13 recorre la tabla y con If Cells(i, 2).Value < Cells(i, 3).Value Then pregunta si las existencias quedaron bajo el mínimo. Cuando se cumple, Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206) pinta la fila completa de rojo claro; las demás filas no se tocan y quedan sin relleno."
+  },
+  "solution": [
+    {
+      "op": "vba",
+      "code": "Sub Marcar()\n    Dim i As Long\n    For i = 2 To 13\n        If Cells(i, 2).Value < Cells(i, 3).Value Then\n            Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)\n        End If\n    Next i\nEnd Sub"
+    },
+    { "op": "runMacro", "name": "Marcar" }
+  ]
+}

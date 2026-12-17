@@ -1,0 +1,109 @@
+{
+  "id": "fecha-partes",
+  "title": "DIA, MES, AÑO y FECHA: desarmar y armar fechas",
+  "summary": "Separa una fecha en año, mes y día con AÑO, MES y DIA, y vuelve a armarla con FECHA. FECHA también corrige desbordes: el mes 13 se derrama al año siguiente.",
+  "level": "basico",
+  "category": "texto-fechas",
+  "duration": 8,
+  "order": 6,
+  "tags": ["año", "mes", "día", "fecha", "year", "month", "day", "separar fecha", "armar fecha", "partes de una fecha", "primer día del mes"],
+  "concepts": ["funciones-fecha"],
+  "prerequisites": ["fecha-hoy"],
+  "steps": [
+    {
+      "title": "El problema: agrupar sin poder ver el mes",
+      "text": "Para el cierre necesitas agrupar por año y por mes, pero la nómina trae una sola columna de fechas. Un filtro por «los de marzo» es imposible sobre `15/03/2025`: primero hay que **desarmar** la fecha en sus partes. Y de paso verás cómo **armarla** de nuevo."
+    },
+    {
+      "title": "Desarmar: AÑO, MES y DIA",
+      "code": "=AÑO(A2)",
+      "language": "formula",
+      "text": "Tres funciones, un argumento: la fecha.\n\n- `AÑO` (YEAR) devuelve el año: `=AÑO(A2)` → 2025.\n- `MES` (MONTH) el mes, del 1 al 12: `=MES(A2)` → 3.\n- `DIA` (DAY) el día del mes: `=DIA(A2)` → 15.\n\nCada parte es un **número**, listo para filtrar, contar o agrupar: los «marzos» de distintos años ya no se confunden porque el año va aparte."
+    },
+    {
+      "title": "Armar: FECHA",
+      "code": "=FECHA(B2;C2;D2)",
+      "language": "formula",
+      "text": "`FECHA(año; mes; día)` hace lo contrario: junta tres números y devuelve una fecha de verdad (un número de serie, no un texto).\n\nSu superpoder es **corregir desbordes**: `=FECHA(2025;13;1)` no da error, devuelve el 01/01/2026 — el mes 13 «se derrama» al año siguiente. Y el día 0 es el anterior al 1: `=FECHA(2025;3;0)` da el 28/02/2025, el último día de febrero."
+    },
+    {
+      "title": "El truco del primer día del mes",
+      "code": "=FECHA(AÑO(A2);MES(A2);1)",
+      "language": "formula",
+      "text": "Combinando ambas ideas: `=FECHA(AÑO(A2);MES(A2);1)` devuelve el día 1 del mes de cada fecha. Es la clave para agrupar por mes o para vencimientos que caen a inicio de mes.",
+      "tip": "El resultado de FECHA sale como número (45731): aplica formato de fecha a la columna para verlo como fecha."
+    }
+  ],
+  "exercise": {
+    "scenario": "Para el cierre de nómina hay que separar la columna de fechas en año, mes y día, y comprobar que esas tres partes vuelven a armar la fecha original con FECHA.",
+    "instructions": [
+      "En B2 extrae el año de la fecha (A2) con AÑO. Rellena hasta B11.",
+      "En C2 extrae el mes con MES y en D2 el día con DIA. Rellena ambas hasta la fila 11.",
+      "En E2 reconstruye la fecha completa con FECHA a partir de B2, C2 y D2. Rellena hasta E11.",
+      "E muestra números: selecciona E2:E11 y aplica formato de fecha."
+    ],
+    "sheets": [
+      {
+        "name": "Nómina",
+        "widths": { "A": 14, "B": 10, "C": 10, "D": 10, "E": 18 },
+        "rows": [
+          ["Fecha", "Año", "Mes", "Día", "Fecha reconstruida"],
+          [{ "v": "15/03/2025", "format": "date" }, null, null, null, null],
+          [{ "v": "08/11/2024", "format": "date" }, null, null, null, null],
+          [{ "v": "27/01/2025", "format": "date" }, null, null, null, null],
+          [{ "v": "02/07/2023", "format": "date" }, null, null, null, null],
+          [{ "v": "19/12/2024", "format": "date" }, null, null, null, null],
+          [{ "v": "30/06/2025", "format": "date" }, null, null, null, null],
+          [{ "v": "05/02/2026", "format": "date" }, null, null, null, null],
+          [{ "v": "23/09/2024", "format": "date" }, null, null, null, null],
+          [{ "v": "11/05/2025", "format": "date" }, null, null, null, null],
+          [{ "v": "28/10/2023", "format": "date" }, null, null, null, null]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "B2:B11 extrae el año con AÑO.",
+        "detail": { "cells": [ { "ref": "B2:B11", "formula": true, "uses": ["AÑO"], "template": "=AÑO(A2)", "value": [2025, 2024, 2025, 2023, 2024, 2025, 2026, 2024, 2025, 2023] } ] }
+      },
+      {
+        "type": "cells",
+        "description": "C2:C11 y D2:D11 extraen el mes y el día.",
+        "detail": {
+          "cells": [
+            { "ref": "C2:C11", "formula": true, "uses": ["MES"], "template": "=MES(A2)", "value": [3, 11, 1, 7, 12, 6, 2, 9, 5, 10] },
+            { "ref": "D2:D11", "formula": true, "uses": ["DIA"], "template": "=DIA(A2)", "value": [15, 8, 27, 2, 19, 30, 5, 23, 11, 28] }
+          ]
+        }
+      },
+      {
+        "type": "cells",
+        "description": "E2:E11 reconstruye la fecha con FECHA a partir de las tres partes.",
+        "detail": { "cells": [ { "ref": "E2:E11", "formula": true, "uses": ["FECHA"], "template": "=FECHA(B2;C2;D2)", "value": [45731, 45604, 45684, 45109, 45645, 45838, 46058, 45558, 45788, 45227] } ] }
+      },
+      {
+        "type": "format",
+        "description": "E2:E11 tiene formato de fecha, no número.",
+        "detail": { "range": "E2:E11", "format": "date" }
+      }
+    ],
+    "hints": [
+      "Las tres funciones reciben la fecha completa: la celda A de cada fila.",
+      "En B2 es `=AÑO(A2)`, en C2 `=MES(A2)` y en D2 `=DIA(A2)`.",
+      "FECHA(año; mes; día): en E2 es `=FECHA(B2;C2;D2)`. Después, formato de fecha para E2:E11."
+    ],
+    "solution": "En B2 `=AÑO(A2)`, en C2 `=MES(A2)` y en D2 `=DIA(A2)`, rellenando hasta la fila 11; en E2 `=FECHA(B2;C2;D2)`, rellenada hasta E11 y con formato de fecha."
+  },
+  "solution": [
+    { "op": "write", "cell": "B2", "value": "=AÑO(A2)" },
+    { "op": "fill", "from": "B2", "to": "B11" },
+    { "op": "write", "cell": "C2", "value": "=MES(A2)" },
+    { "op": "fill", "from": "C2", "to": "C11" },
+    { "op": "write", "cell": "D2", "value": "=DIA(A2)" },
+    { "op": "fill", "from": "D2", "to": "D11" },
+    { "op": "write", "cell": "E2", "value": "=FECHA(B2;C2;D2)" },
+    { "op": "fill", "from": "E2", "to": "E11" },
+    { "op": "format", "range": "E2:E11", "format": "date" }
+  ]
+}

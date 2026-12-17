@@ -1,0 +1,100 @@
+{
+  "id": "ordenar-numeros",
+  "title": "Ordenar números: de menor a mayor y de mayor a menor",
+  "summary": "Ordena una columna de números de menor a mayor o de mayor a menor para ver primero los valores más altos, y aprende a detectar los números guardados como texto que arruinan el orden.",
+  "level": "basico",
+  "category": "ordenar",
+  "duration": 7,
+  "order": 2,
+  "tags": ["ordenar", "ordenar números", "de menor a mayor", "de mayor a menor", "números como texto", "mayores primero", "sort numbers", "sort descending", "top ventas"],
+  "concepts": ["ordenar", "ordenar-numeros", "ordenar-desc"],
+  "prerequisites": ["ordenar-basico"],
+  "steps": [
+    {
+      "title": "El problema",
+      "text": "Con los números pasa algo curioso. Si Excel ordenara «2», «10» y «100» como texto, compararía letra por letra y el resultado sería 10, 100, 2: primero el «1», después el «2». Pero Excel sabe que esas celdas son números y los compara **por su valor**: 2, 10, 100.\n\nCuando quieres ver **primero lo más alto** —los productos más vendidos, las facturas más caras— necesitas el orden **De mayor a menor**. Y cuando buscas lo más barato o lo más bajo, **De menor a mayor**."
+    },
+    {
+      "title": "Cómo se hace",
+      "text": "1. Haz clic en una celda dentro de la tabla.\n2. Ve a **Datos** → **Ordenar** y marca **Mis datos tienen encabezados**.\n3. En **Ordenar por** elige la columna de números (aquí, **Importe**).\n4. En el orden elige **De mayor a menor** y pulsa **Aceptar**.\n\nSi el único criterio es esa columna, también funciona el botón rápido **De mayor a menor** de la pestaña **Datos**, con una celda de la columna Importe seleccionada."
+    },
+    {
+      "title": "Cómo funciona por dentro",
+      "text": "Excel compara valores, no apariencias: que un importe se muestre como $5,670 no cambia nada, por dentro es 5670. En el orden de Excel los números van antes que el texto, y entre números manda la matemática: 28 < 85 < 2450 < 5670.\n\nCon un solo criterio, el orden queda decidido solo por esa columna; si dos filas empatan, Excel deja primero la que ya estaba antes. Por eso, mientras los importes no se repitan, el resultado es siempre el mismo.",
+      "tip": "El formato (moneda, separador de miles) es solo apariencia: ordenar siempre usa el valor de la celda."
+    },
+    {
+      "title": "Error común: números guardados como texto",
+      "text": "A veces un importe llega de otro sistema y Excel lo guarda como texto. Se delata porque queda **alineado a la izquierda** (los números de verdad se alinean a la derecha) y suele traer un pequeño triángulo verde en la esquina.\n\nAl ordenar, ese texto se compara letra por letra: «1000» va antes que «25», porque «1» va antes que «2», y tu ranking se arruina. Para confirmarlo, basta mirar la alineación; para arreglarlo, selecciona las celdas afectadas y usa el aviso que aparece junto a ellas («Convertir en número»), o vuelve a capturarlas sin espacios ni comillas.",
+      "tip": "Antes de ordenar cifras importantes, mira la columna: números alineados a la izquierda = sospecha de texto."
+    }
+  ],
+  "exercise": {
+    "scenario": "Tu supervisora quiere el reporte de ventas del mes con los productos que más facturaron arriba de la lista, para revisar primero lo que más importa.",
+    "instructions": [
+      "Haz clic en una celda dentro de la tabla (por ejemplo, B6).",
+      "Ve a Datos → Ordenar y marca «Mis datos tienen encabezados».",
+      "Usa un solo criterio: Ordenar por Importe, orden De mayor a menor. No agregues más niveles.",
+      "Pulsa Aceptar: el importe más alto debe quedar en la primera fila de datos y cada producto debe conservar su categoría."
+    ],
+    "sheets": [
+      {
+        "name": "Ventas",
+        "widths": { "A": 28, "B": 14, "C": 12 },
+        "columnFormats": { "C": "currency" },
+        "rows": [
+          ["Producto", "Categoría", "Importe"],
+          ["Silla de oficina", "Mobiliario", 2450],
+          ["Caja de bolígrafos", "Escritura", 85],
+          ["Monitor LED 22 pulgadas", "Cómputo", 4399],
+          ["Grapadora metálica", "Oficina", 149],
+          ["Papel bond carta (500 hojas)", "Papelería", 210],
+          ["Teclado inalámbrico", "Cómputo", 899],
+          ["Archivador de 3 cajones", "Mobiliario", 3180],
+          ["Tijeras de acero", "Oficina", 56],
+          ["Borrador de pizarra", "Papelería", 32],
+          ["Impresora multifuncional", "Cómputo", 5670],
+          ["Cinta adhesiva", "Oficina", 28],
+          ["Escritorio de pino", "Mobiliario", 4320],
+          ["Marcadores de colores", "Escritura", 118],
+          ["Calculadora científica", "Cómputo", 375],
+          ["Perforadora de papel", "Oficina", 97],
+          ["Lámpara de escritorio", "Mobiliario", 460],
+          ["Cuaderno profesional", "Papelería", 45],
+          ["Mouse óptico", "Cómputo", 265]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "sorted",
+        "description": "Las filas están ordenadas por Importe, de mayor a menor, y cada producto conserva su categoría.",
+        "detail": {
+          "range": "A1:C19",
+          "headers": true,
+          "levels": [ { "column": "C", "direction": "desc" } ],
+          "integrity": true
+        }
+      },
+      {
+        "type": "action",
+        "description": "Ordenaste con las herramientas de la pestaña Datos abarcando la tabla completa.",
+        "detail": { "action": "sort", "rangeCovers": "A1:C19" }
+      }
+    ],
+    "hints": [
+      "Un solo criterio: en el cuadro Ordenar, la columna Importe con orden De mayor a menor.",
+      "Marca «Mis datos tienen encabezados» para que los títulos no entren al orden.",
+      "Datos → Ordenar; nivel: Importe → De mayor a menor; Aceptar. Al terminar, la primera fila de datos debe ser la impresora multifuncional."
+    ],
+    "solution": "Datos → Ordenar. Marca «Mis datos tienen encabezados». Nivel: Importe, De mayor a menor. Aceptar: los importes más altos quedan arriba y cada producto conserva su categoría."
+  },
+  "solution": [
+    {
+      "op": "sort",
+      "range": "A1:C19",
+      "headers": true,
+      "levels": [ { "column": "C", "direction": "desc" } ]
+    }
+  ]
+}
