@@ -134,16 +134,26 @@ export default function App() {
   // La búsqueda vive en la raíz para que la cabecera y la portada compartan la misma consulta.
   const search = useSearch(data.catalog, levels, categories);
   const route = useRoute();
+  const [submittedQuery, setSubmittedQuery] = useState('');
 
   const openLesson = (id: string) => navigate(`/leccion/${id}`);
   const goHome = () => {
     if (route.view !== 'home') navigate('/');
   };
+  const onSubmitSearch = () => {
+    setSubmittedQuery(search.query.trim());
+    goHome();
+  };
 
-  // Al escribir en el buscador desde otra vista se vuelve al catálogo con los resultados.
+  // Al escribir en el buscador desde otra vista se vuelve al catálogo.
   useEffect(() => {
     if (route.view !== 'home' && search.query.trim()) navigate('/');
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search.query]);
+
+  // Al borrar la consulta se restablece el modo resultados.
+  useEffect(() => {
+    if (search.query.trim() === '') setSubmittedQuery('');
   }, [search.query]);
 
   // Atajo global para enfocar el buscador de la cabecera: Ctrl/Cmd+K o '/' fuera de un campo.
@@ -179,7 +189,7 @@ export default function App() {
             </span>
             <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:inline">Aprende Excel</span>
           </button>
-          <SearchBox query={search.query} onQueryChange={search.setQuery} results={search.results} searching={search.searching} onOpenLesson={openLesson} onSubmit={goHome} />
+          <SearchBox query={search.query} onQueryChange={search.setQuery} results={search.results} searching={search.searching} onOpenLesson={openLesson} onSubmit={onSubmitSearch} />
           <Button type="button" variant="ghost" size="sm" className="gap-1.5 font-normal text-muted-foreground hover:text-foreground" onClick={() => navigate('/explicar')}>
             <WandSparkles className="size-3.5" />
             <span className="hidden md:inline">Explicar fórmula</span>
@@ -198,7 +208,7 @@ export default function App() {
           ) : route.view === 'explain' ? (
             <ExplainPage />
           ) : (
-            <Home data={data} search={search} levels={levels} setLevels={setLevels} categories={categories} setCategories={setCategories} onOpenLesson={openLesson} onOpenExplain={() => navigate('/explicar')} />
+            <Home data={data} search={search} levels={levels} setLevels={setLevels} categories={categories} setCategories={setCategories} onOpenLesson={openLesson} onOpenExplain={() => navigate('/explicar')} resultsRequested={submittedQuery !== ''} onSubmitSearch={onSubmitSearch} />
           )}
         </main>
       </div>

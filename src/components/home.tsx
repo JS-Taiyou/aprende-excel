@@ -27,6 +27,10 @@ export interface HomeProps {
   onOpenLesson: (id: string) => void;
   /** Abre el explicador de fórmulas. */
   onOpenExplain: () => void;
+  /** Si el usuario ha pedido explícitamente ver resultados. */
+  resultsRequested: boolean;
+  /** Acción de submit que fija la consulta pedida y vuelve al inicio. */
+  onSubmitSearch: () => void;
 }
 
 /** Botón primario con el acento verde de Excel. */
@@ -183,11 +187,12 @@ function CatalogRail({ data, onOpenExplain }: {
   );
 }
 
-function CatalogView({ data, search, onOpenLesson, onOpenExplain }: {
+function CatalogView({ data, search, onOpenLesson, onOpenExplain, onSubmitSearch }: {
   data: AppData;
   search: SearchState;
   onOpenLesson: (id: string) => void;
   onOpenExplain: () => void;
+  onSubmitSearch: () => void;
 }) {
   const meta = data.meta;
   if (!meta) return null;
@@ -209,7 +214,7 @@ function CatalogView({ data, search, onOpenLesson, onOpenExplain }: {
             results={search.results}
             searching={search.searching}
             onOpenLesson={onOpenLesson}
-            onSubmit={() => {}}
+            onSubmit={onSubmitSearch}
             size="lg"
             autoFocus
             placeholder="Escribe lo que quieres hacer en Excel…"
@@ -523,9 +528,9 @@ function ResultsView({ data, search, levels, setLevels, categories, setCategorie
 // ─────────── componente principal ───────────
 
 export function Home(props: HomeProps): ReactNode {
-  const { data, search, levels, setLevels, categories, setCategories, onOpenLesson, onOpenExplain } = props;
+  const { data, search, levels, setLevels, categories, setCategories, onOpenLesson, onOpenExplain, resultsRequested, onSubmitSearch } = props;
   const filtersActive = levels.length > 0 || categories.length > 0;
-  const resultsMode = search.query.trim() !== '' || filtersActive;
+  const resultsMode = resultsRequested || filtersActive;
 
   return (
     <div className="relative min-h-0 flex-1">
@@ -553,7 +558,7 @@ export function Home(props: HomeProps): ReactNode {
           />
         </div>
       ) : (
-        <CatalogView data={data} search={search} onOpenLesson={onOpenLesson} onOpenExplain={onOpenExplain} />
+        <CatalogView data={data} search={search} onOpenLesson={onOpenLesson} onOpenExplain={onOpenExplain} onSubmitSearch={onSubmitSearch} />
       )}
     </div>
   );
