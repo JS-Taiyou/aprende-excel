@@ -1,13 +1,14 @@
 /**
- * Conexión con Postgres a través de Drizzle. Un cliente por proceso (Node) o por
- * aislado (Worker); en producción la URL viene de `DATABASE_URL` o del binding Hyperdrive.
+ * Conexión con Postgres a través de Drizzle. Node mantiene un cliente por proceso; el Worker
+ * usa `pg.Client` por solicitud (ver `entries/workers.ts`) para no cruzar sockets entre requests.
  */
 import { sql } from 'drizzle-orm';
-import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
+import { drizzle } from 'drizzle-orm/postgres-js';
+import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
 import postgres from 'postgres';
 import * as schema from './schema';
 
-export type Db = PostgresJsDatabase<typeof schema>;
+export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 let current: { url: string; db: Db; client: postgres.Sql } | null = null;
 

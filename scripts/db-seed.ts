@@ -108,7 +108,8 @@ async function main() {
   console.log(`Conceptos: ${vocab.length}`);
   const orphan = await db.execute(sql`SELECT l.id FROM lessons l WHERE NOT EXISTS (SELECT 1 FROM concepts c WHERE c.id = ANY(l.concepts)) LIMIT 5`) as Array<{ id: string }>;
   if (orphan.length) console.log(`Aviso: lecciones con conceptos que no están en el vocabulario: ${orphan.map(o => o.id).join(', ')}`);
-  if (list.some(l => l.exercise) && !(await db.execute(sql`SELECT 1 FROM information_schema.tables WHERE table_name = 'lesson_embeddings'`)).length) {
+  const embeddingTable = await db.execute(sql`SELECT 1 FROM information_schema.tables WHERE table_name = 'lesson_embeddings'`) as unknown as Array<unknown>;
+  if (list.some(l => l.exercise) && !embeddingTable.length) {
     console.log('Nota: sin tabla de embeddings (pgvector no instalado). La búsqueda semántica quedará desactivada.');
   }
   await closeDb();
