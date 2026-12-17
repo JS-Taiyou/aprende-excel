@@ -18,9 +18,10 @@
   },
   "observability": {
     "enabled": true
-  }
-  // PRODUCCIÓN: cuando exista la base de datos en Neon, crea el Hyperdrive y añádelo:
-  //   npx wrangler hyperdrive create aprende-excel-db --connection-string="<url de Neon>"
-  //   "hyperdrive": [{ "name": "HYPERDRIVE", "id": "<id que devuelva el comando>" }]
+  },
+  // Producción: pooling y conexiones seguras a Neon sin compartir sockets entre solicitudes.
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "96c795ba08be419d8ee2b38f030c1031" }
+  ]
   // Secretos (npx wrangler secret put ADMIN_SECRET): solo hacen falta para /api/admin/reindex.
 }

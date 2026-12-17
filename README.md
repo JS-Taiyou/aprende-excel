@@ -137,26 +137,28 @@ npm run db:seed
 
 ## Despliegue (Cloudflare Workers + Neon)
 
-La publicación usa **Neon directo**: Hyperdrive no es necesario (se puede añadir después). El dominio
-de producción es **aprendeexcel.jorjoso.dev**, dentro de la misma zona de Cloudflare que alapar.
+La publicación usa **Hyperdrive** para conectar el Worker con Neon: evita compartir sockets TCP entre
+solicitudes y gestiona el pooling. El API local de Node puede seguir usando la URL de Neon directamente.
+El dominio de producción es **aprendeexcel.jorjoso.dev**, dentro de la misma zona de Cloudflare que alapar.
 
 1. Crea la base en Neon y guarda su cadena en `.dev.vars` como `DATABASE_URL`.
 2. Aplica migraciones y carga contenido: `npm run db:setup && npm run db:seed`.
 3. En GitHub, configura estos secretos del repositorio:
    - `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (para `cf deploy`).
-   - `DATABASE_URL` (para la siembra y el Worker; usa la cadena **pooled** de Neon).
+   - `DATABASE_URL` (para la siembra y como respaldo directo; usa la cadena **pooled** de Neon).
    - `DATABASE_URL_UNPOOLED` (recomendado para migraciones; si falta, se usa la anterior).
    - `ADMIN_SECRET` (opcional, solo si vas a calcular embeddings con `/api/admin/reindex`).
 4. Cada `push` a `main` ejecuta typecheck, verificación de lecciones, pruebas y build; si todo pasa,
    aplica migraciones/siembra y despliega. También puedes lanzarlo con **Run workflow**.
 
-`cloudflare.config.ts` declara el dominio personalizado y los bindings secretos. La zona
-`jorjoso.dev` debe estar en la misma cuenta de Cloudflare. El workflow sube los secretos con
-`cf deploy --secrets-file`, sin escribirlos en el repositorio.
+`cloudflare.config.ts` declara el dominio personalizado, Hyperdrive y los bindings secretos. La zona
+`jorjoso.dev` debe estar en la misma cuenta de Cloudflare. Después de cada despliegue, el workflow
+publica los secretos con `wrangler secret put`, sin escribirlos en el repositorio.
 
-Para publicar manualmente: `npx cf auth login` y `npm run deploy -- --secrets-file .dev.vars`.
-El script compila y ejecuta `cf deploy --prebuilt`. `wrangler.jsonc` se conserva solo para comandos
-compatibles de Wrangler; la compilación y el despliegue usan `cloudflare.config.ts` y `cf`.
+Para publicar manualmente: `npx cf auth login`, `npm run deploy` y, si cambiaron los secretos,
+`printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL --name aprende-excel`.
+El script compila y ejecuta `cf deploy --prebuilt`. `wrangler.jsonc` complementa la configuración para
+Hyperdrive y comandos de Wrangler; la compilación y el despliegue usan `cloudflare.config.ts` y `cf`.
 
 ## Limitaciones conocidas
 

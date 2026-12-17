@@ -1,6 +1,6 @@
 /**
  * Punto de entrada de Cloudflare Workers. En producción la base de datos llega por
- * `DATABASE_URL` (Neon directo) o, si se configura después, por el binding HYPERDRIVE.
+ * Hyperdrive; `DATABASE_URL` queda como alternativa para pruebas locales del Worker.
  */
 import { createApp, type AppDeps } from '../app';
 import { getDb } from '../db/client';

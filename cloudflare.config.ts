@@ -23,11 +23,11 @@ export default defineConfig({
 		domains: ["aprendeexcel.jorjoso.dev"],
 		env: {
 			AI: bindings.ai({}),
-			// Neon directo: no hace falta Hyperdrive. Los valores se suben con --secrets-file en CI.
+			// Hyperdrive evita reutilizar sockets TCP entre solicitudes del Worker y gestiona el pooling de Neon.
+			HYPERDRIVE: bindings.hyperdrive({ id: "96c795ba08be419d8ee2b38f030c1031" }),
+			// Respaldo opcional para pruebas; Node local sigue usando esta URL directamente.
 			DATABASE_URL: bindings.secret(),
 			ADMIN_SECRET: bindings.secret(),
-			// Alternativa opcional para más adelante:
-			// HYPERDRIVE: bindings.hyperdrive({ id: "<id-de-hyperdrive>" }),
 		},
 	},
 });
