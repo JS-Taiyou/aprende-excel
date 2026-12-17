@@ -27,6 +27,20 @@ const app = createApp({
   exposeErrors: true,
 });
 
-serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, info => {
+const server = serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, info => {
   console.log(`API de Aprende Excel en http://127.0.0.1:${info.port}`);
 });
+
+// Node 24+ en Windows: `destroySoon()` hace end() y destroy() en cuanto termina el write. Para una
+// respuesta con `Connection: close` (lo que envía el proxy de Vite, que abre una conexión por petición)
+// el destroy inmediato descarta la respuesta aún en el búfer del kernel y el cliente recibe un RST
+// (read ECONNRESET → 502 en el navegador, aunque el API esté funcionando). Cerramos solo con end()
+// y dejamos que el FIN salga solo: medición local, 26 fallos de 150 → 0.
+if (typeof server.on === 'function') {
+  server.on('connection', (socket: { writable: boolean; end: () => void; destroy: () => void; destroySoon: () => void }) => {
+    socket.destroySoon = function (this: typeof socket) {
+      if (this.writable) this.end();
+      else this.destroy();
+    };
+  });
+}

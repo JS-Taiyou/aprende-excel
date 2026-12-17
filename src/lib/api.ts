@@ -59,16 +59,50 @@ export function userId(): string {
   return id;
 }
 
+/** Intentos extra cuando el API tarda un instante en contestar (p. ej. se está reiniciando en desarrollo). */
+const RETRY_DELAYS_MS = [350, 900];
+
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/** true si la petición se puede repetir sin efectos secundarios (todas las de este cliente lo son). */
+function isRepeatable(method: string): boolean {
+  return method === 'GET' || method === 'PUT' || method === 'HEAD';
+}
+
+/**
+ * Petición al API con reintentos acotados: si la red falla o el servidor responde 502/503/504
+ * (el proxy de Vite mientras el API de desarrollo arranca), espera un poco y vuelve a intentar,
+ * hasta dos veces. Nunca repite una petición que el servidor ya procesó con otro error.
+ */
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    ...init,
-    headers: { 'content-type': 'application/json', 'x-user-id': userId(), ...(init?.headers ?? {}) },
-  });
-  if (!res.ok) {
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const attempts = isRepeatable(method) ? RETRY_DELAYS_MS.length + 1 : 1;
+  let lastError: Error | null = null;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    let res: Response;
+    try {
+      res = await fetch(`/api${path}`, {
+        ...init,
+        headers: { 'content-type': 'application/json', 'x-user-id': userId(), ...(init?.headers ?? {}) },
+      });
+    } catch (error) {
+      // Fallo de red (API apagado o reiniciando): vale la pena reintentar.
+      lastError = error instanceof Error ? error : new Error(String(error));
+      continue;
+    }
+    if (res.ok) return (await res.json()) as T;
     const body = (await res.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(body?.error ?? `El servidor respondió ${res.status}.`);
+    const message = body?.error ?? `El servidor respondió ${res.status}.`;
+    if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < attempts - 1) {
+      lastError = new Error(message);
+      continue;
+    }
+    throw new Error(message);
   }
-  return (await res.json()) as T;
+  throw lastError ?? new Error('No se pudo contactar el servidor.');
 }
 
 function buildQuery(params: Record<string, string | string[] | undefined>): string {
