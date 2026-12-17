@@ -474,6 +474,15 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
                           drag.moved = true;
                           session.select({ r1: Math.min(drag.start.row, pos.row), r2: Math.max(drag.start.row, pos.row), c1: Math.min(drag.start.col, pos.col), c2: Math.max(drag.start.col, pos.col) }, drag.start);
                         }}
+                        onDoubleClick={event => {
+                          event.preventDefault();
+                          if (!editing || posToAddress(pos) === editing.address) return;
+                          // Guardar el borrador actual; si es válido, pasar a editar la celda pulsada.
+                          if (commit('none')) {
+                            session.select(cellBox(pos), pos);
+                            startEdit(pos);
+                          }
+                        }}
                       >
                         {display}
                         {filterable && (
