@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { colToLetters, inRange, union, type Pos, type RangeRef } from '../../engine/model/refs';
+import { colToLetters, inRange, rangeAddress, union, type Pos, type RangeRef } from '../../engine/model/refs';
 import { cellDisplay, getCell } from '../../engine/model/sheet';
 import { columnHasFilter, hiddenRows } from '../../engine/model/filter';
 import { functionCatalog, resolveFunction, type FnDef } from '../../engine/evaluator/functions';
@@ -14,6 +14,9 @@ import type { Sheet } from '../../engine/model/types';
 import type { ExerciseSession } from '../../engine/retos/session';
 import { useExcelT } from '../../lib/use-t';
 import { ChartLayer } from './chart-view';
+import { ColorizedInput } from './colorized-input';
+import { findFormulaRefs } from './ref-highlights';
+import { applyPointReference, type PointInsertion } from './point-edit';
 
 export interface EditorState {
   address: string;
@@ -184,10 +187,16 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
   const [fillTarget, setFillTarget] = useState<Pos | null>(null);
   const [suggestions, setSuggestions] = useState<FnDef[]>([]);
   const [activeSuggestion, setActiveSuggestion] = useState(0);
+  /** Arrastre en modo punto: mientras se edita, arrastrar sobre celdas inserta un rango (B2:B9) en lugar de una celda. */
+  const pointRef = useRef<{ start: Pos; last: PointInsertion } | null>(null);
+  /** Última referencia insertada en modo punto: persiste tras mouseup para poder reemplazarla en la siguiente selección. */
+  const lastPointRef = useRef<PointInsertion | null>(null);
 
   // Las filas ocultas se derivan del autofiltro en cada repintado (barato: ≤ 200 filas).
   const { colX, rowY, totalWidth, totalHeight, hidden } = gridMetrics(sheet, hiddenRows(sheet));
   const autoFilter = sheet.autoFilter;
+  // Referencias de la fórmula en edición: se pintan de color en la cuadrícula y en el editor.
+  const refs = useMemo(() => (editing ? findFormulaRefs(editing.draft, sheet.name, sheet.rowCount) : []), [editing?.draft, sheet.name, sheet.rowCount, !!editing]);
 
   const { selection, anchor } = session;
   const selectionBox = fillTarget ? union(selection, cellBox(fillTarget)) : selection;
@@ -211,6 +220,8 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
     const draft = initial ?? existing;
     setSuggestions([]);
     setEditing({ address: posToAddress(pos), draft, caret: initial ? 1 : draft.length });
+    pointRef.current = null;
+    lastPointRef.current = null;
     if (initial) scrollRef.current?.querySelector<HTMLInputElement>('.xl-cell-input')?.focus();
   };
 
@@ -223,12 +234,20 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
   }, [editing?.address, editing?.bar]);
 
   useEffect(() => {
+    if (!editing) {
+      pointRef.current = null;
+      lastPointRef.current = null;
+    }
+  }, [editing]);
+
+  useEffect(() => {
     const up = () => {
       const drag = dragRef.current;
       if (drag && !drag.moved && drag.previous.anchor.row === drag.start.row && drag.previous.anchor.col === drag.start.col && drag.previous.selection.r1 === drag.previous.selection.r2 && drag.previous.selection.c1 === drag.previous.selection.c2) {
         startEdit(drag.start);
       }
       dragRef.current = null;
+      pointRef.current = null;
       if (fillRef.current && fillTarget) {
         const target = union(selection, cellBox(fillTarget));
         if (!(target.r1 === selection.r1 && target.c1 === selection.c1 && target.r2 === selection.r2 && target.c2 === selection.c2)) session.fill(selection, target);
@@ -261,6 +280,7 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
     }
     if (mod && key.toLowerCase() === 'y') return void (event.preventDefault(), onKeyCommand('redo'));
     if (mod && key.toLowerCase() === 'b') return void (event.preventDefault(), session.format(selection, { bold: !getCell(sheet, anchor.row, anchor.col)?.format.bold }));
+    if (mod && key.toLowerCase() === 'u') return void (event.preventDefault(), session.format(selection, { underline: !getCell(sheet, anchor.row, anchor.col)?.format.underline }));
     if (mod && key.toLowerCase() === 'c') return void onKeyCommand('copy');
     if (mod && key.toLowerCase() === 'x') return void onKeyCommand('cut');
     if (mod && key.toLowerCase() === 'v') return void onKeyCommand('paste');
@@ -345,7 +365,9 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
   const address = editing?.address ?? '';
   const anchorPos = useMemo(() => ({ row: Number(address.replace(/\D/g, '')) || anchor.row, col: address ? colNumber(address) : anchor.col }), [address, anchor]);
 
-  const editingActive = !!editing && address === posToAddress(anchor);
+  // La edición pertenece a `editing.address`, no a la celda activa: en modo punto el foco
+  // se mueve a las celdas referenciadas, pero el editor debe seguir visible en su celda.
+  const editingActive = !!editing;
 
   return (
     <div ref={scrollRef} className="xl-scroll" tabIndex={0} onKeyDown={onKeyDown}>
@@ -393,6 +415,7 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
                         style={{
                           fontWeight: cell?.format.bold ? 600 : undefined,
                           fontStyle: cell?.format.italic ? 'italic' : undefined,
+                          textDecoration: cell?.format.underline ? 'underline' : undefined,
                           color: cell?.format.color ?? (cell?.spilledFrom ? '#0f6cbd' : undefined),
                           backgroundColor: cell?.format.fill && !selected ? cell.format.fill : undefined,
                           textAlign: cell?.format.align === 'left' ? 'left' : cell?.format.align === 'center' ? 'center' : cell?.format.align === 'right' ? 'right' : undefined,
@@ -401,11 +424,16 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
                         onMouseDown={event => {
                           event.preventDefault();
                           if (editing) {
-                            // Mientras se edita, pulsar otra celda inserta su referencia en la fórmula.
+                            // Modo punto: pulsar otra celda inserta su referencia sin cerrar la edición;
+                            // arrastrar desde ahí convierte esa misma referencia en un rango (B2:B9).
+                            // Si no se ha escrito nada desde la última inserción, la nueva referencia
+                            // reemplaza a la anterior en lugar de añadirse.
                             if (posToAddress(pos) !== editing.address) {
                               const ref = posToAddress(pos);
-                              const caret = editing.caret;
-                              setEditing({ ...editing, draft: editing.draft.slice(0, caret) + ref + editing.draft.slice(caret), caret: caret + ref.length, bar: true });
+                              const result = applyPointReference(editing.draft, editing.caret, ref, lastPointRef.current);
+                              lastPointRef.current = result.last;
+                              pointRef.current = { start: pos, last: result.last };
+                              setEditing({ ...editing, draft: result.draft, caret: result.caret, bar: true });
                               scrollRef.current?.closest('.xl-workbook')?.querySelector<HTMLInputElement>('.xl-formula-input')?.focus({ preventScroll: true });
                               session.select(cellBox(pos), pos);
                             }
@@ -416,6 +444,27 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
                           session.select({ r1: pos.row, r2: pos.row, c1: pos.col, c2: pos.col }, pos);
                         }}
                         onMouseEnter={() => {
+                          const point = pointRef.current;
+                          if (point) {
+                            const range: RangeRef = {
+                              r1: Math.min(point.start.row, pos.row),
+                              r2: Math.max(point.start.row, pos.row),
+                              c1: Math.min(point.start.col, pos.col),
+                              c2: Math.max(point.start.col, pos.col),
+                            };
+                            const ref = rangeAddress(range);
+                            // No usar una actualización funcional aquí: en desarrollo React StrictMode la
+                            // invoca dos veces y, como `point.last` cambia, la segunda vería un estado
+                            // distinto y añadiría el rango en vez de reemplazarlo.
+                            if (editing) {
+                              const result = applyPointReference(editing.draft, editing.caret, ref, point.last);
+                              lastPointRef.current = result.last;
+                              point.last = result.last;
+                              setEditing({ ...editing, draft: result.draft, caret: result.caret, bar: true });
+                            }
+                            session.select(range, point.start);
+                            return;
+                          }
                           if (fillRef.current) {
                             setFillTarget(pos);
                             return;
@@ -468,32 +517,62 @@ export function Grid({ session, editing, setEditing, commit, cancel, onKeyComman
           )}
         </div>
 
+        {/* Referencias de la fórmula en edición: cada rango recibe el mismo color que en el texto. */}
+        {refs.map((ref, index) => {
+          if (!ref.range) return null;
+          const range = {
+            r1: Math.min(ref.range.r1, sheet.rowCount),
+            r2: Math.min(ref.range.r2, sheet.rowCount),
+            c1: Math.min(ref.range.c1, sheet.colCount),
+            c2: Math.min(ref.range.c2, sheet.colCount),
+          };
+          return (
+            <div
+              key={`${ref.start}-${ref.end}-${index}`}
+              className="xl-ref-box"
+              style={{
+                left: colX[range.c1],
+                top: rowY(range.r1),
+                width: colX[range.c2 + 1] - colX[range.c1],
+                height: rowY(range.r2 + 1) - rowY(range.r1),
+                borderColor: ref.color,
+              }}
+            />
+          );
+        })}
+
         {/* Gráficos insertados: flotan sobre la cuadrícula y se mueven con ella. */}
         <ChartLayer session={session} metrics={{ colX, rowY, totalWidth, totalHeight, hidden }} />
 
         {editingActive && (
           <div className="absolute z-10" style={{ left: colX[anchorPos.col], top: rowY(anchorPos.row), width: colX[anchorPos.col + 1] - colX[anchorPos.col] + 120, height: ROW_HEIGHT }}>
-            <input
-              className="xl-cell-input"
-              value={editing!.draft}
-              spellCheck={false}
-              autoComplete="off"
-              autoCapitalize="off"
-              onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                setEditing({ address, draft: event.target.value, caret: event.target.selectionStart ?? 0 });
-                updateSuggestions(event.target.value, event.target.selectionStart ?? 0);
-              }}
-              onKeyDown={onEditorKeyDown}
-              onBlur={event => {
-                // Pasar a la barra de fórmulas no termina la edición: es la misma edición.
-                const next = event.relatedTarget;
-                if (editing && !(next instanceof HTMLElement && next.closest('.xl-bar'))) commit('none');
-              }}
-              onClick={(event: React.MouseEvent<HTMLInputElement>) => {
-                updateSuggestions(event.currentTarget.value, event.currentTarget.selectionStart ?? 0);
-                if (editing?.bar) setEditing({ ...editing, bar: false });
-              }}
-            />
+            <div className="xl-cell-editor">
+              <ColorizedInput
+                className="xl-cell-editor-input"
+                inputClassName="xl-cell-input"
+                refs={refs}
+                colorize={editing!.draft.startsWith('=')}
+                backdropLineHeight={18}
+                value={editing!.draft}
+                spellCheck={false}
+                autoComplete="off"
+                autoCapitalize="off"
+                onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                  setEditing({ address, draft: event.target.value, caret: event.target.selectionStart ?? 0 });
+                  updateSuggestions(event.target.value, event.target.selectionStart ?? 0);
+                }}
+                onKeyDown={onEditorKeyDown}
+                onBlur={event => {
+                  // Pasar a la barra de fórmulas no termina la edición: es la misma edición.
+                  const next = event.relatedTarget;
+                  if (editing && !(next instanceof HTMLElement && next.closest('.xl-bar'))) commit('none');
+                }}
+                onClick={(event: React.MouseEvent<HTMLInputElement>) => {
+                  updateSuggestions(event.currentTarget.value, event.currentTarget.selectionStart ?? 0);
+                  if (editing?.bar) setEditing({ ...editing, bar: false });
+                }}
+              />
+            </div>
             <FunctionSuggestions items={suggestions} active={activeSuggestion} onPick={pick} />
           </div>
         )}

@@ -314,6 +314,7 @@ export const UI_TERMS: Array<[es: string, en: string]> = [
   ['Módulo', 'Module'],
   ['Color de relleno', 'Fill Color'],
   ['Color de fuente', 'Font Color'],
+  ['Subrayado', 'Underline'],
   ['Biblioteca de funciones', 'Function Library'],
   ['Autosuma', 'AutoSum'],
   ['Simulador', 'Simulator'],

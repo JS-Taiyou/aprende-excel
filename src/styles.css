@@ -267,19 +267,31 @@
   pointer-events: auto;
   cursor: crosshair;
 }
-.xl-cell-input {
+.xl-cell-editor {
   position: absolute;
   inset: 0;
   z-index: 11;
+  border: 2px solid #107c41;
+  background: #fff;
+  color: #1f2937;
+}
+.xl-cell-editor-input {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   padding: 0 5px;
-  border: 2px solid #107c41;
+  border: 0;
   outline: none;
-  background: #fff;
-  color: #1f2937;
+  background: transparent;
   font: inherit;
   user-select: text;
+}
+.xl-ref-box {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  border: 2px solid;
 }
 .xl-suggestions {
   position: absolute;

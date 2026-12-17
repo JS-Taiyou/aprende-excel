@@ -26,6 +26,7 @@ export interface CellInitObject {
   format?: NumberFormatId;
   bold?: boolean;
   italic?: boolean;
+  underline?: boolean;
   fill?: string;
   color?: string;
   align?: Align;
@@ -90,6 +91,7 @@ export function initCell(sheet: Sheet, row: number, col: number, init: CellInit)
       number: init.format,
       bold: init.bold || undefined,
       italic: init.italic || undefined,
+      underline: init.underline || undefined,
       fill: init.fill,
       color: init.color,
       align: init.align,

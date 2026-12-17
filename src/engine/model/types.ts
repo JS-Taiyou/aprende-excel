@@ -72,6 +72,7 @@ export interface CellFormat {
   number?: NumberFormatId;
   bold?: boolean;
   italic?: boolean;
+  underline?: boolean;
   /** Color de relleno, #RRGGBB. */
   fill?: string;
   /** Color de fuente, #RRGGBB. */

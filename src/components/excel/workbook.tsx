@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { AlignCenter, AlignLeft, AlignRight, ArrowDownAZ, ArrowUpZA, ArrowUpDown, Bold, ChartColumn, ClipboardPaste, Code2, Copy, CopyX, Eraser, FunctionSquare, Italic, ListFilter, PaintBucket, RotateCcw, Scissors, Sigma, Underline, Undo2, Redo2, Check, WandSparkles } from 'lucide-react';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { colToLetters, iterRange, parseRange, rangeAddress, rangesEqual, rangeWidth, type Pos, type RangeRef } from '../../engine/model/refs';
 import { currentRegion } from '../../engine/model/api';
 import { getCell } from '../../engine/model/sheet';
@@ -25,6 +26,8 @@ import { ChartDialog } from './chart-dialog';
 import { FilterDialog } from './filter-dialog';
 import { RemoveDuplicatesDialog } from './remove-duplicates-dialog';
 import { FormulaExplainer } from '../explain/formula-explainer';
+import { ColorizedInput } from './colorized-input';
+import { findFormulaRefs } from './ref-highlights';
 import type { ExerciseSession } from '../../engine/retos/session';
 
 export interface WorkbookProps {
@@ -109,8 +112,8 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
   // Al cambiar de hoja se abandona cualquier edición.
   useEffect(() => setEditing(null), [sheet.name]);
 
-  const editingHere = !!editing && editing.address === activeAddress;
-  const formulaText = editingHere ? editing.draft : (activeCell?.input ?? '');
+  const editingHere = !!editing;
+  const formulaText = editing?.draft ?? (activeCell?.input ?? '');
 
   /** Lleva la celda activa a la posición indicada respecto de una celda de origen. */
   const moveActive = (move: Move, from: Pos = anchor) => {
@@ -208,6 +211,7 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
 
   const boldOn = !!activeCell?.format.bold;
   const italicOn = !!activeCell?.format.italic;
+  const underlineOn = !!activeCell?.format.underline;
   const numberFormat = activeCell?.format.number ?? 'general';
   const canUndo = session.canUndo;
   const canRedo = session.canRedo;
@@ -303,6 +307,7 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
               <>
                 {ribbonButton({ icon: <Bold className={icon} />, label: undefined, title: `${t('Negrita')} (Ctrl+B)`, on: boldOn, onClick: () => applyFormat({ bold: !boldOn }) })}
                 {ribbonButton({ icon: <Italic className={icon} />, title: t('Cursiva'), on: italicOn, onClick: () => applyFormat({ italic: !italicOn }) })}
+                {ribbonButton({ icon: <Underline className={icon} />, title: `${t('Subrayado')} (Ctrl+U)`, on: underlineOn, onClick: () => applyFormat({ underline: !underlineOn }) })}
                 <ColorPicker
                   title={t('Color de relleno')}
                   icon={<PaintBucket className={icon} />}
@@ -310,7 +315,7 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
                   colors={PALETTE}
                   onPick={color => applyFormat(color === '#ffffff' ? { fill: undefined } : { fill: color })}
                 />
-                <ColorPicker title="Color de fuente" icon={<Underline className={icon} />} swatch={activeCell?.format.color} colors={FONT_COLORS} onPick={color => applyFormat({ color })} />
+                <ColorPicker title="Color de fuente" icon={<span className="font-bold">A</span>} swatch={activeCell?.format.color} colors={FONT_COLORS} onPick={color => applyFormat({ color })} />
               </>
             ))}
             {group(t('Alineación'), (
@@ -435,8 +440,9 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
           <WandSparkles className="h-4 w-4" />
         </button>
         <div className="relative min-w-0 flex-1">
-          <input
-            className="xl-formula-input h-6 w-full rounded border border-transparent px-1.5 font-mono text-xs focus:border-[#107c41] focus:outline-none"
+          <ColorizedInput
+            className="h-6 w-full rounded border border-transparent px-1.5 font-mono text-xs focus:border-[#107c41] focus:outline-none"
+            inputClassName="xl-formula-input"
             aria-label={t('Barra de fórmulas')}
             value={formulaText}
             spellCheck={false}
@@ -462,6 +468,9 @@ export function Workbook({ session, vbaPanel, vbaOpen, onToggleVba, onReset }: W
               const next = event.relatedTarget;
               if (editing && !(next instanceof HTMLElement && next.closest('.xl-scroll'))) commit('none');
             }}
+            refs={editing ? findFormulaRefs(editing.draft, sheet.name, sheet.rowCount) : []}
+            colorize={!!editing}
+            backdropLineHeight={22}
           />
           {formulaError && editingHere && (
             <div className="absolute top-full right-0 left-0 z-30 mt-0.5 rounded-md border border-red-200 bg-red-50 px-2 py-1.5 text-xs text-red-800 shadow-md" role="alert">
@@ -585,35 +594,32 @@ function TitleButton({ title, active, disabled, onClick, children }: { title: st
 function ColorPicker({ title, icon, swatch, colors, onPick }: { title: string; icon: ReactNode; swatch?: string; colors: string[]; onPick: (color: string) => void }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="relative">
-      <button type="button" title={title} aria-label={title} aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex h-[58px] min-w-[30px] flex-col items-center justify-center gap-1 rounded-md px-1.5 hover:bg-[#e5f1ea]">
-        {icon}
-        <span className={cn('block h-1.5 w-5 rounded-sm border border-black/20', !swatch && 'bg-white')} style={swatch ? { background: swatch } : undefined} />
-      </button>
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute top-full left-0 z-50 mt-0.5 grid grid-cols-5 gap-1 rounded-md border bg-white p-2 shadow-lg" role="menu" aria-label={title}>
-            {colors.map(color => (
-              <button
-                key={color}
-                type="button"
-                role="menuitem"
-                aria-label={color}
-                title={color}
-                onClick={() => {
-                  onPick(color);
-                  setOpen(false);
-                }}
-                className="relative flex h-6 w-6 items-center justify-center rounded border border-black/15 hover:scale-110"
-                style={{ background: color }}
-              >
-                {swatch?.toLowerCase() === color && <Check className="h-4 w-4 text-white drop-shadow-[0_0_1px_black]" />}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button type="button" title={title} aria-label={title} aria-expanded={open} className="flex h-[58px] min-w-[30px] flex-col items-center justify-center gap-1 rounded-md px-1.5 hover:bg-[#e5f1ea]">
+          {icon}
+          <span className={cn('block h-1.5 w-5 rounded-sm border border-black/20', !swatch && 'bg-white')} style={swatch ? { background: swatch } : undefined} />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-auto grid grid-cols-5 gap-1 p-2" align="start" role="menu" aria-label={title}>
+        {colors.map(color => (
+          <button
+            key={color}
+            type="button"
+            role="menuitem"
+            aria-label={color}
+            title={color}
+            onClick={() => {
+              onPick(color);
+              setOpen(false);
+            }}
+            className="relative flex h-6 w-6 items-center justify-center rounded border border-black/15 hover:scale-110"
+            style={{ background: color }}
+          >
+            {swatch?.toLowerCase() === color && <Check className="h-4 w-4 text-white drop-shadow-[0_0_1px_black]" />}
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
   );
 }

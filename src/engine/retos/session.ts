@@ -18,7 +18,7 @@ const MAX_UNDO = 100;
 function signature(book: Book): string {
   const parts: string[] = [];
   for (const sheet of book.sheets) {
-    const entries = [...sheet.cells].map(([key, cell]) => `${key}=${cell.input}|${cell.format.number ?? ''}${cell.format.bold ? 'B' : ''}${cell.format.italic ? 'I' : ''}${cell.format.fill ?? ''}${cell.format.color ?? ''}${cell.format.align ?? ''}`);
+    const entries = [...sheet.cells].map(([key, cell]) => `${key}=${cell.input}|${cell.format.number ?? ''}${cell.format.bold ? 'B' : ''}${cell.format.italic ? 'I' : ''}${cell.format.underline ? 'U' : ''}${cell.format.fill ?? ''}${cell.format.color ?? ''}${cell.format.align ?? ''}`);
     entries.sort();
     parts.push(`${sheet.name}:${entries.join(';')}`);
     // Gráficos y autofiltro también cuentan como cambios (deshacer/rehacer los restaura).
