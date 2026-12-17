@@ -9,7 +9,7 @@
     "dev:web": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && wrangler deploy -c dist/aprende-excel/wrangler.json",
+    "deploy": "vite build && cf deploy --prebuilt",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "verify": "tsx scripts/verify-lessons.ts",

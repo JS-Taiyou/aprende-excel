@@ -1,6 +1,6 @@
 /**
- * Punto de entrada de Cloudflare Workers. En producción la base de datos llega por el
- * binding HYPERDRIVE (Neon); los embeddings, por el binding AI (Workers AI).
+ * Punto de entrada de Cloudflare Workers. En producción la base de datos llega por
+ * `DATABASE_URL` (Neon directo) o, si se configura después, por el binding HYPERDRIVE.
  */
 import { createApp, type AppDeps } from '../app';
 import { getDb } from '../db/client';
@@ -40,7 +40,7 @@ export interface ExecutionContextLike {
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContextLike): Response | Promise<Response> {
     if (!env.HYPERDRIVE?.connectionString && !env.DATABASE_URL) {
-      return new Response('Falta el binding HYPERDRIVE (base de datos).', { status: 500 });
+      return new Response('Falta DATABASE_URL o el binding HYPERDRIVE (base de datos).', { status: 500 });
     }
     return appFor(env).fetch(request, undefined, ctx as unknown as Parameters<ReturnType<typeof createApp>['fetch']>[2]);
   },

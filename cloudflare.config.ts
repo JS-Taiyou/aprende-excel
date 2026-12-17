@@ -19,8 +19,15 @@ export default defineConfig({
 		assets: {
 			notFoundHandling: "single-page-application",
 		},
+		// Dominio personalizado dentro de la misma zona que alapar.jorjoso.dev.
+		domains: ["aprendeexcel.jorjoso.dev"],
 		env: {
 			AI: bindings.ai({}),
+			// Neon directo: no hace falta Hyperdrive. Los valores se suben con --secrets-file en CI.
+			DATABASE_URL: bindings.secret(),
+			ADMIN_SECRET: bindings.secret(),
+			// Alternativa opcional para más adelante:
+			// HYPERDRIVE: bindings.hyperdrive({ id: "<id-de-hyperdrive>" }),
 		},
 	},
 });

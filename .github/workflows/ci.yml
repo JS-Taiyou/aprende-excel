@@ -1,0 +1,76 @@
+name: CI/CD
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: aprende-excel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+
+      - run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Verificar lecciones
+        run: npm run verify
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  # Despliegue manual o al pasar main. Requiere los secretos indicados en README.
+  deploy:
+    needs: check
+    if: >-
+      always() && needs.check.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Aplicar migraciones y cargar lecciones en Neon
+        run: npm run db:setup && npm run db:seed
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Build
+        run: npm run build
+
+      # cf solo sube las claves declaradas en este archivo; los valores reales
+      # se toman del entorno y no quedan escritos en el log ni en el repositorio.
+      - name: Preparar secretos del Worker
+        run: |
+          {
+            echo 'DATABASE_URL=$DATABASE_URL'
+            echo 'ADMIN_SECRET=***
+          } > "$RUNNER_TEMP/deploy-secrets.env"
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+
+      - name: Deploy Worker y dominio personalizado
+        run: npx cf deploy --prebuilt --secrets-file "$RUNNER_TEMP/deploy-secrets.env"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

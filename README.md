@@ -80,7 +80,7 @@ navegador ── React 19 + shadcn/ui (src/)
                └── api/entries/workers.ts  producción (Cloudflare Workers)
                  │
                  ▼
-             Postgres (Neon en producción, vía Hyperdrive)
+             Postgres (Neon en producción, directo o vía Hyperdrive)
                lessons · concepts · lesson_progress · user_state · lesson_embeddings
 ```
 
@@ -137,18 +137,25 @@ npm run db:seed
 
 ## Despliegue (Cloudflare Workers + Neon)
 
-No está desplegado todavía. Los pasos, cuando quieras publicarlo:
+La publicación usa **Neon directo**: Hyperdrive no es necesario (se puede añadir después). El dominio
+de producción es **aprendeexcel.jorjoso.dev**, dentro de la misma zona de Cloudflare que alapar.
 
-1. Crea la base en Neon y guarda su cadena de conexión en `.dev.vars` como `DATABASE_URL`.
-2. Aplica las migraciones y carga el contenido: `npm run db:setup && npm run db:seed`.
-3. `npx wrangler login`, y en `wrangler.jsonc` añade el binding de Hyperdrive:
-   `npx wrangler hyperdrive create aprende-excel-db --connection-string="<url de Neon>"`.
-4. `npm run deploy`. Define `ADMIN_SECRET` con `npx wrangler secret put ADMIN_SECRET` si vas a
-   calcular embeddings.
+1. Crea la base en Neon y guarda su cadena en `.dev.vars` como `DATABASE_URL`.
+2. Aplica migraciones y carga contenido: `npm run db:setup && npm run db:seed`.
+3. En GitHub, configura estos secretos del repositorio:
+   - `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (para `cf deploy`).
+   - `DATABASE_URL` (para migraciones, siembra y el Worker).
+   - `ADMIN_SECRET` (opcional, solo si vas a calcular embeddings con `/api/admin/reindex`).
+4. Cada `push` a `main` ejecuta typecheck, verificación de lecciones, pruebas y build; si todo pasa,
+   aplica migraciones/siembra y despliega. También puedes lanzarlo con **Run workflow**.
 
-El proyecto tiene dos configuraciones complementarias: `cloudflare.config.ts` para compilar con el
-plugin de Vite y `wrangler.jsonc` para publicar con Wrangler (`npm run deploy`). La migración se hizo
-con `npx cf migrate wrangler.jsonc`; no se usa la CLI `cf` para el despliegue diario.
+`cloudflare.config.ts` declara el dominio personalizado y los bindings secretos. La zona
+`jorjoso.dev` debe estar en la misma cuenta de Cloudflare. El workflow sube los secretos con
+`cf deploy --secrets-file`, sin escribirlos en el repositorio.
+
+Para publicar manualmente: `npx cf auth login` y `npm run deploy -- --secrets-file .dev.vars`.
+El script compila y ejecuta `cf deploy --prebuilt`. `wrangler.jsonc` se conserva solo para comandos
+compatibles de Wrangler; la compilación y el despliegue usan `cloudflare.config.ts` y `cf`.
 
 ## Limitaciones conocidas
 

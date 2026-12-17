@@ -1,6 +1,6 @@
 /**
  * Conexión con Postgres a través de Drizzle. Un cliente por proceso (Node) o por
- * aislado (Worker); en producción la URL viene del binding Hyperdrive.
+ * aislado (Worker); en producción la URL viene de `DATABASE_URL` o del binding Hyperdrive.
  */
 import { sql } from 'drizzle-orm';
 import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
