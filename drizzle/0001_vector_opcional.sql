@@ -7,7 +7,8 @@ BEGIN
     CREATE TABLE IF NOT EXISTS "lesson_embeddings" (
       "lesson_id" text NOT NULL,
       "model" text NOT NULL,
-      "embedding" vector NOT NULL,
+      -- @cf/baai/bge-m3 devuelve 1024 dimensiones; pgvector las exige para índices HNSW.
+      "embedding" vector(1024) NOT NULL,
       "created_at" timestamp with time zone DEFAULT now() NOT NULL,
       CONSTRAINT "lesson_embeddings_lesson_id_model_pk" PRIMARY KEY("lesson_id","model")
     );

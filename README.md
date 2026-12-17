@@ -144,7 +144,8 @@ de producción es **aprendeexcel.jorjoso.dev**, dentro de la misma zona de Cloud
 2. Aplica migraciones y carga contenido: `npm run db:setup && npm run db:seed`.
 3. En GitHub, configura estos secretos del repositorio:
    - `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (para `cf deploy`).
-   - `DATABASE_URL` (para migraciones, siembra y el Worker).
+   - `DATABASE_URL` (para la siembra y el Worker; usa la cadena **pooled** de Neon).
+   - `DATABASE_URL_UNPOOLED` (recomendado para migraciones; si falta, se usa la anterior).
    - `ADMIN_SECRET` (opcional, solo si vas a calcular embeddings con `/api/admin/reindex`).
 4. Cada `push` a `main` ejecuta typecheck, verificación de lecciones, pruebas y build; si todo pasa,
    aplica migraciones/siembra y despliega. También puedes lanzarlo con **Run workflow**.

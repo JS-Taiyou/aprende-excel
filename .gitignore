@@ -8,3 +8,4 @@ wrangler.jsonc.bak
 .worker-next
 *.local
 reference/
+.neon

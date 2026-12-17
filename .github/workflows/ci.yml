@@ -49,8 +49,13 @@ jobs:
 
       - run: npm ci
 
-      - name: Aplicar migraciones y cargar lecciones en Neon
-        run: npm run db:setup && npm run db:seed
+      - name: Aplicar migraciones en Neon (conexión directa)
+        run: npm run db:setup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED || secrets.DATABASE_URL }}
+
+      - name: Cargar lecciones en Neon
+        run: npm run db:seed
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
