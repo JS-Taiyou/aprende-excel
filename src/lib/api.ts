@@ -50,10 +50,44 @@ export interface Meta {
 
 const USER_KEY = 'aprende_excel.user';
 
+export function generateUserId(): string {
+  // Camino principal: crypto.randomUUID cuando existe (HTTPS / localhost).
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    try {
+      return crypto.randomUUID();
+    } catch {
+      // En contextos no seguros (p. ej. LAN HTTP) puede estar definido pero lanzar.
+    }
+  }
+
+  // Workaround: getRandomValues suele estar disponible incluso en HTTP.
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    try {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      // UUID v4: versión 0100 en los 4 bits más significativos del sexto byte.
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      // Variante RFC4122: 10 en los 2 bits más significativos del octavo byte.
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+    } catch {
+      // Último recurso si getRandomValues falla.
+    }
+  }
+
+  // Último recurso para contextos sin crypto (p. ej. HTTP en Android Chrome).
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
 export function userId(): string {
   let id = localStorage.getItem(USER_KEY);
   if (!id || !/^[A-Za-z0-9_-]{6,80}$/.test(id)) {
-    id = crypto.randomUUID();
+    id = generateUserId();
     localStorage.setItem(USER_KEY, id);
   }
   return id;
