@@ -490,9 +490,9 @@ describe('interpretQuery: consultas vacías', () => {
 // ---------------------------------------------------------------- vocabulario
 
 describe('vocabulario controlado', () => {
-  it('lista los 74 conceptos en el orden del léxico', () => {
+  it('lista los 75 conceptos en el orden del léxico', () => {
     const all = allConcepts();
-    expect(all).toHaveLength(74);
+    expect(all).toHaveLength(75);
     expect(all[0].id).toBe('seleccion');
     expect(all.at(-1)?.id).toBe('vba-depurador');
     expect(all.find((c) => c.id === 'ordenar')?.label).toBe('Ordenar datos');
@@ -503,7 +503,7 @@ describe('vocabulario controlado', () => {
   it('reparte las categorías como el léxico', () => {
     const counts: Record<string, number> = {};
     for (const c of allConcepts()) counts[c.category] = (counts[c.category] ?? 0) + 1;
-    expect(counts).toEqual({ fundamentos: 10, ordenar: 19, formulas: 18, 'texto-fechas': 4, graficas: 6, macros: 17 });
+    expect(counts).toEqual({ fundamentos: 11, ordenar: 19, formulas: 18, 'texto-fechas': 4, graficas: 6, macros: 17 });
   });
 
   it('conceptById devuelve null para ids desconocidos y related simétricos', () => {

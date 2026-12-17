@@ -1,7 +1,7 @@
 {
   "id": "ordenar-basico",
   "title": "Ordenar de A a Z y de Z a A",
-  "summary": "Ordena una tabla alfabéticamente con los botones «Ordenar de A a Z» y «Ordenar de Z a A» de la pestaña Datos: las filas se mueven completas y cada dato conserva su fila.",
+  "summary": "Ordena una tabla alfabéticamente con los botones «Ordenar de A a Z» y «Ordenar de Z a A» de la pestaña **Datos**: las filas se mueven completas y cada dato conserva su fila.",
   "level": "basico",
   "category": "ordenar",
   "duration": 7,

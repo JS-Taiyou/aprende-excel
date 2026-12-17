@@ -2,10 +2,10 @@
   "id": "filtrar-formula",
   "title": "FILTRAR: extraer a otro lado los que cumplen varias condiciones",
   "summary": "Usa la función FILTRAR para crear una tabla viva con las filas que cumplen varias condiciones a la vez, multiplicando comparaciones para obtener Y.",
-  "level": "intermedio",
+  "level": "avanzado",
   "category": "ordenar",
   "duration": 10,
-  "order": 14,
+  "order": 13,
   "tags": [
     "filtrar",
     "función filtrar",
@@ -26,7 +26,8 @@
   "prerequisites": [
     "filtrar-varios-criterios",
     "texto-espacios",
-    "formula-si"
+    "texto-extraer",
+    "formula-si-anidado"
   ],
   "steps": [
     {
@@ -45,7 +46,7 @@
     },
     {
       "title": "Error común",
-      "text": "Si usas `E2:E16<>\"\"` en lugar de `ESPACIOS(E2:E16)<>\"\"`, dejarás pasar los correos que solo tienen espacios, como el de Alcántara. También cuidado con escribir algo en `G3` o debajo: bloquearías el derrame y Excel mostrará el error `#¡DESBCM!`.",
+      "text": "Si usas `E2:E16<>\"\"` en lugar de `ESPACIOS(E2:E16)<>\"\"`, dejarás pasar los correos que solo tienen espacios, como el de Alcántara. También cuidado con escribir algo en `G3` o debajo: bloquearías el derrame y Excel mostrará el error `#¡DESBORDAMIENTO!`.",
       "tip": "`ESPACIOS` quita los espacios de los extremos; después de aplicarlo, `\"   \"` se convierte en `\"\"` y la condición `<>` lo descarta correctamente."
     }
   ],
@@ -54,7 +55,7 @@
     "instructions": [
       "En `G2` escribe una sola fórmula con `FILTRAR` cuyo primer argumento sea `A2:E16` y cuya condición multiplique tres comparaciones: `D2:D16>10`, `IZQUIERDA(C2:C16;1)=\"A\"` y `ESPACIOS(E2:E16)<>\"\"`.",
       "Comprueba que el resultado muestra exactamente a los 3 empleados que cumplen las tres condiciones: Aguilar, Arana y Aldana.",
-      "Asegúrate de que no haya nada en `G5`: Alcántara no entra porque su correo son solo espacios."
+      "Asegúrate de que no haya nada en `G5`: Alcántara no entra porque su correo es solo espacios."
     ],
     "sheets": [
       {

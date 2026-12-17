@@ -6,7 +6,7 @@
   "category": "macros",
   "duration": 14,
   "order": 4,
-  "tags": ["macro", "vba", "for", "next", "bucle", "loop", "recorrer filas", "ultima fila", "end xlup", "cells", "acumulador", "total", "step"],
+  "tags": ["macro", "vba", "for", "next", "bucle", "loop", "recorrer filas", "última fila", "end xlup", "cells", "acumulador", "total", "step"],
   "concepts": ["macro", "vba-bucle-for", "vba-ultima-fila"],
   "prerequisites": ["macro-variables"],
   "steps": [

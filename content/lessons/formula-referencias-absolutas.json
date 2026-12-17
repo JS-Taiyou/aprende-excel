@@ -12,7 +12,7 @@
   "steps": [
     {
       "title": "El problema: la tasa se desliza",
-      "text": "En la lección anterior cada fórmula usaba celdas de **su propia fila**, y al arrastrar todo funcionaba. Pero ¿qué pasa si el dato que necesitas está en **una sola celda**, como la tasa de IVA en F1?\n\nSi en E2 escribes `=D2*F1` y arrastras hasta E13, en E3 la fórmula dice `=D3*F2`: la referencia **relativa** siguió el movimiento y ahora multiplica por una celda vacía. El resultado es 0 (o un dato equivocado)."
+      "text": "En lecciones anteriores cada fórmula usaba celdas de **su propia fila**, y al arrastrar todo funcionaba. Pero ¿qué pasa si el dato que necesitas está en **una sola celda**, como la tasa de IVA en F1?\n\nSi en E2 escribes `=D2*F1` y arrastras hasta E13, en E3 la fórmula dice `=D3*F2`: la referencia **relativa** siguió el movimiento y ahora multiplica por una celda vacía. El resultado es 0 (o un dato equivocado)."
     },
     {
       "title": "El signo $ congela una referencia",

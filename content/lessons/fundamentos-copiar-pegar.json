@@ -1,0 +1,94 @@
+{
+  "id": "fundamentos-copiar-pegar",
+  "title": "Copiar, cortar y pegar: duplicar o mover datos sin rehacerlos",
+  "summary": "Duplica una tabla con Ctrl+C y Ctrl+V, o muévela con Ctrl+X. Aprende qué pasa con las fórmulas y el formato al copiar y al cortar, y cómo se ajustan las referencias en el destino.",
+  "level": "basico",
+  "category": "fundamentos",
+  "duration": 7,
+  "order": 4,
+  "tags": ["copiar", "cortar", "pegar", "portapapeles", "ctrl+c", "ctrl+x", "ctrl+v", "copy", "cut", "paste", "duplicar tabla", "mover celdas", "copiar fórmulas"],
+  "concepts": ["copiar-pegar", "referencias-relativas"],
+  "prerequisites": ["fundamentos-escribir-datos"],
+  "steps": [
+    {
+      "title": "El problema: volver a escribir lo que ya tienes",
+      "text": "Necesitas una copia de la tabla de pedidos para otro reporte y, además, quieres mover una entrega urgente a la parte de abajo de la lista. Reescribir los datos y las fórmulas es lento y facilita los errores. El **portapapeles** te lleva el contenido y el formato de una vez."
+    },
+    {
+      "title": "Copiar duplica; cortar mueve",
+      "text": "Selecciona el rango y usa `Ctrl+C` para **copiarlo** o `Ctrl+X` para **cortarlo**. Después selecciona la celda de la esquina superior izquierda del destino y pega con `Ctrl+V`. También puedes usar los botones de **Inicio**.\n\n- **Copiar** deja el original en su lugar y crea un duplicado.\n- **Cortar** deja vacío el contenido original y lo coloca en el destino.\n\nNo hace falta seleccionar todo el bloque de destino: basta con su primera celda."
+    },
+    {
+      "title": "Las fórmulas se ajustan al lugar donde las pegas",
+      "text": "Si copias `D2`, cuya fórmula es `=B2*C2`, cinco columnas a la derecha, en `I2` la fórmula será `=G2*H2`: las referencias relativas se desplazan junto con ella. Si la pegas en `D10`, será `=B10*C10`.\n\nExcel no repite el resultado calculado: copia la **fórmula** y la adapta al nuevo lugar, igual que cuando usas el controlador de relleno."
+    },
+    {
+      "title": "El formato también viaja, y pegar reemplaza",
+      "text": "Al copiar o cortar un rango se llevan sus valores, fórmulas y formatos: negritas, colores, alineación y formato de número. Por eso una tabla copiada conserva el aspecto del original.\n\nTen cuidado con el destino: pegar **reemplaza el contenido** de las celdas que ocupa el rango. Antes de pegar sobre una zona con datos, usa una columna libre o deshaz con `Ctrl+Z` si te equivocaste."
+    }
+  ],
+  "exercise": {
+    "scenario": "Preparas un segundo reporte con la tabla de pedidos. La duplicarás a la derecha, con fórmulas y formato incluidos, y después moverás la entrega urgente de la fila 7 a la fila 10.",
+    "instructions": [
+      "Copia el rango A1:D5 con Ctrl+C, selecciona F1 y pega con Ctrl+V. La copia debe ocupar F1:I5.",
+      "Comprueba que I2 quedó con la fórmula =G2*H2 (las referencias se ajustaron) y que los encabezados conservaron el formato.",
+      "Corta el rango A7:D7 con Ctrl+X, selecciona A10 y pega con Ctrl+V para mover la entrega urgente.",
+      "Verifica que A7:D7 quedó vacío y que D10 calcula el total con =B10*C10."
+    ],
+    "sheets": [
+      {
+        "name": "Pedidos",
+        "gridCols": 10,
+        "gridRows": 16,
+        "widths": { "A": 24, "B": 11, "C": 12, "D": 12, "E": 3, "F": 24, "G": 11, "H": 12, "I": 12 },
+        "columnFormats": { "C": "currency", "D": "currency", "H": "currency", "I": "currency" },
+        "rows": [
+          [{ "v": "Artículo", "bold": true, "fill": "#00B0F0", "color": "#FFFFFF" }, { "v": "Cantidad", "bold": true, "fill": "#00B0F0", "color": "#FFFFFF" }, { "v": "Precio", "bold": true, "fill": "#00B0F0", "color": "#FFFFFF" }, { "v": "Total", "bold": true, "fill": "#00B0F0", "color": "#FFFFFF" }],
+          ["Cuaderno", 3, 25, "=B2*C2"],
+          ["Lápiz", 12, 4.5, "=B3*C3"],
+          ["Mochila", 2, 480, "=B4*C4"],
+          ["Tijeras", 4, 32.5, "=B5*C5"],
+          [null, null, null, null],
+          ["Entrega especial", 1, 99, "=B7*C7"]
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "cells",
+        "description": "La copia F1:I5 tiene las fórmulas ajustadas: I2:I5 usa =G2*H2, =G3*H3…",
+        "detail": { "cells": [{ "ref": "I2:I5", "formula": true, "template": "=G2*H2" }] }
+      },
+      {
+        "type": "cells",
+        "description": "Los totales copiados muestran los mismos importes que el original.",
+        "detail": { "cells": [{ "ref": "I2:I5", "value": [75, 54, 960, 130], "tolerance": 0.01 }] }
+      },
+      {
+        "type": "format",
+        "description": "Los encabezados copiados conservan la negrita y el relleno azul.",
+        "detail": { "range": "F1:I1", "bold": true, "fill": "#00B0F0" }
+      },
+      {
+        "type": "cells",
+        "description": "La entrega urgente quedó en la fila 10 y D10 calcula =B10*C10.",
+        "detail": { "cells": [{ "ref": "A10", "value": "Entrega especial" }, { "ref": "D10", "formula": true, "template": "=B10*C10" }, { "ref": "D10", "value": 99 }] }
+      },
+      {
+        "type": "cells",
+        "description": "El origen A7:D7 quedó vacío después de cortar.",
+        "detail": { "cells": [{ "ref": "A7:D7", "value": null }] }
+      }
+    ],
+    "hints": [
+      "Para la copia no selecciones F1:I5: selecciona A1:D5, copia y luego selecciona solo F1 antes de pegar.",
+      "Si I2 conservara =B2*C2 estarías viendo un valor, no la fórmula ajustada; revisa la fórmula en la barra: debe decir =G2*H2.",
+      "Para mover la entrega usa cortar, no copiar: A7:D7 → Ctrl+X → A10 → Ctrl+V. Después A7:D7 debe quedar sin contenido."
+    ],
+    "solution": "Copia A1:D5 en F1: la fórmula de I2 se ajusta a =G2*H2 y el formato se conserva. Después corta A7:D7 y pégalo en A10: la fila original queda vacía y D10 queda con =B10*C10."
+  },
+  "solution": [
+    { "op": "copy", "from": "A1:D5", "to": "F1" },
+    { "op": "copy", "from": "A7:D7", "to": "A10", "cut": true }
+  ]
+}

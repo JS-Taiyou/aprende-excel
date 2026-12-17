@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "ordenar",
   "duration": 8,
-  "order": 13,
+  "order": 12,
   "tags": ["filtrar", "filtro", "varios criterios", "múltiples criterios", "autofiltro", "filtro personalizado", "y", "and", "filter", "multiple criteria", "custom filter"],
   "concepts": ["filtrar", "filtrar-varios-criterios", "filtrar-condiciones"],
   "prerequisites": ["filtrar-autofiltro"],

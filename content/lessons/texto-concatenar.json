@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "texto-fechas",
   "duration": 7,
-  "order": 4,
+  "order": 3,
   "tags": ["concatenar", "unir texto", "&", "unircadenas", "textjoin", "texto", "concatenate", "combinar texto", "juntar celdas", "nombre completo"],
   "concepts": ["funciones-texto", "concatenar"],
   "prerequisites": ["texto-espacios"],

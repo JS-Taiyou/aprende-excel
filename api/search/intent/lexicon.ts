@@ -20,7 +20,7 @@ export interface ConceptDef {
   forms: string[];
 }
 
-/** Orden idéntico a `conceptList` de lexicon.go («explorar por tema»). */
+/** Orden usado en «explorar por tema»; deriva del léxico original de Go. */
 export const conceptDefs: ConceptDef[] = [
   // fundamentos
   {
@@ -37,6 +37,15 @@ export const conceptDefs: ConceptDef[] = [
       'introducir datos', 'ingresar datos', 'escribir datos', 'capturar datos',
       'llenar celdas', 'escribir en una celda', 'editar celda', 'entrar datos',
       'enter data', 'cargar datos',
+    ],
+  },
+  {
+    id: 'copiar-pegar', label: 'Copiar, cortar y pegar', parent: '', category: 'fundamentos',
+    forms: [
+      'copiar', 'cortar', 'pegar', 'copiar y pegar', 'cortar y pegar',
+      'portapapeles', 'ctrl c', 'ctrl x', 'ctrl v', 'copy', 'cut', 'paste',
+      'duplicar tabla', 'duplicar celdas', 'mover celdas', 'mover una tabla',
+      'copiar formulas', 'copiar formato',
     ],
   },
   {

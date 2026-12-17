@@ -6,7 +6,7 @@
   "category": "macros",
   "duration": 12,
   "order": 8,
-  "tags": ["macro", "vba", "depurar", "debug", "paso a paso", "debugger", "depurador", "panel variables", "ventana inmediato", "debug print", "error 13", "error 9", "subindice fuera del intervalo", "no coinciden los tipos", "variable no definida", "option explicit", "bug", "error de macro"],
+  "tags": ["macro", "vba", "depurar", "debug", "paso a paso", "debugger", "depurador", "panel variables", "ventana inmediato", "debug print", "error 13", "error 9", "subíndice fuera del intervalo", "no coinciden los tipos", "variable no definida", "option explicit", "bug", "error de macro"],
   "concepts": ["macro", "vba-depurador"],
   "prerequisites": ["macro-for"],
   "steps": [

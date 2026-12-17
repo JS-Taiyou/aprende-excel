@@ -5,14 +5,14 @@
   "level": "basico",
   "category": "fundamentos",
   "duration": 8,
-  "order": 4,
+  "order": 5,
   "tags": ["autocompletar", "relleno", "controlador de relleno", "series", "fill handle", "meses", "series de números", "arrastrar"],
   "concepts": ["series-autocompletar"],
   "prerequisites": ["fundamentos-escribir-datos"],
   "steps": [
     {
       "title": "El problema",
-      "text": "Listas que se repiten hay por todas partes: los meses del año, los días de la semana, los folios 1, 2, 3… Escribirlas a mano es lento y, para el undécimo dato, ya se te coló un error. Excel puede **continuar** esas listas por ti con un solo gesto."
+      "text": "Hay listas que se repiten por todas partes: los meses del año, los días de la semana, los folios 1, 2, 3… Escribirlas a mano es lento y, para el undécimo dato, ya se te coló un error. Excel puede **continuar** esas listas por ti con un solo gesto."
     },
     {
       "title": "El controlador de relleno",

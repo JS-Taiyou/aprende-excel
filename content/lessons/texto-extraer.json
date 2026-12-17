@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "texto-fechas",
   "duration": 10,
-  "order": 3,
+  "order": 6,
   "tags": ["izquierda", "derecha", "extrae", "encontrar", "hallar", "left", "right", "mid", "find", "extraer texto", "separar apellido y nombre", "cortar texto", "dividir texto"],
   "concepts": ["funciones-texto", "extraer-texto"],
   "prerequisites": ["texto-espacios"],

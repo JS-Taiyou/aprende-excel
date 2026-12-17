@@ -6,7 +6,7 @@
   "category": "macros",
   "duration": 12,
   "order": 6,
-  "tags": ["macro", "vba", "for each", "foreach", "recorrer rango", "recorrer celdas", "bucle", "loop", "lcase", "ucase", "trim", "replace", "limpiar texto", "correos", "normalizar", "minusculas"],
+  "tags": ["macro", "vba", "for each", "foreach", "recorrer rango", "recorrer celdas", "bucle", "loop", "lcase", "ucase", "trim", "replace", "limpiar texto", "correos", "normalizar", "minúsculas"],
   "concepts": ["macro", "vba-for-each"],
   "prerequisites": ["macro-for"],
   "steps": [
@@ -23,7 +23,7 @@
     },
     {
       "title": "¿For con contador o For Each?",
-      "text": "Los dos bucles pueden recorrer lo mismo; el que conviene depende de qué necesitas:\n\n- **For Each** cuando vas a tocar cada elemento una vez y no te importa su posición: limpiar, colorear, revisar. Es más corto y no hay fila de la que puedas equivocarte.\n- **For i = … To …** cuando el número importa: armar direcciones con la fila (`\"A\" & i`), avanzar de 2 en 2 con `Step`, recorrer al revés o saltar filas según una condición.\n\nTambién se combinan: un `For i` por filas puede llevar dentro un `For Each` por las celdas de esa fila — por ejemplo, revisar cada columna de la fila i. Y For Each no se limita a celdas sueltas: recorre `Range(\"A2:D13\").Rows` fila por fila, o los elementos de una matriz."
+      "text": "Los dos bucles pueden recorrer lo mismo; el que conviene depende de qué necesitas:\n\n- **For Each** cuando vas a tocar cada elemento una vez y no te importa su posición: limpiar, colorear, revisar. Es más corto y no hay fila de la que puedas equivocarte.\n- **For i = … To …** cuando el número importa: armar direcciones con la fila (`\"A\" & i`), avanzar de 2 en 2 con `Step`, recorrer al revés o saltar filas según una condición.\n\nTambién se combinan: un `For i` por filas puede llevar dentro un `For Each` por las celdas de esa fila — por ejemplo, revisar cada columna de la fila i. En Excel de escritorio, `For Each` también recorre colecciones como `Range(\"A2:D13\").Rows`; en este simulador puedes usarlo con matrices y con rangos de celdas."
     },
     {
       "title": "LCase, Trim y Replace: limpiar el texto",

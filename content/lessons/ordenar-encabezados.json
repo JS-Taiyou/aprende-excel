@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "ordenar",
   "duration": 7,
-  "order": 5,
+  "order": 4,
   "tags": ["ordenar", "encabezados", "mis datos tienen encabezados", "my data has headers", "fila de títulos", "títulos", "primera fila", "sort headers"],
   "concepts": ["ordenar", "ordenar-encabezados"],
   "prerequisites": ["ordenar-basico"],
@@ -83,7 +83,7 @@
       }
     ],
     "hints": [
-      "El cuadro Ordenar tiene la casilla «Mis datos tienen encabezados»: márcala antes de ordenar.",
+      "El **cuadro Ordenar** tiene la casilla «Mis datos tienen encabezados»: márcala antes de ordenar.",
       "Comprueba el menú «Ordenar por»: si ves «Columna A», la casilla está apagada y los títulos entrarán al orden.",
       "Datos → Ordenar; marca «Mis datos tienen encabezados»; nivel: Existencias → De menor a mayor; Aceptar."
     ],

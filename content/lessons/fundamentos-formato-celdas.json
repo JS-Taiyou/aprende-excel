@@ -5,14 +5,14 @@
   "level": "basico",
   "category": "fundamentos",
   "duration": 7,
-  "order": 5,
+  "order": 6,
   "tags": ["formato", "formato de celdas", "negrita", "bold", "cursiva", "italic", "relleno", "color de relleno", "color de fuente", "color", "alineación", "centrar", "centrar título", "align", "format cells"],
   "concepts": ["formato-celdas"],
   "prerequisites": ["fundamentos-escribir-datos"],
   "steps": [
     {
       "title": "El problema",
-      "text": "Le vas a enseñar la hoja a otra persona y todo se ve igual: no se distingue el encabezado de los datos, ni el título de la tabla, ni qué fila importa. Ahí es donde entra el **formato de celdas**.\n\nLo primero que hay que entender: el formato cambia la **apariencia**, no los datos. Si pones A1 en negrita y de rojo, la barra de fórmulas sigue mostrando exactamente el mismo contenido de siempre. Ordenar, filtrar y calcular funcionan igual.\n\nY un detalle que separa a quien domina Excel: centrar un título **no se hace con espacios**. Si escribes espacios antes del texto, el título queda descentrado en cuanto cambias el ancho de columna, y esos espacios cuentan como parte del dato. Los espacios son datos; la alineación es formato."
+      "text": "Le vas a enseñar la hoja a otra persona y todo se ve igual: no se distingue el encabezado de los datos, ni el título de la tabla, ni qué fila importa. Ahí es donde entra el **formato de celdas**.\n\nLo primero que hay que entender: el formato cambia la **apariencia**, no los datos. Si pones A1 en negrita y con color de fuente rojo, la barra de fórmulas sigue mostrando exactamente el mismo contenido de siempre. Ordenar, filtrar y calcular funcionan igual.\n\nY un detalle que separa a quien domina Excel: centrar un título **no se hace con espacios**. Si escribes espacios antes del texto, el título queda descentrado en cuanto cambias el ancho de columna, y esos espacios cuentan como parte del dato. Los espacios son datos; la alineación es formato."
     },
     {
       "title": "Negrita, cursiva y colores",

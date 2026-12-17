@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "ordenar",
   "duration": 8,
-  "order": 6,
+  "order": 8,
   "tags": ["ordenar", "desalinear", "expandir la selección", "continuar con la selección actual", "deshacer", "ctrl+z", "integridad", "sort", "columna sola"],
   "concepts": ["ordenar", "ordenar-error-columna"],
   "prerequisites": ["ordenar-varios-criterios"],

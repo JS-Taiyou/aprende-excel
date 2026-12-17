@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "ordenar",
   "duration": 8,
-  "order": 8,
+  "order": 10,
   "tags": ["ordenar", "color de celda", "relleno", "sort by color", "urgente", "marcar filas", "formato condicional", "semáforo"],
   "concepts": ["ordenar", "ordenar-por-color"],
   "prerequisites": ["ordenar-encabezados"],

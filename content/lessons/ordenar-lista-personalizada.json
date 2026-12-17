@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "ordenar",
   "duration": 8,
-  "order": 7,
+  "order": 9,
   "tags": ["ordenar", "lista personalizada", "custom list", "tallas", "tamaños", "chico mediano grande", "días de la semana", "meses", "categorías ordenadas", "sort"],
   "concepts": ["ordenar", "ordenar-lista-personalizada"],
   "prerequisites": ["ordenar-encabezados"],

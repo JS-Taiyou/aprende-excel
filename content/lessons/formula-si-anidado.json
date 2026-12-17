@@ -1,7 +1,7 @@
 {
   "id": "formula-si-anidado",
   "title": "SI anidado y las funciones Y y O",
-  "summary": "Asigna resultados por rangos poniendo un SI dentro de otro (la primera condición VERDADERO gana) y combina dos condiciones a la vez con Y y O. Conoce también la alternativa SI.CONJUNTO.",
+  "summary": "Asigna resultados por rangos poniendo un SI dentro de otro (la primera condición VERDADERA gana) y combina dos condiciones a la vez con Y y O. Conoce también la alternativa SI.CONJUNTO.",
   "level": "intermedio",
   "category": "formulas",
   "duration": 10,
@@ -18,7 +18,7 @@
       "title": "SI anidado: la primera condición que se cumple gana",
       "code": "=SI(B2>=90;\"A\";SI(B2>=80;\"B\";SI(B2>=70;\"C\";\"D\")))",
       "language": "formula",
-      "text": "Excel evalúa las condiciones **en orden**: si `B2>=90` es VERDADERO devuelve \"A\" y ya no mira el resto; si es FALSO, pasa al SI siguiente. El último SI ya no lleva condición pendiente: su valor_si_falso (\"D\") cubre «todo lo demás».\n\nPor eso el orden importa: escribe las condiciones de la más exigente a la más laxa (90, luego 80, luego 70). Si empezaras por `>=70`, un 95 recibiría \"C\" y jamás llegaría a \"A\"."
+      "text": "Excel evalúa las condiciones **en orden**: si `B2>=90` es VERDADERO devuelve \"A\" y ya no mira el resto; si es FALSO, pasa al SI siguiente. El último SI ya no lleva otra condición: su valor_si_falso (\"D\") cubre «todo lo demás».\n\nPor eso el orden importa: escribe las condiciones de la más exigente a la más laxa (90, luego 80, luego 70). Si empezaras por `>=70`, un 95 recibiría \"C\" y jamás llegaría a \"A\"."
     },
     {
       "title": "Combinar condiciones con Y y O",

@@ -8,7 +8,7 @@
   "order": 7,
   "tags": ["macro", "vba", "worksheetfunction", "sum", "average", "suma", "promedio", "total", "ordenar", "sort", "xldescending", "xlascending", "headeryes", "funciones de hoja", "ordenar con vba", "numberformat"],
   "concepts": ["macro", "vba-worksheetfunction", "vba-ordenar"],
-  "prerequisites": ["macro-celdas"],
+  "prerequisites": ["macro-for", "ordenar-basico"],
   "steps": [
     {
       "title": "El problema",

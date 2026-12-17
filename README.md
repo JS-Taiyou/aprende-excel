@@ -7,11 +7,11 @@ simulada** con un reto que se comprueba solo.
 
 ## Qué incluye
 
-- **Buscador híbrido** en Postgres: un intérprete de la consulta (74 conceptos de Excel, léxico con
+- **Buscador híbrido** en Postgres: un intérprete de la consulta (75 conceptos de Excel, léxico con
   erratas, nombres de función en español e inglés) + búsqueda por texto (tsvector), por parecido
   (trigramas) y, si activas pgvector, por significado (embeddings). Explica por qué coincide cada
   resultado y admite cuando todavía no hay lección de un tema.
-- **51 lecciones** con reto práctico: 8 de fundamentos, 14 de ordenar y filtrar (incluidos autofiltro,
+- **52 lecciones** con reto práctico: 9 de fundamentos, 14 de ordenar y filtrar (incluidos autofiltro,
   varios criterios, quitar duplicados y FILTRAR), 10 de fórmulas, 7 de texto y fechas, 4 de gráficas y 8 de
   macros. Cada reto se comprueba en vivo y tiene pistas progresivas.
 - **Simulador de Excel** en el navegador: hoja con selección y controlador de relleno, barra de

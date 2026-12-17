@@ -24,7 +24,7 @@
       "title": "Meses completos: SIFECHA",
       "code": "=SIFECHA(B3;$B$1;\"M\")",
       "language": "formula",
-      "text": "«¿Cuántos meses han pasado?» no es lo mismo que dividir los días entre 30. `SIFECHA(fecha_inicial; fecha_final; unidad)` (DATEDIF) cuenta meses **completos**: con `\"M\"` da meses, `\"Y\"` años, `\"D\"` días y `\"YM\"` los meses que sobran después de los años cumplidos. Es la función clásica para edades y antigüedades; Excel ya no la documenta, pero sigue funcionando en todas las versiones.\n\nLa fecha inicial debe ser la menor: al revés, devuelve `#¡NUM!`."
+      "text": "«¿Cuántos meses han pasado?» no es lo mismo que dividir los días entre 30. `SIFECHA(fecha_inicial; fecha_final; unidad)` (DATEDIF) cuenta meses **completos**: con `\"M\"` da meses, `\"Y\"` años, `\"D\"` días y `\"YM\"` los meses que sobran después de los años cumplidos. Es la función clásica para edades y antigüedades; existe por compatibilidad con Lotus 1-2-3 y el argumento MD tiene limitaciones conocidas.\n\nLa fecha inicial debe ser la menor: al revés, devuelve `#¡NUM!`."
     },
     {
       "title": "Vencimientos: FECHA.MES",

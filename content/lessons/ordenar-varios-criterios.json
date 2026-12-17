@@ -5,7 +5,7 @@
   "level": "intermedio",
   "category": "ordenar",
   "duration": 8,
-  "order": 4,
+  "order": 7,
   "tags": ["ordenar", "varios criterios", "múltiples columnas", "niveles de ordenación", "dos columnas", "agregar nivel", "desempatar", "sort", "multi-level sort"],
   "concepts": ["ordenar", "ordenar-multicriterio", "ordenar-desc"],
   "prerequisites": ["ordenar-basico"],
@@ -85,7 +85,8 @@
       }
     ],
     "hints": [
-      "Ve a la pestaña Datos y abre el botón Ordenar (no los botones rápidos de A a Z).",
+      "Ve a la pestaña **Datos** y abre el botón **Ordenar** (no los botones rápidos de A a Z).",
+
       "El cuadro de diálogo admite varios niveles: usa el botón «Agregar nivel».",
       "Nivel 1: Categoría → De A a Z. Nivel 2: Importe → De mayor a menor."
     ],

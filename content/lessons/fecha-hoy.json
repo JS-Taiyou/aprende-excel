@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "texto-fechas",
   "duration": 7,
-  "order": 5,
+  "order": 4,
   "tags": ["hoy", "today", "ahora", "now", "fecha de hoy", "fecha actual", "fecha automática", "sumar días", "vencimiento"],
   "concepts": ["funciones-fecha"],
   "prerequisites": ["fundamentos-escribir-datos"],
@@ -18,7 +18,7 @@
       "title": "HOY y AHORA (y por qué puedes sumar días)",
       "code": "=HOY()+30",
       "language": "formula",
-      "text": "`HOY()` (TODAY) devuelve la fecha del día y `AHORA()` (NOW) la fecha con la hora. No llevan argumentos: se escriben con el paréntesis vacío.\n\nY aquí está el truco útil: **las fechas son números**. Excel cuenta días desde el 30/12/1899, así que el 15/03/2025 es el número 45731. Por eso la aritmética funciona: `=HOY()+30` es la fecha que será dentro de 30 días, y `=DIAS(fecha_final; fecha_inicial)` da los días entre dos fechas."
+      "text": "`HOY()` (TODAY) devuelve la fecha del día y `AHORA()` (NOW) la fecha con la hora. No llevan argumentos: se escriben con el paréntesis vacío.\n\nY aquí está el truco útil: **las fechas son números**. Cada fecha se guarda como un número de serie; el 15/03/2025, por ejemplo, equivale a 45731. Por eso la aritmética funciona: `=HOY()+30` es la fecha que será dentro de 30 días, y `=DIAS(fecha_final; fecha_inicial)` da los días entre dos fechas."
     },
     {
       "title": "Se actualiza sola: cuándo sí y cuándo no",

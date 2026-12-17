@@ -4,6 +4,7 @@
  */
 import { lettersToCol, parseRange, rangesEqual, type RangeRef } from '../model/refs';
 import { runMacroSync } from '../vba';
+import { copyCells } from '../model/ops';
 import type { SolutionOp } from '../../../shared/lesson';
 import type { ExerciseSession } from './session';
 import type { CellFormat } from '../model/types';
@@ -39,6 +40,12 @@ export function applySolution(session: ExerciseSession, ops: SolutionOp[]): void
       case 'write':
         session.write(op.cell, String(op.value));
         break;
+      case 'copy': {
+        const from = rangeOf(op.from);
+        if (!from) throw new Error(`La solución copia el rango «${op.from}» y no es válido.`);
+        session.commit(book => copyCells(book, { sheet: book.active, range: from }, { sheet: book.active, address: op.to }, op.cut ?? false));
+        break;
+      }
       case 'fill': {
         const from = rangeOf(op.from);
         const to = rangeOf(op.to);

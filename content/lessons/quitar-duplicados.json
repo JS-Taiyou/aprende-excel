@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "ordenar",
   "duration": 6,
-  "order": 12,
+  "order": 6,
   "tags": ["quitar duplicados", "eliminar duplicados", "duplicados", "remove duplicates", "datos", "limpiar datos", "clientes", "correo"],
   "concepts": ["quitar-duplicados", "filtrar"],
   "prerequisites": ["filtrar-autofiltro"],
@@ -31,7 +31,7 @@
   "exercise": {
     "scenario": "Tienes una lista de 18 clientes en la que varios correos aparecen más de una vez, a veces con distinto nombre o en mayúsculas. Quieres dejar una sola fila por correo.",
     "instructions": [
-      "Deja una sola fila por correo: las 12 primeras apariciones, en su orden original.",
+      "Deja una sola fila por correo: 12 correos únicos, conservando la primera aparición de cada uno en su orden original.",
       "Asegúrate de que no quede nada debajo de la lista limpia (las filas 14 a 19 deben quedar vacías).",
       "Usa **Datos → Quitar duplicados** con toda la tabla seleccionada; no borres filas a mano."
     ],

@@ -277,7 +277,7 @@ describe('evaluador', () => {
     expect(f(b, 'A6', '=ORDENAR.POR(A1:A3;B1:B3)')).toBe(1);
     expect(v(b, 'A8')).toBe(3);
     writeCell(b, undefined, 'F2', 'obstáculo');
-    expect(errCode(f(b, 'F1', '=ORDENAR(A1:A3)'))).toBe('#¡DESBCM!');
+    expect(errCode(f(b, 'F1', '=ORDENAR(A1:A3)'))).toBe('#¡DESBORDAMIENTO!');
     expect(errCode(f(b, 'F5', '=FILTRAR(A1:A3;A1:A3>99)'))).toBe('#¡CALC!');
     expect(f(b, 'F8', '=FILTRAR(A1:A3;A1:A3>99;"nada")')).toBe('nada');
     expect(() => writeCell(b, undefined, 'E2', 'x')).toThrow(/matriz/);

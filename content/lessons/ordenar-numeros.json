@@ -83,7 +83,7 @@
       }
     ],
     "hints": [
-      "Un solo criterio: en el cuadro Ordenar, la columna Importe con orden De mayor a menor.",
+      "Un solo criterio: en el **cuadro Ordenar**, la columna **Importe** con orden **De mayor a menor**.",
       "Marca «Mis datos tienen encabezados» para que los títulos no entren al orden.",
       "Datos → Ordenar; nivel: Importe → De mayor a menor; Aceptar. Al terminar, la primera fila de datos debe ser la impresora multifuncional."
     ],

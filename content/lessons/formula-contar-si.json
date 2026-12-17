@@ -30,7 +30,7 @@
       "title": "Varias condiciones a la vez: las versiones .CONJUNTO",
       "code": "=SUMAR.SI.CONJUNTO(C2:C17;B2:B17;\"Bebidas\";C2:C17;\">500\")",
       "language": "formula",
-      "text": "Cuando necesitas dos o más condiciones (Bebidas **y** importe mayor a 500), usa las versiones `.CONJUNTO`: `CONTAR.SI.CONJUNTO` y `SUMAR.SI.CONJUNTO` reciben pares de rango;criterio, uno por condición.\n\nOjo con el orden: en `SUMAR.SI.CONJUNTO` el rango a suma va **primero**, y después vienen los pares; es al revés que en SUMAR.SI.",
+      "text": "Cuando necesitas dos o más condiciones (Bebidas **y** importe mayor a 500), usa las versiones `.CONJUNTO`: `CONTAR.SI.CONJUNTO` y `SUMAR.SI.CONJUNTO` reciben pares de rango;criterio, uno por condición.\n\nOjo con el orden: en `SUMAR.SI.CONJUNTO` el rango a sumar va **primero**, y después vienen los pares; es al revés que en SUMAR.SI.",
       "tip": "Si CONTAR.SI devuelve 0 cuando juras que hay coincidencias, casi siempre hay espacios de más en los datos. Envuelve el criterio o la columna con ESPACIOS para limpiarlos."
     }
   ],

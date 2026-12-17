@@ -5,14 +5,14 @@
   "level": "basico",
   "category": "fundamentos",
   "duration": 8,
-  "order": 6,
+  "order": 7,
   "tags": ["formato de números", "formato número", "moneda", "currency", "porcentaje", "percent", "decimales", "número", "fecha", "date", "número de serie", "serial", "pesos", "dinero", "número format"],
   "concepts": ["formato-numeros"],
   "prerequisites": ["fundamentos-escribir-datos"],
   "steps": [
     {
       "title": "El problema",
-      "text": "La lista salió del sistema sin vestir: precios como `42.5`, descuentos como `0.1` y fechas que llegaron como números como `45719`. Se puede leer, pero cuesta trabajo y se presta a confusiones.\n\nLo importante antes de tocar nada: **cambiar el formato no cambia el valor**. La celda sigue guardando 42.5; solo cambia lo que se pinta en la cuadrícula. La prueba está en la **barra de fórmulas**: selecciona la celda y ahí verás el valor real, siempre."
+      "text": "La lista salió del sistema sin vestir: precios como `42.5`, descuentos como `0.1` y fechas que llegaron como números de serie (`45719`). Se puede leer, pero cuesta trabajo y se presta a confusiones.\n\nLo importante antes de tocar nada: **cambiar el formato no cambia el valor**. La celda sigue guardando 42.5; solo cambia lo que se pinta en la cuadrícula. La prueba está en la **barra de fórmulas**: selecciona la celda y ahí verás el valor real, siempre."
     },
     {
       "title": "Cómo se hace",
@@ -26,7 +26,7 @@
     },
     {
       "title": "Error común: escribir el símbolo a mano",
-      "text": "Si escribes `$42.5` o `16%` en la celda, Excel entiende **texto**: la celda se alinea a la izquierda, no se puede sumar bien y al ordenar se comporta de forma rara. El número se volvió etiqueta.\n\nDeja el número limpio y deja que el formato ponga el símbolo: selecciona y elige **Moneda** o **Porcentaje**. El valor queda numérico y la apariencia, profesional.",
+      "text": "Si escribes `$42.5` o `16%` en la celda, Excel entiende **texto**: la celda se alinea a la izquierda, no se puede sumar bien y al ordenar se comporta de forma rara. El número se volvió una etiqueta.\n\nDeja el número limpio y deja que el formato ponga el símbolo: selecciona y elige **Moneda** o **Porcentaje**. El valor queda numérico y la apariencia, profesional.",
       "tip": "¿Y puedo seguir operando con un número al que le puse Moneda o Porcentaje? Sí: el formato es solo apariencia; en la barra de fórmulas el valor sigue siendo el número original."
     }
   ],
@@ -36,7 +36,7 @@
       "Selecciona B2:B13 y dale formato Moneda.",
       "Selecciona C2:C13 y dale formato Porcentaje.",
       "La columna D trae las fechas como números de serie: selecciónala (D2:D13) y dale formato Fecha.",
-      "Selecciona E2:E13 y dale formato Decimal para ver los pesos con dos decimales.",
+      "Selecciona E2:E13 y dale formato Decimal para ver los kilogramos con dos decimales.",
       "Revisa la barra de fórmulas: los valores siguen siendo los números originales, sin $ ni % escritos a mano."
     ],
     "sheets": [

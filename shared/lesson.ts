@@ -80,6 +80,7 @@ export const sortLevelSchema = z.object({
 export const solutionOpSchema = z.discriminatedUnion('op', [
   z.object({ op: z.literal('select'), range: z.string(), sheet: z.string().optional() }),
   z.object({ op: z.literal('write'), cell: z.string(), value: z.union([z.string(), z.number(), z.boolean()]), sheet: z.string().optional() }),
+  z.object({ op: z.literal('copy'), from: z.string(), to: z.string(), cut: z.boolean().optional(), sheet: z.string().optional() }),
   z.object({ op: z.literal('fill'), from: z.string(), to: z.string(), sheet: z.string().optional() }),
   z.object({
     op: z.literal('format'),
@@ -190,7 +191,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   macros: 'Macros y VBA',
 };
 
-export const CATEGORY_ORDER: Category[] = ['fundamentos', 'ordenar', 'formulas', 'texto-fechas', 'graficas', 'macros'];
+export const CATEGORY_ORDER: Category[] = ['fundamentos', 'formulas', 'texto-fechas', 'ordenar', 'graficas', 'macros'];
 
 export const CATEGORY_DESCRIPTION: Record<Category, string> = {
   fundamentos: 'Moverse por la hoja, introducir datos, formatos y referencias.',

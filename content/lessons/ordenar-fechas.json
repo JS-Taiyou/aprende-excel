@@ -82,7 +82,7 @@
     ],
     "hints": [
       "Las fechas se ordenan como números: «De mayor a menor» es lo mismo que «primero la más reciente».",
-      "En el cuadro Ordenar, el nivel debe apuntar a la columna Fecha, no a Pedido ni a Cliente.",
+      "En el **cuadro Ordenar**, el nivel debe apuntar a la columna **Fecha**, no a **Pedido** ni a **Cliente**.",
       "Datos → Ordenar; marca «Mis datos tienen encabezados»; nivel: Fecha → De mayor a menor; Aceptar."
     ],
     "solution": "Datos → Ordenar. Marca «Mis datos tienen encabezados». Nivel: Fecha, De mayor a menor. Aceptar: los pedidos más recientes quedan arriba porque las fechas se ordenan como números."

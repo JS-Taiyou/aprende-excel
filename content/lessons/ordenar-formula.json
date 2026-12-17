@@ -5,10 +5,10 @@
   "level": "avanzado",
   "category": "ordenar",
   "duration": 10,
-  "order": 10,
+  "order": 14,
   "tags": ["ordenar", "función ordenar", "sort", "matriz dinámica", "derrame", "spill", "copia ordenada", "sin modificar datos", "microsoft 365"],
   "concepts": ["ordenar", "ordenar-formula"],
-  "prerequisites": ["fundamentos-referencias"],
+  "prerequisites": ["ordenar-varios-criterios", "filtrar-formula"],
   "steps": [
     {
       "title": "El problema: ordenar sin tocar el original",

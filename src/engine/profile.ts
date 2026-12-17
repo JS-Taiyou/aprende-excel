@@ -39,7 +39,7 @@ export const ERROR_EN: Record<string, string> = {
   '#N/D': '#N/A',
   '#¡NUM!': '#NUM!',
   '#NULO!': '#NULL!',
-  '#¡DESBCM!': '#SPILL!',
+  '#¡DESBORDAMIENTO!': '#SPILL!',
   '#¡CALC!': '#CALC!',
 };
 

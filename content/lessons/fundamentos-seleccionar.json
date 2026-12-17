@@ -17,16 +17,16 @@
     },
     {
       "title": "Clic, arrastre y Shift",
-      "text": "- **Clic**: selecciona una sola celda.\n- **Arrastrar**: haz clic en la primera celda y, sin soltar, recorre hasta la última. Ese bloque es un **rango**, y se escribe con la primera y la última celda separadas por dos puntos: `B2:D5`.\n- **Mayús + clic**: haz clic en la primera celda y después en la última con Mayús pulsado; ideal para rangos largos donde arrastrar se pasa de largo.\n- **Mayús + flechas**: extiende la selección celda a celda desde la celda activa."
+      "text": "- **Clic**: selecciona una sola celda.\n- **Arrastrar**: haz clic en la primera celda y, sin soltar, recorre hasta la última. Ese bloque es un **rango**, y se escribe con la primera y la última celda separadas por dos puntos: `B2:D5`.\n- **Mayús + flechas**: extiende la selección celda a celda desde la celda activa.\n- También puedes escribir el rango en el **cuadro de nombre** (por ejemplo `B2:D5`) y pulsar Enter.\n\nEn Excel de escritorio, **Mayús + clic** también selecciona un rango; en el simulador lo hacemos arrastrando o con el cuadro de nombre."
     },
     {
       "title": "Columnas, filas completas y Ctrl+A",
-      "text": "Para tomar una **columna completa**, haz clic en su letra, el encabezado gris de arriba; para una **fila completa**, haz clic en su número, el de la izquierda. Si estás dentro de una tabla y pulsas **Ctrl+A**, Excel selecciona la **región actual**: toda la tabla que rodea a la celda activa, sin necesidad de medir dónde termina.",
+      "text": "Para seleccionar una **tabla completa**, pulsa **Ctrl+A** estando dentro de los datos: Excel selecciona la **región actual** de un golpe. En Excel de escritorio puedes hacer clic en la letra de una columna o en el número de una fila para seleccionarlos enteros; en el simulador puedes escribir un rango en el **cuadro de nombre** (por ejemplo `B:B` para toda la columna B) y pulsar Enter.",
       "tip": "Ctrl+A es el paso perfecto antes de ordenar o dar formato a una tabla completa: no importa si la tabla tiene 10 o 500 filas."
     },
     {
       "title": "Rangos que no se tocan",
-      "text": "A veces interesan celdas separadas, por ejemplo los totales de dos columnas que están lejos una de la otra. Mantén **Ctrl** pulsado mientras haces clic o arrastras y la selección acumula rangos sin soltar los anteriores. En esta lección solo usarás rangos continuos, pero es bueno saber que existe.",
+      "text": "A veces interesan celdas separadas, por ejemplo los totales de dos columnas que están lejos una de la otra. En Excel de escritorio mantienes **Ctrl** pulsado mientras haces clic para acumular rangos sin soltar los anteriores; en el simulador, por ahora, las selecciones son continuas. En esta lección solo usarás rangos continuos, pero es bueno saber que existe.",
       "tip": "Cada selección nueva reemplaza a la anterior; solo la última cuenta cuando se revisa el trabajo."
     }
   ],
@@ -34,11 +34,11 @@
     "scenario": "La lista de pedidos pendientes de «Eventos del Bajío» llegó con dos huecos. Practica tus nuevas habilidades de selección y, de paso, completa los datos que faltan.",
     "instructions": [
       "Practica: haz clic en B2 y, sin soltar, arrastra hasta D5. El cuadro de nombre debe mostrar B2:D5.",
-      "Practica: haz clic en D2 y extiende la selección con Mayús+clic hasta D9.",
-      "Practica: haz clic en la letra B, el encabezado de la columna, para seleccionar la columna completa.",
+      "Practica: escribe D2:D9 en el cuadro de nombre y pulsa Enter para seleccionar ese rango.",
+      "Practica: escribe B:B en el cuadro de nombre y pulsa Enter para seleccionar la columna B completa.",
       "Escribe Monterrey en C7: es la ciudad que falta en el pedido de Iván Castro.",
       "Escribe 850 en D9: el importe pendiente del pedido de Mario Lara.",
-      "Para terminar, deja seleccionado exactamente el rango A1:D13 (clic en A1 y Mayús+clic en D13, o Ctrl+A con una celda de la tabla activa)."
+      "Para terminar, deja seleccionado exactamente el rango A1:D13 (clic en A1 y arrastra hasta D13, o Ctrl+A con una celda de la tabla activa)."
     ],
     "sheets": [
       {
@@ -82,9 +82,9 @@
     "hints": [
       "En los pasos de práctica puedes soltar sin miedo: cada selección nueva reemplaza a la anterior y al final solo cuenta la última.",
       "Los huecos son C7 (la ciudad) y D9 (el importe): haz clic en cada celda, escribe el dato y confirma con Enter.",
-      "La selección final debe ser exactamente A1:D13: clic en A1, Mayús+clic en D13; con Ctrl+A, asegúrate de estar dentro de la tabla para que la región sea justamente esa."
+      "La selección final debe ser exactamente A1:D13: clic en A1 y arrastra hasta D13; con Ctrl+A, asegúrate de estar dentro de la tabla para que la región sea justamente esa."
     ],
-    "solution": "Practica las selecciones que quieras y luego escribe Monterrey en C7 y 850 en D9. Termina seleccionando el rango A1:D13 con clic en A1 y Mayús+clic en D13."
+    "solution": "Practica las selecciones que quieras y luego escribe Monterrey en C7 y 850 en D9. Termina seleccionando el rango A1:D13 con clic en A1 y arrastrando hasta D13."
   },
   "solution": [
     { "op": "write", "cell": "C7", "value": "Monterrey" },

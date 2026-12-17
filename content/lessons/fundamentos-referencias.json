@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "fundamentos",
   "duration": 8,
-  "order": 8,
+  "order": 9,
   "tags": ["referencias", "referencias relativas", "copiar fórmula", "rellenar", "controlador de relleno", "fill", "arrastrar fórmula", "fórmula en columna", "multiplicar columnas", "calcular columna", "relative references"],
   "concepts": ["referencias-relativas", "rellenar-formulas"],
   "prerequisites": ["fundamentos-series"],
@@ -61,12 +61,12 @@
     "checks": [
       {
         "type": "cells",
-        "description": "D2:D13 contiene la fórmula copiada con referencias relativas (D2 = =B2*C2, D3 = =B3*C3…).",
+        "description": "D2:D13 contiene la fórmula copiada con referencias relativas (D2: =B2*C2, D3: =B3*C3…).",
         "detail": { "cells": [ { "ref": "D2:D13", "formula": true, "template": "=B2*C2" } ] }
       },
       {
         "type": "cells",
-        "description": "E2:E13 contiene la fórmula copiada con referencias relativas (E2 = =D2*0.16, E3 = =D3*0.16…).",
+        "description": "E2:E13 contiene la fórmula copiada con referencias relativas (E2: =D2*0.16, E3: =D3*0.16…).",
         "detail": { "cells": [ { "ref": "E2:E13", "formula": true, "template": "=D2*0.16" } ] }
       },
       {

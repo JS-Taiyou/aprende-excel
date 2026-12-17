@@ -45,7 +45,12 @@ escribe una lección **que enseñe** y que pase las pruebas automáticas.
   enseña la lección** (si la lección es del cuadro Ordenar, usa `sort`; si es de fórmulas,
   `write` + `fill`). No se muestra en la interfaz: la usan las pruebas y el botón
   «Aplicar solución».
-* `prerequisites`: ids de lecciones que existen (o de las que ya están planeadas).
+* `prerequisites`: ids de lecciones que existen (o de las que ya están planeadas). Deben quedar
+  **antes** que la lección en el recorrido: en una categoría anterior de `CATEGORY_ORDER` o con un
+  `order` menor dentro de la misma. No uses una función o herramienta que solo se explica después.
+* `order` y `level`: dentro de cada categoría, agrupa `basico`, luego `intermedio` y al final
+  `avanzado`; una lección básica no debe aparecer después de una avanzada. El recorrido de
+  categorías es fundamentos → fórmulas → texto/fechas → ordenar/filtrar → gráficas → macros.
 
 ## Datos del reto
 

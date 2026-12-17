@@ -1,7 +1,7 @@
 {
   "id": "grafica-linea-tendencia",
   "title": "Gráfica de línea: ver la tendencia a lo largo del tiempo",
-  "summary": "Usa una gráfica de línea para mostrar la tendencia de tickets cerrados a lo largo del año y compararlos contra una meta constante.",
+  "summary": "Usa una gráfica de línea para mostrar la tendencia de tickets cerrados a lo largo del año y compararlos contra una meta trimestral.",
   "level": "basico",
   "category": "graficas",
   "duration": 7,
@@ -20,7 +20,7 @@
     },
     {
       "title": "Cómo funciona por dentro",
-      "text": "Cada serie es una línea. Los puntos están sobre los meses, que actúan como categorías. La serie **Meta** se dibuja como una línea horizontal de referencia; la serie **Cerrados** muestra la tendencia real. Las líneas funcionan mejor cuando las categorías tienen un orden natural (tiempo); si las categorías no tienen orden, las columnas suelen ser más claras."
+      "text": "Cada serie es una línea. Los puntos están sobre los meses, que actúan como categorías. La serie **Meta** se dibuja como una línea de referencia que sube cada trimestre; la serie **Cerrados** muestra la tendencia real. Las líneas funcionan mejor cuando las categorías tienen un orden natural (tiempo); si las categorías no tienen orden, las columnas suelen ser más claras."
     },
     {
       "title": "Cuándo NO usar línea",

@@ -20,7 +20,7 @@
     },
     {
       "title": "La cinta de opciones",
-      "text": "En la parte superior está la **cinta de opciones**, organizada en pestañas. En **Inicio** viven los formatos de uso diario (negrita, colores, alineación, formato de números); en **Datos** está el ordenamiento y las herramientas para listas; en **Fórmulas** encuentras las funciones y el botón **Insertar función**.\n\nLas pestañas no son fijas: según lo que hagas (una tabla, una gráfica, una macro) aparecen pestañas extra. Si no encuentras un botón, pregúntate primero en qué pestaña vive.",
+      "text": "En la parte superior está la **cinta de opciones**, organizada en pestañas. En el simulador ves **Inicio**, **Insertar**, **Datos** y **Fórmulas**: en **Inicio** viven los formatos de uso diario (negrita, colores, alineación, formato de números); en **Insertar**, los gráficos; en **Datos**, el ordenamiento y las herramientas para listas; y en **Fórmulas**, las funciones y el botón **Insertar función**.\n\nEn Excel de escritorio aparecen además pestañas contextuales según lo que hagas (una tabla, una gráfica, una macro). Si no encuentras un botón, pregúntate primero en qué pestaña vive.",
       "tip": "Pasar el puntero sobre un botón muestra su nombre y para qué sirve: es la forma más rápida de explorar la cinta sin miedo."
     },
     {
@@ -34,7 +34,7 @@
     "instructions": [
       "Haz clic en la celda E1 (o muévete hasta ella con las flechas): fíjate cómo su dirección aparece en el cuadro de nombre.",
       "Escribe Total en E1 y confirma con Enter.",
-      "Haz clic en E2 y escribe 4320 desde la barra de fórmulas (es el valor del primer producto: 24 martillos de $180). Confirma con Enter.",
+      "Haz clic en E2 y escribe 4320 desde la barra de fórmulas (es el valor del primer producto: 24 martillos a $180). Confirma con Enter.",
       "Para terminar, selecciona el rango A1:E12: haz clic en A1 y, sin soltar, arrastra hasta E12."
     ],
     "sheets": [

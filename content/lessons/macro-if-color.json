@@ -47,7 +47,7 @@
       "En Marcar(), recorre la tabla con `For i = 2 To 13 … Next i` (la fila la controla `i`).",
       "En cada vuelta, compara existencias contra mínimo con `If Cells(i, 2).Value < Cells(i, 3).Value Then` … `End If`.",
       "Dentro del If, pinta la fila completa: `Range(\"A\" & i & \":D\" & i).Interior.Color = RGB(255, 199, 206)`.",
-      "Pulsa Ejecutar y revisa la hoja: las filas 6 y 7 quedaron en rojo claro y las demás sin relleno. Después ejecútala Paso a paso y observa cómo el If se salta el pintado en las filas que cumplen."
+      "Pulsa Ejecutar y revisa la hoja: las filas 6 y 7 quedaron en rojo claro y las demás sin relleno. Después, ejecútala paso a paso y observa cómo el If se salta el pintado en las filas que no cumplen."
     ],
     "sheets": [
       {

@@ -238,6 +238,7 @@ Los nombres disponibles están en `src/engine/retos/validators.ts`.
 ```jsonc
 [ { "op": "select", "range": "B2:D5" },
   { "op": "write", "cell": "E2", "value": "=C2*D2" },
+  { "op": "copy", "from": "A1:D5", "to": "F1" },               // copia valores, fórmulas y formato; cut: true para cortar
   { "op": "fill", "from": "E2", "to": "E13" },                 // como arrastrar el controlador de relleno
   { "op": "format", "range": "B2:B5", "bold": true, "fill": "#FFC7CE", "format": "percent" },
   { "op": "clear", "range": "D2:D13", "what": "contents" },   // contents (por defecto) | formats | all

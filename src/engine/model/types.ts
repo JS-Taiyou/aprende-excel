@@ -19,7 +19,7 @@ export const ERR_TEXT: Record<ErrCode, string> = {
   NA: '#N/D',
   NUM: '#¡NUM!',
   NULL: '#NULO!',
-  SPILL: '#¡DESBCM!',
+  SPILL: '#¡DESBORDAMIENTO!',
   CALC: '#¡CALC!',
 };
 

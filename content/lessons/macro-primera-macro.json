@@ -6,7 +6,7 @@
   "category": "macros",
   "duration": 10,
   "order": 1,
-  "tags": ["macro", "vba", "primera macro", "sub", "end sub", "editor de vba", "msgbox", "ejecutar macro", "paso a paso", "macro basica", "automatizar"],
+  "tags": ["macro", "vba", "primera macro", "sub", "end sub", "editor de vba", "msgbox", "ejecutar macro", "paso a paso", "macro básica", "automatizar"],
   "concepts": ["macro", "vba-editor"],
   "steps": [
     {

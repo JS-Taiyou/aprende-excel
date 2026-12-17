@@ -24,7 +24,7 @@
       "title": "Las cuatro de siempre",
       "code": "=MAX(B2:B13)",
       "language": "formula",
-      "text": "- `SUMA(rango)`: suma el rango. **Ignora el texto y las celdas vacías**, así que no importa si una celda tiene una nota o está en blanco.\n- `PROMEDIO(rango)`: la media aritmética. Es la suma dividida entre cuántos números hay, pero calculado solo: sin contar a mano ni equivocarte con el divisor. También ignora texto y vacías.\n- `MAX(rango)`: el número más grande.\n- `MIN(rango)`: el número más pequeño.\n\nLas cuatro reciben el mismo tipo de argumento, así que aprendiendo una, aprendes las demás."
+      "text": "- `SUMA(rango)`: suma el rango. **Ignora el texto y las celdas vacías**, así que no importa si una celda tiene una nota o está en blanco.\n- `PROMEDIO(rango)`: la media aritmética. Es la suma dividida entre cuántos números hay, calculado automáticamente: sin contar a mano ni equivocarte con el divisor. También ignora texto y vacías.\n- `MAX(rango)`: el número más grande.\n- `MIN(rango)`: el número más pequeño.\n\nLas cuatro reciben el mismo tipo de argumento, así que aprendiendo una, aprendes las demás."
     },
     {
       "title": "Un detalle que arruina todo",

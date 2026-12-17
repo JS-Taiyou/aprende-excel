@@ -5,7 +5,7 @@
   "level": "basico",
   "category": "texto-fechas",
   "duration": 8,
-  "order": 6,
+  "order": 5,
   "tags": ["año", "mes", "día", "fecha", "year", "month", "day", "separar fecha", "armar fecha", "partes de una fecha", "primer día del mes"],
   "concepts": ["funciones-fecha"],
   "prerequisites": ["fecha-hoy"],
