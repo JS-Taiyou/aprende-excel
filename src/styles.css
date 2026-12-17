@@ -166,12 +166,16 @@
 }
 .xl-table th,
 .xl-table td {
+  /* Alto exacto de 22 px (border-box): la línea mide 21 y el borde inferior 1. Si la línea midiera
+     22, la celda crecería a 23 px y el contorno de selección (que supone 22 por fila) iría quedándose
+     corto un píxel por fila. */
+  box-sizing: border-box;
   height: 22px;
   padding: 0 5px;
   border-right: 1px solid #e2e2e2;
   border-bottom: 1px solid #e2e2e2;
   overflow: hidden;
-  line-height: 22px;
+  line-height: 21px;
   white-space: nowrap;
   font-weight: 400;
 }
@@ -179,10 +183,12 @@
   position: sticky;
   top: 0;
   z-index: 2;
+  height: 24px;
   background: #f5f6f5;
   color: #4b5563;
   text-align: center;
   font-size: 12px;
+  line-height: 23px;
   border-bottom-color: #c9c9c9;
 }
 .xl-table tbody th.xl-rowhead {
