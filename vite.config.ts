@@ -23,6 +23,8 @@ export default defineConfig(({ command }) => ({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: {
+    // Permite abrir la app desde otros dispositivos de la red local (web y /api por el mismo origen).
+    host: '0.0.0.0',
     port: 5173,
     proxy: { '/api': { target: 'http://127.0.0.1:8787', agent: apiAgent } },
   },

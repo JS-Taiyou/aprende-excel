@@ -27,8 +27,8 @@ const app = createApp({
   exposeErrors: true,
 });
 
-const server = serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, info => {
-  console.log(`API de Aprende Excel en http://127.0.0.1:${info.port}`);
+const server = serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, info => {
+  console.log(`API de Aprende Excel escuchando en el puerto ${info.port} (local y red local)`);
 });
 
 // Node 24+ en Windows: `destroySoon()` hace end() y destroy() en cuanto termina el write. Para una

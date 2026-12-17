@@ -52,6 +52,10 @@ npm run dev        # API en http://127.0.0.1:8787 y web en http://localhost:5173
 
 Abre <http://localhost:5173>. Con Bun usa `bun install` y `bun run <script>` de la misma forma.
 
+Para probar desde otro dispositivo de la red local, abre `http://<IP-de-tu-PC>:5173`: la web y el API
+escuchan en `0.0.0.0`, y `/api` sigue pasando por el proxy de Vite. Si Windows bloquea la conexión,
+permite **Node.js** en el firewall para redes privadas.
+
 ## Scripts
 
 | Comando | Qué hace |
