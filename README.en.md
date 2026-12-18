@@ -34,15 +34,14 @@ It is designed for the tasks that come up in office work: sorting and filtering 
 | Build and tests | Vite 8, Vitest, strict TypeScript |
 | API | Hono, with the same code for Node and Cloudflare Workers |
 | Data | PostgreSQL, Drizzle ORM, and Neon in production |
-| Search | Intent interpreter, `tsvector`, `pg_trgm`, Reciprocal Rank Fusion, and optional pgvector |
-| AI | Workers AI with `@cf/baai/bge-m3` for embeddings |
+| Search | Intent interpreter, `tsvector`, `pg_trgm`, and Reciprocal Rank Fusion |
 | Infrastructure | Cloudflare Workers, Hyperdrive, and automated deployment with GitHub Actions |
 
 ## Engineering details
 
 - **Excel engine written in TypeScript**: includes a sheet model, editing operations, a formula parser and evaluator, charts, challenges with undo/redo, and a VBA interpreter. It does not depend on Excel or an external service to practice.
 - **Executable content**: each lesson is a JSON with data, challenge, hints, and solution. Tests verify that the initial sheet is not already solved and that the solution does complete the exercise. This way, a content change can fail in CI before reaching production.
-- **Hybrid search**: a lexicon of 75 concepts recognizes intents, function names in two languages, and typos. Postgres provides text and trigrams; Workers AI adds meaning when embeddings are available. Reciprocal Rank Fusion combines the layers, and the response explains why each result matches.
+- **Hybrid search**: a lexicon of 75 concepts recognizes intents, function names in two languages, and typos. Postgres provides text search and trigram similarity; Reciprocal Rank Fusion combines the layers, and the response explains why each result matches.
 - **Two runtimes without duplicating the API**: Hono shares routes and logic between Node and Workers. In production, Hyperdrive keeps the Neon pool and each request opens its own `pg.Client`, avoiding shared sockets between requests.
 - **CI/CD with real deployment**: every pull request runs typecheck, content verification, tests, and build. A push to `main` also applies migrations, loads the catalog, and deploys the Worker and custom domain.
 
@@ -58,16 +57,15 @@ browser ── React 19 + shadcn/ui (src/)
                  │
                  ▼
         Postgres local / Neon + Hyperdrive
-        lessons · concepts · lesson_progress · user_state · lesson_embeddings
+        lessons · concepts · lesson_progress · user_state
 ```
 
 ### Search (`/api/search?q=`)
 
 1. **Intent** (`api/search/intent/`): normalizes and lemmatizes Spanish, detects concepts, recognizes functions in Spanish or English, and corrects typos like "buscarg".
-2. **Retrieval**: queries text with `tsvector`, similarity with `pg_trgm`, and vectors with pgvector when available.
+2. **Retrieval**: queries text with `tsvector` and similarity with `pg_trgm`.
 3. **Fusion**: combines the rankings and prioritizes understood concepts. If the topic is clear but no lesson exists yet, it reports it in `note` instead of returning irrelevant results.
 
-The semantic layer activates if the Worker has the `AI` binding and `lesson_embeddings` exists. To generate vectors, use `POST /api/admin/reindex` with the `Authorization` header and the `ADMIN_SECRET` value.
 
 ### Excel engine (`src/engine/`)
 
@@ -80,7 +78,7 @@ The semantic layer activates if the Worker has the `AI` binding and `lesson_embe
 
 ## Run locally
 
-Requirements: Node 22 or higher and PostgreSQL 14 or higher, with permission to create `pg_trgm` and `unaccent`. `pgvector` is optional for semantic search.
+Requirements: Node 22 or higher and PostgreSQL 14 or higher, with permission to create `pg_trgm` and `unaccent`. You only need `pgvector` to experiment with the semantic layer described below; it is not required to use the app.
 
 ```bash
 git clone https://github.com/JS-Taiyou/aprende-excel.git
@@ -146,7 +144,7 @@ Required secrets in GitHub:
 - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 - `DATABASE_URL`, using the pooled Neon string.
 - `DATABASE_URL_UNPOOLED`, recommended for migrations.
-- `ADMIN_SECRET`, optional, for `/api/admin/reindex`.
+- `ADMIN_SECRET`, optional; only needed for future embedding reindexing.
 
 `cloudflare.config.ts` declares the domain, Hyperdrive, and bindings. After deployment, CI publishes secrets with `wrangler secret put`; they are never written to the repository. For manual deployment: `npx cf auth login` and `npm run deploy`.
 
@@ -157,8 +155,13 @@ Required secrets in GitHub:
 - VBA is a subset without `Select Case`, classes, forms, or access to other workbooks.
 - The explainer understands the engine's functions but does not explain macros.
 - Lessons and explanations are in Spanish. The language selector translates formulas and Excel terms, not lesson content.
-- Without `pgvector` there is no semantic search; text and trigrams still work.
 - Progress uses an anonymous browser identifier. There are no accounts or cross-device sync.
+
+## Prepared but inactive capabilities
+
+The code includes an optional embedding layer using pgvector and Workers AI (`@cf/baai/bge-m3`). Neon already has the extension and the `lesson_embeddings` table, and the Worker has the `AI` binding, but **no embeddings have been generated**. This layer does not affect current results and is not presented as a usable production feature.
+
+Future work is to run `/api/admin/reindex` and evaluate whether semantic search improves results before calling it available.
 
 ## Next steps
 
@@ -166,6 +169,7 @@ Required secrets in GitHub:
 - [x] Deployment with CI/CD and custom domain.
 - [ ] Expand the catalog with more office-work scenarios.
 - [ ] Optional accounts to sync progress across devices.
+- [ ] Generate embeddings and measure whether semantic search improves results.
 - [ ] More VBA compatibility and new spreadsheet profiles.
 
 ## Structure

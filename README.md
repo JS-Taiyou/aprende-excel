@@ -34,15 +34,14 @@ Está pensada para las tareas que aparecen en un trabajo de oficina: ordenar y f
 | Build y pruebas | Vite 8, Vitest, TypeScript estricto |
 | API | Hono, con el mismo código para Node y Cloudflare Workers |
 | Datos | PostgreSQL, Drizzle ORM y Neon en producción |
-| Búsqueda | Intérprete de intención, `tsvector`, `pg_trgm`, Reciprocal Rank Fusion y pgvector opcional |
-| IA | Workers AI con `@cf/baai/bge-m3` para embeddings |
+| Búsqueda | Intérprete de intención, `tsvector`, `pg_trgm` y Reciprocal Rank Fusion |
 | Infraestructura | Cloudflare Workers, Hyperdrive y despliegue automático con GitHub Actions |
 
 ## Detalles de ingeniería
 
 - **Motor de Excel escrito en TypeScript**: incluye modelo de hoja, operaciones de edición, analizador y evaluador de fórmulas, gráficos, retos con deshacer/rehacer y un intérprete de VBA. No depende de Excel ni de un servicio externo para practicar.
 - **Contenido ejecutable**: cada lección es un JSON con datos, reto, pistas y solución. Las pruebas comprueban que la hoja inicial no esté resuelta y que la solución sí complete el ejercicio. Así, un cambio de contenido puede fallar en CI antes de llegar a producción.
-- **Búsqueda híbrida**: un léxico de 75 conceptos reconoce intenciones, nombres de función en dos idiomas y erratas. Postgres aporta texto y trigramas; Workers AI añade significado cuando hay embeddings. Reciprocal Rank Fusion combina las capas y la respuesta explica por qué coincide cada resultado.
+- **Búsqueda híbrida**: un léxico de 75 conceptos reconoce intenciones, nombres de función en dos idiomas y erratas. Postgres aporta búsqueda por texto y similitud con trigramas; Reciprocal Rank Fusion combina las capas y la respuesta explica por qué coincide cada resultado.
 - **Dos runtimes sin duplicar el API**: Hono comparte rutas y lógica entre Node y Workers. En producción, Hyperdrive mantiene el pool de Neon y cada petición abre su propio `pg.Client`, evitando sockets compartidos entre solicitudes.
 - **CI/CD con despliegue real**: cada pull request ejecuta typecheck, verificación de contenido, pruebas y build. Un push a `main` también aplica migraciones, carga el catálogo y despliega el Worker y el dominio personalizado.
 
@@ -58,16 +57,15 @@ navegador ── React 19 + shadcn/ui (src/)
                  │
                  ▼
         Postgres local / Neon + Hyperdrive
-        lessons · concepts · lesson_progress · user_state · lesson_embeddings
+        lessons · concepts · lesson_progress · user_state
 ```
 
 ### Búsqueda (`/api/search?q=`)
 
 1. **Intención** (`api/search/intent/`): normaliza y lematiza español, detecta conceptos, reconoce funciones en español o inglés y corrige erratas como «buscarg».
-2. **Recuperación**: consulta texto con `tsvector`, similitud con `pg_trgm` y vectores con pgvector cuando están disponibles.
+2. **Recuperación**: consulta texto con `tsvector` y similitud con `pg_trgm`.
 3. **Fusión**: combina los rankings y prioriza los conceptos entendidos. Si el tema está claro pero todavía no existe una lección, lo indica en `note` en vez de devolver resultados irrelevantes.
 
-La capa semántica se activa si el Worker tiene el binding `AI` y existe `lesson_embeddings`. Para generar los vectores se usa `POST /api/admin/reindex` con la cabecera `Authorization` y el valor de `ADMIN_SECRET`.
 
 ### Motor de Excel (`src/engine/`)
 
@@ -80,7 +78,7 @@ La capa semántica se activa si el Worker tiene el binding `AI` y existe `lesson
 
 ## Ejecutar en local
 
-Requisitos: Node 22 o superior y PostgreSQL 14 o superior, con permiso para crear `pg_trgm` y `unaccent`. `pgvector` es opcional para la búsqueda semántica.
+Requisitos: Node 22 o superior y PostgreSQL 14 o superior, con permiso para crear `pg_trgm` y `unaccent`. Solo necesitas `pgvector` si quieres experimentar con la capa semántica descrita más abajo; no es necesario para usar la app.
 
 ```bash
 git clone https://github.com/JS-Taiyou/aprende-excel.git
@@ -146,7 +144,7 @@ Secretos necesarios en GitHub:
 - `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
 - `DATABASE_URL`, con la cadena pooled de Neon.
 - `DATABASE_URL_UNPOOLED`, recomendada para migraciones.
-- `ADMIN_SECRET`, opcional, para `/api/admin/reindex`.
+- `ADMIN_SECRET`, opcional; solo para la futura reindexación de embeddings.
 
 `cloudflare.config.ts` declara el dominio, Hyperdrive y los bindings. Tras el despliegue, CI publica los secretos con `wrangler secret put`; nunca los escribe en el repositorio. Para un despliegue manual: `npx cf auth login` y `npm run deploy`.
 
@@ -157,8 +155,13 @@ Secretos necesarios en GitHub:
 - VBA es un subconjunto sin `Select Case`, clases, formularios ni acceso a otros libros.
 - El explicador entiende las funciones del motor, pero no explica macros.
 - Las lecciones y explicaciones están en español. El selector de idioma traduce fórmulas y términos de Excel, no el contenido de las lecciones.
-- Sin `pgvector` no hay búsqueda semántica; texto y trigramas siguen funcionando.
 - El progreso usa un identificador anónimo del navegador. No hay cuentas ni sincronización entre dispositivos.
+
+## Capacidades preparadas, no activas
+
+El código incluye una capa opcional de embeddings con pgvector y Workers AI (`@cf/baai/bge-m3`). Neon ya tiene la extensión y la tabla `lesson_embeddings`, y el Worker tiene el binding `AI`, pero **no se han generado embeddings**. Esta capa no interviene en los resultados actuales ni se presenta como una función usable de producción.
+
+Queda como trabajo futuro ejecutar `/api/admin/reindex` y evaluar si la búsqueda semántica mejora los resultados antes de darla por disponible.
 
 ## Próximos pasos
 
@@ -166,6 +169,7 @@ Secretos necesarios en GitHub:
 - [x] Despliegue con CI/CD y dominio personalizado.
 - [ ] Ampliar el catálogo con más casos de trabajo de oficina.
 - [ ] Cuentas opcionales para sincronizar el progreso entre dispositivos.
+- [ ] Generar embeddings y medir si la búsqueda semántica mejora los resultados.
 - [ ] Más compatibilidad de VBA y nuevos perfiles de hoja de cálculo.
 
 ## Estructura
